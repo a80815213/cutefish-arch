@@ -35,8 +35,10 @@ build() {
   [[ -x "$zig" ]] || die "the pinned Zig was not extracted; see zig-x86_64-linux-0.17.1.tar.xz"
 
   export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-cache"
+  # Installs straight into pkgdir: zig has no DESTDIR, and the builder user
+  # cannot write to the live /usr anyway.
   "$zig" build \
-    --prefix /usr \
+    --prefix "$pkgdir/usr" \
     --prefix-lib-dir lib/cutefish-ghostty-vt \
     --prefix-include-dir include/cutefish-ghostty-vt \
     --system zigdeps \
@@ -47,14 +49,16 @@ build() {
 package() {
   cd "libghostty-vt-1.0.1"
 
-  # Paths of their own, so this never collides with a distribution's
-  # libghostty-vt if one ever appears.
-  install -d "$pkgdir/usr/lib/cutefish-ghostty-vt" \
-             "$pkgdir/usr/include/cutefish-ghostty-vt" \
-             "$pkgdir/usr/lib/pkgconfig"
-  install -m644 zig-out/lib/libghostty-vt.a "$pkgdir/usr/lib/cutefish-ghostty-vt/"
-  cp -a zig-out/include/cutefish-ghostty-vt/. "$pkgdir/usr/include/cutefish-ghostty-vt/"
+  # Upstream installs more than the desktop needs: a shared library, its own
+  # pkg-config files and CMake configs under the common names. Only the static
+  # library and the headers stay, in directories of their own, so this never
+  # collides with a distribution's libghostty-vt.
+  local libdir="$pkgdir/usr/lib/cutefish-ghostty-vt"
+  local incdir="$pkgdir/usr/include/cutefish-ghostty-vt"
+  rm -f "$libdir"/libghostty-vt.so* "$libdir"/pkgconfig/*.pc
+  rm -rf "$pkgdir/usr/lib/cmake"
 
+  install -d "$pkgdir/usr/lib/pkgconfig"
   cat > "$pkgdir/usr/lib/pkgconfig/cutefish-ghostty-vt.pc" <<'EOF'
 prefix=/usr
 libdir=${prefix}/lib/cutefish-ghostty-vt
