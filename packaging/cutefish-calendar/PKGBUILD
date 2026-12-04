@@ -15,6 +15,44 @@ makedepends=(
 source=("git+https://github.com/cutefishos/calendar.git#commit=b57b824d19a56ecefb1b60aa19c7d0ac2d42f32c")
 sha256sums=('SKIP')
 
+prepare() {
+  cd "calendar"
+
+  python3 - <<'PY'
+from pathlib import Path
+
+p = Path('src/eventfile.cpp')
+s = p.read_text()
+
+helper = '''
+// libical 4 returns the rule by pointer; the code below reads it as a value.
+static icalrecurrencetype ruleOf(icalproperty *property)
+{
+    icalrecurrencetype *rule = icalproperty_get_rrule(property);
+    return rule ? *rule : icalrecurrencetype{};
+}
+'''
+
+old_value = 'const icalrecurrencetype rule = icalproperty_get_rrule(property);'
+if old_value in s:
+    s = s.replace(old_value, helper + old_value.replace(
+        'icalproperty_get_rrule(property)', 'ruleOf(property)'), 1)
+
+for n, old, new in [
+    ('value', 'icalrecurrencetype rule = icalproperty_get_rrule(property);',
+     'icalrecurrencetype rule = ruleOf(property);'),
+    ('set', 'icalproperty_set_rrule(property, rule);',
+     'icalproperty_set_rrule(property, &rule);'),
+]:
+    s = s.replace(old, new)
+    print('calendar: %s patched (%d sites)' % (n, s.count(new)))
+
+if 'ruleOf' not in s:
+    raise SystemExit('calendar: no rule site found')
+p.write_text(s)
+PY
+}
+
 build() {
   cd "calendar"
 
