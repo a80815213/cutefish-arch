@@ -19,16 +19,23 @@ sha256sums=(
   '3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a'
 )
 
-# The release pins the Zig it builds with; Arch's zig moves faster than that.
-_zig="$srcdir/zig-x86_64-linux-0.17.1/zig"
-
 build() {
   cd "libghostty-vt-1.0.1"
   mkdir -p zigdeps
   tar -xf "$srcdir/libghostty-vt-1.0.1-deps.tar.gz" -C zigdeps --strip-components=1
 
+  # The release pins the Zig it builds with; Arch's zig moves faster than that.
+  # Computed here rather than at the top of the file: $srcdir is not reliably
+  # set when the file is sourced, and a wrong path only shows up as a build
+  # that cannot find its compiler.
+  local zig="$srcdir/zig-x86_64-linux-0.17.1/zig"
+  if [[ ! -x "$zig" ]]; then
+    zig="$(find "$srcdir" -maxdepth 2 -name zig -type f -perm -111 | head -n 1)"
+  fi
+  [[ -x "$zig" ]] || die "the pinned Zig was not extracted; see zig-x86_64-linux-0.17.1.tar.xz"
+
   export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-cache"
-  "$_zig" build \
+  "$zig" build \
     --prefix /usr \
     --prefix-lib-dir lib/cutefish-ghostty-vt \
     --prefix-include-dir include/cutefish-ghostty-vt \
