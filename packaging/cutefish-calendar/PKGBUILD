@@ -33,9 +33,16 @@ static icalrecurrencetype ruleOf(icalproperty *property)
 }
 '''
 
+# The helper has to sit at file scope, after the includes: putting it next to
+# the first use would nest it inside that function, out of scope everywhere
+# else in the file.
+lines = s.splitlines(keepends=True)
+last_include = max(i for i, line in enumerate(lines) if line.startswith('#include'))
+s = ''.join(lines[:last_include + 1]) + helper + ''.join(lines[last_include + 1:])
+
 old_value = 'const icalrecurrencetype rule = icalproperty_get_rrule(property);'
 if old_value in s:
-    s = s.replace(old_value, helper + old_value.replace(
+    s = s.replace(old_value, old_value.replace(
         'icalproperty_get_rrule(property)', 'ruleOf(property)'), 1)
 
 for n, old, new in [
