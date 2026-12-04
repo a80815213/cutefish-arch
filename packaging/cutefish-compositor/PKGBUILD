@@ -7,7 +7,7 @@ arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-compositor"
 license=('BSD-3-Clause')
 depends=(
-  'cutefish-toolkit' 'cutefish-framework' 'xwayland' 'pipewire'
+  'cutefish-toolkit' 'cutefish-framework' 'xorg-xwayland' 'pipewire'
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fontconfig' 'freetype2' 'git' 'harfbuzz'
