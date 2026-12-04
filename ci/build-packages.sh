@@ -97,14 +97,22 @@ for pkg in "${ORDER[@]}"; do
   fi
 
   # Publish into the local repository, then install, so the next package can
-  # resolve this one by name.
-  cp "$WORK"/pkgs/*.pkg.tar.zst "$REPO"/
-  chown "$BUILDER:$BUILDER" "$REPO"/*.pkg.tar.zst
+  # resolve this one by name. Only this package's file is copied: the
+  # previous ones are already in the repository, and copying them again makes
+  # repo-add re-register entries it already holds. Debug packages stay out of
+  # the repository; they are only built because makepkg makes them by default.
+  for f in "$WORK"/pkgs/*.pkg.tar.zst; do
+    case "$(basename "$f")" in
+      "${pkg}-"*-debug-*) continue ;;
+      "${pkg}-"*) cp "$f" "$REPO"/ ;;
+    esac
+  done
+  chown "$BUILDER:$BUILDER" "$REPO"/"${pkg}"-*.pkg.tar.zst
   sudo -u "$BUILDER" repo-add -q -R "$REPO/cutefish-local.db.tar.zst" \
-    "$REPO"/*.pkg.tar.zst
+    "$REPO"/"${pkg}"-*.pkg.tar.zst
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
-  pacman -U --noconfirm "$WORK"/pkgs/*.pkg.tar.zst >/dev/null
+  pacman -U --noconfirm "$REPO"/"${pkg}"-*.pkg.tar.zst >/dev/null
 
   built+=("$pkg")
 done
