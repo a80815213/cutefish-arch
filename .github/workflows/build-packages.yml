@@ -1,0 +1,62 @@
+name: build packages
+
+# Builds the Cutefish packages in an Arch Linux container and keeps the
+# resulting pacman repository as an artifact.
+#
+# Nothing here runs on push: a full run compiles Skia and PDFium from source
+# and takes about an hour, which is not something every commit should cost.
+# Trigger it by hand, or from the CachyOS porting work, with `gh workflow run`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Space separated package names; empty builds everything"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-packages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build in an Arch Linux container
+        env:
+          WANTED: ${{ inputs.packages }}
+        run: |
+          mkdir -p out
+          docker run --rm \
+            -v "$PWD":/src \
+            -v "$PWD/out":/out \
+            -w /src \
+            -e SRC=/src \
+            -e OUT=/out \
+            archlinux:latest \
+            bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh $WANTED"
+
+      - name: Show what was built
+        if: always()
+        run: |
+          echo "artifacts:"
+          ls -la out/repo 2>/dev/null || echo "  none"
+
+      - name: Upload the repository
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cutefish-repo
+          path: out/repo
+          retention-days: 30
+          if-no-files-found: error

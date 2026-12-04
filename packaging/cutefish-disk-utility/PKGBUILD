@@ -1,0 +1,32 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-disk-utility
+pkgver=1.0.rd0f7bfe
+pkgrel=1
+pkgdesc="Cutefish disk utility"
+arch=('x86_64')
+url="https://github.com/cutefishos/disk-utility"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit' 'udisks2' 'polkit' 'btrfs-progs' 'dosfstools' 'e2fsprogs' 'exfatprogs'
+  'ntfs-3g' 'xfsprogs'
+)
+makedepends=(
+  'cmake' 'cutefish-toolkit' 'git' 'ninja' 'pkgconf'
+)
+source=("git+https://github.com/cutefishos/disk-utility.git#commit=d0f7bfe9883759099824729763852e17da8e56c1")
+sha256sums=('SKIP')
+
+build() {
+  cd "disk-utility"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "disk-utility"
+  DESTDIR="$pkgdir" cmake --install build
+}

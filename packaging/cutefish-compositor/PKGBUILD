@@ -1,0 +1,36 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-compositor
+pkgver=1.0.r78bcbb9
+pkgrel=1
+pkgdesc="Cutefish Wayland compositor and shell"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-compositor"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit' 'cutefish-framework' 'xwayland' 'pipewire'
+)
+makedepends=(
+  'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fontconfig' 'freetype2' 'git' 'harfbuzz'
+  'icu' 'libdrm' 'libglvnd' 'libinput' 'libpipewire' 'libxcb' 'libxkbcommon' 'mesa' 'ninja'
+  'pam' 'pkgconf' 'seatd' 'systemd-libs' 'wayland' 'wayland-protocols'
+)
+optdepends=(
+  'appmenu-gtk-module: GTK applications in the global menu bar'
+)
+source=("git+https://github.com/cutefishos/cutefish-compositor.git#commit=78bcbb9c78952cd8409436240a6ffdf92978b736")
+sha256sums=('SKIP')
+
+build() {
+  cd "cutefish-compositor"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "cutefish-compositor"
+  DESTDIR="$pkgdir" cmake --install build
+}

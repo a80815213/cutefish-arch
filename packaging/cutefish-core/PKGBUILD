@@ -1,0 +1,36 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-core
+pkgver=1.0.r701303e
+pkgrel=1
+pkgdesc="CutefishOS system components and session services"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-core"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit' 'cutefish-framework' 'accountsservice' 'acl' 'polkit'
+  'gsettings-desktop-schemas' 'packagekit'
+)
+makedepends=(
+  'cmake' 'cutefish-framework' 'cutefish-toolkit' 'ffmpeg' 'fontconfig' 'git' 'icu' 'libdrm'
+  'libpipewire' 'libva' 'mesa' 'ninja' 'pkgconf' 'systemd-libs' 'wayland' 'wayland-protocols'
+)
+optdepends=(
+  'xdg-user-dirs: translated folder names in the home directory'
+)
+source=("git+https://github.com/cutefishos/cutefish-core.git#commit=701303e492d6a5fe37de44e012a18b4a10c9544b")
+sha256sums=('SKIP')
+
+build() {
+  cd "cutefish-core"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "cutefish-core"
+  DESTDIR="$pkgdir" cmake --install build
+}

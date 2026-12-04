@@ -1,0 +1,32 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-filemanager
+pkgver=1.0.re120824
+pkgrel=1
+pkgdesc="Cutefish file manager"
+arch=('x86_64')
+url="https://github.com/cutefishos/filemanager"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit' 'cutefish-framework' 'udisks2' 'fuse3'
+)
+makedepends=(
+  'bzip2' 'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fuse3' 'git' 'icu' 'libarchive'
+  'libmtp' 'libssh' 'libzip' 'lzfse' 'ninja' 'pkgconf' 'smbclient' 'systemd-libs' 'xz' 'zlib'
+)
+source=("git+https://github.com/cutefishos/filemanager.git#commit=e120824b9a0f1d7a02922803549f723370783569")
+sha256sums=('SKIP')
+
+build() {
+  cd "filemanager"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "filemanager"
+  DESTDIR="$pkgdir" cmake --install build
+}

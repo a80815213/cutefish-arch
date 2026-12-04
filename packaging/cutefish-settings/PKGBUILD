@@ -1,0 +1,33 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-settings
+pkgver=1.0.rbef9fa5
+pkgrel=1
+pkgdesc="Cutefish control centre"
+arch=('x86_64')
+url="https://github.com/cutefishos/settings"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit' 'cutefish-framework' 'cutefish-wallpapers' 'power-profiles-daemon'
+)
+makedepends=(
+  'cmake' 'cutefish-framework' 'cutefish-toolkit' 'cutefish-wallpapers' 'expat' 'fontconfig'
+  'git' 'icu' 'libpipewire' 'libxcrypt' 'libxcursor' 'libxkbcommon' 'ninja' 'pkgconf'
+  'systemd-libs'
+)
+source=("git+https://github.com/cutefishos/settings.git#commit=bef9fa50e511c57a531658ec4b0f1d5bc326a2aa")
+sha256sums=('SKIP')
+
+build() {
+  cd "settings"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "settings"
+  DESTDIR="$pkgdir" cmake --install build
+}

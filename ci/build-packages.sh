@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# Builds the Cutefish packages, in dependency order, inside an Arch Linux
+# container. Run as root; makepkg itself runs as the unprivileged `builder`.
+#
+#   ci/build-packages.sh                 # every package
+#   ci/build-packages.sh cutefish-core   # just this one, and its own deps must
+#                                        # already be in out/repo
+#
+# Each package is installed into the container before the next one is built,
+# and added to out/repo, so a package built here satisfies the ones that need
+# it without waiting for a published repository.
+set -Eeuo pipefail
+
+SRC="${SRC:-/src}"
+OUT="${OUT:-/out}"
+REPO="$OUT/repo"
+BUILDER=builder
+WORK="/home/$BUILDER"
+
+# Dependency order: a package appears after everything it links or needs.
+ORDER=(
+  lzfse
+  cutefish-toolkit
+  cutefish-framework
+  cutefish-ghostty-vt
+  cutefish-icon-theme
+  cutefish-wallpapers
+  cutefish-plymouth-theme
+  cutefish-core
+  cutefish-qt-plugins
+  cutefish-compositor
+  cutefish-dm
+  cutefish-filemanager
+  cutefish-terminal
+  cutefish-settings
+  cutefish-system-monitor
+  cutefish-text-editor
+  cutefish-calculator
+  cutefish-clock
+  cutefish-disk-utility
+  cutefish-preview
+  cutefish-video-player
+  cutefish-calendar
+  xdg-desktop-portal-cutefish
+  cutefish-desktop
+)
+
+say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
+
+say "toolchain"
+pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
+
+if ! id "$BUILDER" >/dev/null 2>&1; then
+  useradd -m -G wheel -s /bin/bash "$BUILDER"
+  printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$BUILDER" > /etc/sudoers.d/10-builder
+  chmod 440 /etc/sudoers.d/10-builder
+fi
+
+install -d -o "$BUILDER" -g "$BUILDER" "$REPO" "$WORK/pkgs"
+
+# A repository of what this run has built so far. Without it, building
+# cutefish-core would need cutefish-toolkit from somewhere else.
+if ! grep -q '^\[cutefish-local\]' /etc/pacman.conf; then
+  printf '\n[cutefish-local]\nSigLevel = Never\nServer = file://%s\n' "$REPO" \
+    >> /etc/pacman.conf
+fi
+
+rm -rf "$WORK/packaging"
+cp -a "$SRC/packaging" "$WORK/packaging"
+chown -R "$BUILDER:$BUILDER" "$WORK"
+
+WANT=("$@")
+wanted() {
+  (( ${#WANT[@]} == 0 )) && return 0
+  local p
+  for p in "${WANT[@]}"; do
+    [[ "$p" == "$1" ]] && return 0
+  done
+  return 1
+}
+
+built=()
+failed=()
+for pkg in "${ORDER[@]}"; do
+  wanted "$pkg" || continue
+
+  say "building $pkg"
+  if ! ( cd "$WORK/packaging/$pkg" &&
+         sudo -u "$BUILDER" env PKGDEST="$WORK/pkgs" \
+           makepkg -f --syncdeps --noconfirm --nocheck ); then
+    printf '\033[31m==> %s FAILED\033[0m\n' "$pkg"
+    failed+=("$pkg")
+    break
+  fi
+
+  # Publish into the local repository, then install, so the next package can
+  # resolve this one by name.
+  cp "$WORK"/pkgs/*.pkg.tar.zst "$REPO"/
+  chown "$BUILDER:$BUILDER" "$REPO"/*.pkg.tar.zst
+  sudo -u "$BUILDER" repo-add -q -R "$REPO/cutefish-local.db.tar.zst" \
+    "$REPO"/*.pkg.tar.zst
+  pacman -Syy --noconfirm >/dev/null
+  pacman -U --noconfirm "$WORK"/pkgs/*.pkg.tar.zst >/dev/null
+
+  built+=("$pkg")
+done
+
+say "packages"
+if (( ${#built[@]} )); then
+  pacman -Qlp "$REPO"/*.pkg.tar.zst 2>/dev/null | head -n 0 || true
+  for f in "$REPO"/*.pkg.tar.zst; do
+    printf '  %-46s %8s\n' "$(basename "$f")" \
+      "$(du -h "$f" | cut -f1)"
+  done
+  ( cd "$REPO" && sha256sum ./*.pkg.tar.zst > SHA256SUMS )
+fi
+
+if (( ${#failed[@]} )); then
+  printf '\n\033[31mBUILD_FAILED: %s\033[0m\n' "${failed[*]}"
+  exit 1
+fi
+printf '\nBUILD_OK: %s\n' "${built[*]}"

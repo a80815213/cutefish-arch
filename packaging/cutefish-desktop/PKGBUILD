@@ -1,0 +1,34 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-desktop
+pkgver=1.0
+pkgrel=1
+pkgdesc="Cutefish desktop environment for CachyOS and Arch Linux (metapackage)"
+arch=('any')
+url="https://github.com/a80815213/cutefish-cachyos"
+license=('GPL-3.0-or-later')
+depends=(
+  'cutefish-toolkit' 'cutefish-framework' 'cutefish-core' 'cutefish-compositor' 'cutefish-dm'
+  'cutefish-qt-plugins' 'cutefish-icon-theme' 'cutefish-wallpapers' 'cutefish-filemanager'
+  'cutefish-terminal' 'cutefish-settings' 'cutefish-system-monitor' 'cutefish-text-editor'
+  'cutefish-calculator' 'cutefish-clock' 'cutefish-disk-utility' 'cutefish-preview'
+  'cutefish-video-player' 'cutefish-calendar' 'xdg-desktop-portal-cutefish'
+)
+optdepends=(
+  'cutefish-plymouth-theme: boot splash and GRUB theme (needs plymouth from the AUR)'
+  'cutefish-ghostty-vt: build dependency, kept for rebuilding the terminal'
+  'ttf-inter: the font the desktop is designed around'
+  'noto-fonts: fallback coverage for non-Latin text' 'noto-fonts-emoji: colour emoji'
+  'xdg-user-dirs: translated folder names in the home directory'
+)
+# The session itself: the compositor ships wayland-sessions/cutefish-wayland.desktop
+# and cutefish-dm is the display manager. Nothing here replaces an existing
+# desktop, and nothing here pulls in a kernel or a boot loader.
+install=cutefish-desktop.install
+source=('policies.json')
+sha256sums=('SKIP')
+
+package() {
+  # Firefox in the global menu bar, as upstream's metapackage does.
+  install -Dm644 "$srcdir/policies.json" \
+    "$pkgdir/etc/firefox/policies/policies.json"
+}

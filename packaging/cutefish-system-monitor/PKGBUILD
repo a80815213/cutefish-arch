@@ -1,0 +1,31 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-system-monitor
+pkgver=1.0.r1d8f7eb
+pkgrel=1
+pkgdesc="Cutefish system monitor"
+arch=('x86_64')
+url="https://github.com/cutefishos/system-monitor"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit'
+)
+makedepends=(
+  'cmake' 'cutefish-toolkit' 'git' 'icu' 'ninja' 'pkgconf'
+)
+source=("git+https://github.com/cutefishos/system-monitor.git#commit=1d8f7eb6d1970cc29c56eb646b5eae86021b926a")
+sha256sums=('SKIP')
+
+build() {
+  cd "system-monitor"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "system-monitor"
+  DESTDIR="$pkgdir" cmake --install build
+}

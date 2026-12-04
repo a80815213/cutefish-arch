@@ -1,0 +1,32 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-terminal
+pkgver=1.0.r3946ccd
+pkgrel=1
+pkgdesc="Cutefish terminal"
+arch=('x86_64')
+url="https://github.com/cutefishos/terminal"
+license=('MIT')
+depends=(
+  'cutefish-toolkit'
+)
+makedepends=(
+  'cmake' 'cutefish-ghostty-vt' 'cutefish-toolkit' 'git' 'libxkbcommon' 'ninja' 'pcre2'
+  'pkgconf'
+)
+source=("git+https://github.com/cutefishos/terminal.git#commit=3946ccdcb085bc5e910e0739366d8d830f57e412")
+sha256sums=('SKIP')
+
+build() {
+  cd "terminal"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "terminal"
+  DESTDIR="$pkgdir" cmake --install build
+}
