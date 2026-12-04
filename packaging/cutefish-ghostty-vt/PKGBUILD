@@ -35,12 +35,12 @@ build() {
   [[ -x "$zig" ]] || die "the pinned Zig was not extracted; see zig-x86_64-linux-0.17.1.tar.xz"
 
   export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-cache"
-  # Installs straight into pkgdir: zig has no DESTDIR, and the builder user
-  # cannot write to the live /usr anyway. makepkg does not create pkgdir
-  # before build() runs, so the tree zig writes into is made here.
-  mkdir -p "$pkgdir/usr/lib/cutefish-ghostty-vt"            "$pkgdir/usr/include/cutefish-ghostty-vt"
+  # Installs into a scratch prefix the builder can write to; package()
+  # picks from it. zig has no DESTDIR and creates none of the directories
+  # it writes into, so pointing it straight at pkgdir fails on the first
+  # nested path.
   "$zig" build \
-    --prefix "$pkgdir/usr" \
+    --prefix "$srcdir/prefix" \
     --prefix-lib-dir lib/cutefish-ghostty-vt \
     --prefix-include-dir include/cutefish-ghostty-vt \
     --system zigdeps \
@@ -57,10 +57,10 @@ package() {
   # collides with a distribution's libghostty-vt.
   local libdir="$pkgdir/usr/lib/cutefish-ghostty-vt"
   local incdir="$pkgdir/usr/include/cutefish-ghostty-vt"
-  rm -f "$libdir"/libghostty-vt.so* "$libdir"/pkgconfig/*.pc
-  rm -rf "$pkgdir/usr/lib/cmake"
+  install -d "$libdir" "$incdir" "$pkgdir/usr/lib/pkgconfig"
+  install -m644 "$srcdir/prefix/lib/cutefish-ghostty-vt/libghostty-vt.a" "$libdir/"
+  cp -a "$srcdir/prefix/include/cutefish-ghostty-vt/." "$incdir/"
 
-  install -d "$pkgdir/usr/lib/pkgconfig"
   cat > "$pkgdir/usr/lib/pkgconfig/cutefish-ghostty-vt.pc" <<'EOF'
 prefix=/usr
 libdir=${prefix}/lib/cutefish-ghostty-vt
