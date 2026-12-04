@@ -90,9 +90,14 @@ Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器�
 
 **为什么 `cutefish-desktop` 是 `arch=any`。** 它只有依赖和一个 Firefox 策略文件，没有架构相关的产物。
 
+**为什么所有 `build()` 都带 `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`。** CMake 4 移除了对
+`cmake_minimum_required()` 低于 3.5 的兼容，而 `lzfse 1.0`（2017）还在声明 3.0。抬高策略下限
+对本来就要求 3.22 的项目毫无影响，却让老式数据包也能配置。
+
 ## 待办
 
-- [ ] 第一次全量构建跑通，逐个修编译错误
+- [x] 流水线跑通：`lzfse`、`cutefish-icon-theme`、`cutefish-wallpapers`、`cutefish-plymouth-theme` 四个包在 CI 容器里构建成功（2026-12-04）
+- [ ] 全量构建跑通，逐个修编译错误（进行中）
 - [ ] 给仓库加签名（`repo-add --sign` + `pacman-key`），把 `TrustAll` 去掉
 - [ ] 发布到固定地址（HuggingFace 或 GitHub Pages），README 写死 URL
 - [ ] `cutefish-computer-use`（Rust 组件）、`cutefish-webkit`、`cutefish-installer` 尚未打包
