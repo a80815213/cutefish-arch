@@ -58,12 +58,15 @@ fi
 
 install -d -o "$BUILDER" -g "$BUILDER" "$REPO" "$WORK/pkgs"
 
-# A repository of what this run has built so far. Without it, building
-# cutefish-core would need cutefish-toolkit from somewhere else.
-if ! grep -q '^\[cutefish-local\]' /etc/pacman.conf; then
+# The repository of what this run has built so far. Without it, building
+# cutefish-core would need cutefish-toolkit from somewhere else. It is only
+# added to pacman.conf once it holds a database: a section pointing at a
+# missing database makes every transaction fail, not just this one.
+add_local_repo() {
+  grep -q '^\[cutefish-local\]' /etc/pacman.conf && return 0
   printf '\n[cutefish-local]\nSigLevel = Never\nServer = file://%s\n' "$REPO" \
     >> /etc/pacman.conf
-fi
+}
 
 rm -rf "$WORK/packaging"
 cp -a "$SRC/packaging" "$WORK/packaging"
@@ -99,6 +102,7 @@ for pkg in "${ORDER[@]}"; do
   chown "$BUILDER:$BUILDER" "$REPO"/*.pkg.tar.zst
   sudo -u "$BUILDER" repo-add -q -R "$REPO/cutefish-local.db.tar.zst" \
     "$REPO"/*.pkg.tar.zst
+  add_local_repo
   pacman -Syy --noconfirm >/dev/null
   pacman -U --noconfirm "$WORK"/pkgs/*.pkg.tar.zst >/dev/null
 
@@ -107,7 +111,6 @@ done
 
 say "packages"
 if (( ${#built[@]} )); then
-  pacman -Qlp "$REPO"/*.pkg.tar.zst 2>/dev/null | head -n 0 || true
   for f in "$REPO"/*.pkg.tar.zst; do
     printf '  %-46s %8s\n' "$(basename "$f")" \
       "$(du -h "$f" | cut -f1)"
