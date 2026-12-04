@@ -68,6 +68,14 @@ add_local_repo() {
     >> /etc/pacman.conf
 }
 
+# A repository restored from a previous run: register it up front so its
+# packages can be installed by name, and let the loop below reuse them
+# instead of compiling Skia again.
+if [ -f "$REPO/cutefish-local.db.tar.zst" ]; then
+  add_local_repo
+  pacman -Syy --noconfirm >/dev/null
+fi
+
 rm -rf "$WORK/packaging"
 cp -a "$SRC/packaging" "$WORK/packaging"
 chown -R "$BUILDER:$BUILDER" "$WORK"
@@ -84,8 +92,19 @@ wanted() {
 
 built=()
 failed=()
+verify_failed=0
 for pkg in "${ORDER[@]}"; do
   wanted "$pkg" || continue
+
+  # A package an earlier run already built is reused as it is: rebuilding it
+  # would mean compiling Skia again for nothing. Explicitly requested
+  # packages are always rebuilt.
+  if (( ${#WANT[@]} == 0 )) && ls "$REPO"/"${pkg}"-*.pkg.tar.zst >/dev/null 2>&1; then
+    say "reusing $pkg"
+    pacman -S --noconfirm --needed "$pkg" >/dev/null
+    built+=("$pkg")
+    continue
+  fi
 
   say "building $pkg"
   if ! ( cd "$WORK/packaging/$pkg" &&
@@ -126,8 +145,14 @@ if (( ${#built[@]} )); then
   ( cd "$REPO" && sha256sum ./*.pkg.tar.zst > SHA256SUMS )
 fi
 
-if (( ${#failed[@]} )); then
-  printf '\n\033[31mBUILD_FAILED: %s\033[0m\n' "${failed[*]}"
+# Compiling is not integrating: check the session entry, the display manager
+# and the libraries before calling this a success.
+say "verifying the install"
+bash "$SRC/ci/verify-install.sh" || verify_failed=1
+
+if (( ${#failed[@]} )) || (( verify_failed )); then
+  printf '\n\033[31mBUILD_FAILED%s\033[0m\n' \
+    "$( (( ${#failed[@]} )) && printf ': %s' "${failed[*]}" )"
   exit 1
 fi
 printf '\nBUILD_OK: %s\n' "${built[*]}"

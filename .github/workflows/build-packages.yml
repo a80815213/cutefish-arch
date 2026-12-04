@@ -32,6 +32,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The built repository is cached between runs: a full run compiles Skia
+      # and PDFium, and re-running after fixing one package should not pay for
+      # that again. The packages that changed are rebuilt anyway.
+      - name: Restore the built repository
+        uses: actions/cache@v4
+        with:
+          path: out/repo
+          key: cutefish-repo-${{ github.run_id }}
+          restore-keys: cutefish-repo-
+
       - name: Build in an Arch Linux container
         env:
           WANTED: ${{ inputs.packages }}
