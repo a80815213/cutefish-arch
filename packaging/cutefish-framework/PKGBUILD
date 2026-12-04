@@ -18,6 +18,14 @@ makedepends=(
 source=("git+https://github.com/cutefishos/cutefish-framework.git#commit=a8890fd4cd5472095a1f84dbaeec8ab5a0395f2c")
 sha256sums=('SKIP')
 
+prepare() {
+  cd "cutefish-framework"
+
+  # PDFium is not tracked either: the script pins a revision of
+  # chromium/8158 and fetches the few Chromium build files it includes.
+  scripts/fetch-pdfium.sh
+}
+
 build() {
   cd "cutefish-framework"
 

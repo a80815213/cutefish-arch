@@ -1,0 +1,2961 @@
+﻿2026-12-04T08:32:45.1455665Z ##[group]Run mkdir -p out
+[36;1mmkdir -p out[0m
+[36;1mdocker run --rm \[0m
+[36;1m  -v "$PWD":/src \[0m
+[36;1m  -v "$PWD/out":/out \[0m
+[36;1m  -w /src \[0m
+[36;1m  -e SRC=/src \[0m
+[36;1m  -e OUT=/out \[0m
+[36;1m  archlinux:latest \[0m
+[36;1m  bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh $WANTED"[0m
+shell: /usr/bin/bash -e {0}
+env:
+  WANTED: 
+##[endgroup]
+Unable to find image 'archlinux:latest' locally
+latest: Pulling from library/archlinux
+e36ba61cbbef: Pulling fs layer
+52ce2dfe644d: Pulling fs layer
+e36ba61cbbef: Download complete
+9a658033056b: Download complete
+aaa2f4e9374f: Download complete
+52ce2dfe644d: Download complete
+52ce2dfe644d: Pull complete
+e36ba61cbbef: Pull complete
+Digest: sha256:2c5ac1ad1892a11f26b77c0de62d15556ab4b11e97c166db9706f13e35ab77a7
+Status: Downloaded newer image for archlinux:latest
+warning: archlinux-keyring-20260909-1 is up to date -- skipping
+
+[1m==> toolchain[0m
+
+[1m==> building lzfse[0m
+==> Making package: lzfse 1.0-1 (Fri Dec  4 08:32:59 2026)
+==> Checking runtime dependencies...
+==> Checking buildtime dependencies...
+==> Installing missing dependencies...
+resolving dependencies...
+looking for conflicting packages...
+
+Package (7)               New Version  Net Change  Download Size
+
+extra/cppdap              1.58.0-3       1.61 MiB       0.33 MiB
+extra/hicolor-icon-theme  0.18-1         0.05 MiB       0.01 MiB
+extra/jsoncpp             1.9.8-1        0.86 MiB       0.18 MiB
+extra/libuv               1.53.0-1       0.68 MiB       0.27 MiB
+extra/rhash               1.4.6-1        0.34 MiB       0.18 MiB
+extra/cmake               4.5.1-1      105.91 MiB      15.50 MiB
+extra/ninja               1.13.2-3       0.41 MiB       0.17 MiB
+
+Total Download Size:    16.63 MiB
+Total Installed Size:  109.87 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ cmake-4.5.1-1-x86_64 downloading...
+ cppdap-1.58.0-3-x86_64 downloading...
+ libuv-1.53.0-1-x86_64 downloading...
+ rhash-1.4.6-1-x86_64 downloading...
+ jsoncpp-1.9.8-1-x86_64 downloading...
+ ninja-1.13.2-3-x86_64 downloading...
+ hicolor-icon-theme-0.18-1-any downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing cppdap...
+installing hicolor-icon-theme...
+installing jsoncpp...
+Optional dependencies for jsoncpp
+    jsoncpp-doc: documentation
+installing libuv...
+installing rhash...
+installing cmake...
+Optional dependencies for cmake
+    make: for unix Makefile generator [installed]
+    ninja: for ninja generator [pending]
+    qt6-base: cmake-gui
+installing ninja...
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
+==> Retrieving sources...
+  -> Cloning lzfse git repo...
+Cloning into bare repository '/home/builder/packaging/lzfse/lzfse'...
+==> Validating source files with sha256sums...
+    lzfse ... Skipped
+==> Extracting sources...
+  -> Creating working copy of lzfse git repo...
+Cloning into 'lzfse'...
+done.
+Switched to a new branch 'makepkg'
+==> Starting build()...
+CMake Warning (author) at CMakeLists.txt:1 (project):
+  cmake_minimum_required() should be called prior to this top-level project()
+  call.  Please see the cmake-commands(7) manual for usage documentation of
+  both commands.
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- The C compiler identification is GNU 16.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test CFLAG_Wall
+CMake Warning (deprecated) at CMakeLists.txt:2 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Performing Test CFLAG_Wall - Success
+-- Performing Test CFLAG_Wunknown_pragmas
+-- Performing Test CFLAG_Wunknown_pragmas - Success
+-- Performing Test CFLAG_Wunused_variable
+-- Performing Test CFLAG_Wunused_variable - Success
+-- Configuring done (0.5s)
+CMake Warning (policy) at CMakeLists.txt:60 (add_library):
+  Policy CMP0069 is not set: INTERPROCEDURAL_OPTIMIZATION is enforced when
+  enabled.  Run "cmake --help-policy CMP0069" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  INTERPROCEDURAL_OPTIMIZATION property will be ignored for target 'lzfse'.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Generating done (0.0s)
+-- Build files have been written to: /home/builder/packaging/lzfse/src/lzfse/build
+[1/10] Building C object CMakeFiles/lzfse.dir/src/lzfse_encode.c.o
+[2/10] Building C object CMakeFiles/lzfse.dir/src/lzfse_decode.c.o
+[3/10] Building C object CMakeFiles/lzfse.dir/src/lzvn_decode_base.c.o
+[4/10] Building C object CMakeFiles/lzfse_cli.dir/src/lzfse_main.c.o
+[5/10] Building C object CMakeFiles/lzfse.dir/src/lzfse_fse.c.o
+[6/10] Building C object CMakeFiles/lzfse.dir/src/lzfse_encode_base.c.o
+[7/10] Building C object CMakeFiles/lzfse.dir/src/lzvn_encode_base.c.o
+[8/10] Building C object CMakeFiles/lzfse.dir/src/lzfse_decode_base.c.o
+[9/10] Linking C shared library liblzfse.so
+[10/10] Linking C executable lzfse
+==> Entering fakeroot environment...
+==> Starting package()...
+-- Install configuration: "Release"
+-- Installing: /home/builder/packaging/lzfse/pkg/lzfse/usr/lib/liblzfse.so
+-- Installing: /home/builder/packaging/lzfse/pkg/lzfse/usr/bin/lzfse
+-- Set non-toolchain portion of runtime path of "/home/builder/packaging/lzfse/pkg/lzfse/usr/bin/lzfse" to ""
+-- Installing: /home/builder/packaging/lzfse/pkg/lzfse/usr/include/lzfse.h
+==> Tidying install...
+  -> Removing libtool files...
+  -> Removing static library files...
+  -> Purging unwanted files...
+  -> Stripping unneeded symbols from binaries and libraries...
+  -> Compressing man and info pages...
+libfakeroot internal error: payload not recognized!
+==> Checking for packaging issues...
+==> Creating package "lzfse"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Creating package "lzfse-debug"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Leaving fakeroot environment.
+==> Finished making: lzfse 1.0-1 (Fri Dec  4 08:33:06 2026)
+
+[1m==> building cutefish-toolkit[0m
+==> Making package: cutefish-toolkit 1.0.r09bd80c-1 (Fri Dec  4 08:33:08 2026)
+==> Checking runtime dependencies...
+==> Installing missing dependencies...
+resolving dependencies...
+looking for conflicting packages...
+
+Package (44)            New Version              Net Change  Download Size
+
+extra/aom               3.15.3-1                   9.50 MiB       2.97 MiB
+extra/default-cursors   3-1                        0.00 MiB       0.00 MiB
+extra/giflib            6.1.3-2                    0.34 MiB       0.10 MiB
+extra/gperftools        2.19.3-1                   2.28 MiB       0.55 MiB
+extra/graphite          1:1.3.15-1                 0.20 MiB       0.08 MiB
+extra/gtest             1.18.0-1                   1.67 MiB       0.39 MiB
+extra/highway           1.4.0-1                   10.04 MiB       1.19 MiB
+extra/jbigkit           2.2-1                      0.17 MiB       0.05 MiB
+extra/l-smash           2.14.5-4                   1.02 MiB       0.31 MiB
+extra/libde265          1.1.3-1                    0.96 MiB       0.35 MiB
+extra/libdeflate        1.26-1                     0.14 MiB       0.06 MiB
+extra/libdrm            2.4.134-1                  1.28 MiB       0.35 MiB
+core/libedit            20260512_3.1-1             0.27 MiB       0.11 MiB
+extra/libpciaccess      0.19-1                     0.06 MiB       0.02 MiB
+extra/libunwind         1.8.3-1                    0.30 MiB       0.13 MiB
+extra/libx11            1.8.14-1                   9.84 MiB       2.02 MiB
+extra/libxau            1.0.12-1                   0.02 MiB       0.01 MiB
+extra/libxcb            1.17.0-1                   3.87 MiB       0.97 MiB
+extra/libxdmcp          1.1.5-2                    0.13 MiB       0.03 MiB
+extra/libxext           1.3.7-1                    0.30 MiB       0.10 MiB
+extra/libxshmfence      1.3.3-1                    0.02 MiB       0.01 MiB
+extra/libxxf86vm        1.1.7-1                    0.03 MiB       0.02 MiB
+extra/llvm-libs         23.1.5-1                 164.89 MiB      41.45 MiB
+extra/lm_sensors        1:3.6.2-1                  0.48 MiB       0.13 MiB
+extra/mesa              1:26.3.1-3                54.62 MiB      13.74 MiB
+extra/openh264          2.7.0-1                    2.29 MiB       0.66 MiB
+extra/spirv-tools       1:1.4.363.0-1              8.16 MiB       2.12 MiB
+extra/x264              3:0.165.r3222.b35605a-2    3.79 MiB       0.75 MiB
+extra/x265              4.3-1                     21.46 MiB       2.11 MiB
+extra/xcb-proto         1.17.0-4                   1.03 MiB       0.13 MiB
+extra/xkeyboard-config  2.49-1                    10.37 MiB       0.88 MiB
+extra/xorgproto         2026.1-1                   1.47 MiB       0.24 MiB
+extra/fontconfig        2:2.18.4-1                 1.34 MiB       0.40 MiB
+extra/freetype2         2.15.0-1                   1.74 MiB       0.57 MiB
+extra/harfbuzz          15.2.0-1                   5.71 MiB       1.55 MiB
+extra/libglvnd          1.7.0-3                    3.34 MiB       0.32 MiB
+extra/libheif           1.23.7-1                   2.78 MiB       0.88 MiB
+extra/libjpeg-turbo     3.2.1-1                    2.66 MiB       0.59 MiB
+extra/libjxl            0.13.0-1                   6.86 MiB       1.87 MiB
+extra/libpng            1.6.59-1                   0.58 MiB       0.25 MiB
+extra/libtiff           4.7.2-2                    1.32 MiB       0.40 MiB
+extra/libwebp           1.6.0-2                    1.04 MiB       0.32 MiB
+extra/libxkbcommon      1.13.2-1                   1.05 MiB       0.27 MiB
+extra/wayland           1.26.0-1                   0.86 MiB       0.15 MiB
+
+Total Download Size:    79.59 MiB
+Total Installed Size:  340.25 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ llvm-libs-23.1.5-1-x86_64 downloading...
+ mesa-1:26.3.1-3-x86_64 downloading...
+ aom-3.15.3-1-x86_64 downloading...
+ spirv-tools-1:1.4.363.0-1-x86_64 downloading...
+ x265-4.3-1-x86_64 downloading...
+ libx11-1.8.14-1-x86_64 downloading...
+ libjxl-0.13.0-1-x86_64 downloading...
+ harfbuzz-15.2.0-1-x86_64 downloading...
+ highway-1.4.0-1-x86_64 downloading...
+ libxcb-1.17.0-1-x86_64 downloading...
+ xkeyboard-config-2.49-1-any downloading...
+ libheif-1.23.7-1-x86_64 downloading...
+ x264-3:0.165.r3222.b35605a-2-x86_64 downloading...
+ openh264-2.7.0-1-x86_64 downloading...
+ libjpeg-turbo-3.2.1-1-x86_64 downloading...
+ freetype2-2.15.0-1-x86_64 downloading...
+ gperftools-2.19.3-1-x86_64 downloading...
+ libtiff-4.7.2-2-x86_64 downloading...
+ fontconfig-2:2.18.4-1-x86_64 downloading...
+ gtest-1.18.0-1-x86_64 downloading...
+ libdrm-2.4.134-1-x86_64 downloading...
+ libde265-1.1.3-1-x86_64 downloading...
+ libwebp-1.6.0-2-x86_64 downloading...
+ libglvnd-1.7.0-3-x86_64 downloading...
+ l-smash-2.14.5-4-x86_64 downloading...
+ libxkbcommon-1.13.2-1-x86_64 downloading...
+ libpng-1.6.59-1-x86_64 downloading...
+ xorgproto-2026.1-1-any downloading...
+ wayland-1.26.0-1-x86_64 downloading...
+ lm_sensors-1:3.6.2-1-x86_64 downloading...
+ libunwind-1.8.3-1-x86_64 downloading...
+ xcb-proto-1.17.0-4-any downloading...
+ libedit-20260512_3.1-1-x86_64 downloading...
+ libxext-1.3.7-1-x86_64 downloading...
+ giflib-6.1.3-2-x86_64 downloading...
+ graphite-1:1.3.15-1-x86_64 downloading...
+ libdeflate-1.26-1-x86_64 downloading...
+ jbigkit-2.2-1-x86_64 downloading...
+ libxdmcp-1.1.5-2-x86_64 downloading...
+ libpciaccess-0.19-1-x86_64 downloading...
+ libxxf86vm-1.1.7-1-x86_64 downloading...
+ libxau-1.0.12-1-x86_64 downloading...
+ libxshmfence-1.3.3-1-x86_64 downloading...
+ default-cursors-3-1-any downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing default-cursors...
+Optional dependencies for default-cursors
+    adwaita-cursors: default cursor theme
+installing wayland...
+installing xcb-proto...
+installing xorgproto...
+installing libxdmcp...
+installing libxau...
+installing libxcb...
+installing libx11...
+installing libxext...
+installing libpciaccess...
+installing libdrm...
+Optional dependencies for libdrm
+    cairo: needed for modetest tool
+installing libxshmfence...
+installing libxxf86vm...
+installing libedit...
+installing llvm-libs...
+installing lm_sensors...
+Optional dependencies for lm_sensors
+    rrdtool: for logging with sensord
+    perl: for sensor detection and configuration convert [installed]
+installing spirv-tools...
+installing mesa...
+Optional dependencies for mesa
+    opengl-man-pages: for the OpenGL API man pages
+installing libglvnd...
+installing xkeyboard-config...
+installing libxkbcommon...
+Optional dependencies for libxkbcommon
+    libxkbcommon-x11: xkbcli interactive-x11
+    wayland: xkbcli interactive-wayland [installed]
+installing libpng...
+installing freetype2...
+Optional dependencies for freetype2
+    harfbuzz: Improved autohinting [pending]
+installing fontconfig...
+Creating fontconfig configuration...
+Rebuilding fontconfig cache...
+installing graphite...
+Optional dependencies for graphite
+    graphite-docs: Documentation
+installing harfbuzz...
+Optional dependencies for harfbuzz
+    harfbuzz-utils: utilities
+installing libjpeg-turbo...
+installing libwebp...
+Optional dependencies for libwebp
+    libwebp-utils: WebP conversion and inspection tools
+installing jbigkit...
+installing libdeflate...
+installing libtiff...
+Optional dependencies for libtiff
+    freeglut: for using tiffgt
+installing aom...
+installing libde265...
+Optional dependencies for libde265
+    sdl2-compat: for the decoder tool
+installing openh264...
+installing l-smash...
+installing x264...
+installing x265...
+installing libheif...
+Optional dependencies for libheif
+    libjpeg-turbo: for heif-dec and heif-enc [installed]
+    libpng: for heif-dec and heif-enc [installed]
+    libtiff: for heif-dec and heif-enc [installed]
+    dav1d: dav1d encoder
+    ffmpeg: hardware decode
+    openjpeg2: JPEG2000 decoder
+    rav1e: rav1e encoder
+    svt-av1: svt-av1 encoder
+installing giflib...
+installing libunwind...
+installing gperftools...
+installing gtest...
+Optional dependencies for gtest
+    python: gmock generator [installed]
+installing highway...
+installing libjxl...
+Optional dependencies for libjxl
+    java-runtime: for JNI bindings
+:: Running post-transaction hooks...
+(1/4) Reloading system manager configuration...
+  Skipped: Current root is not booted.
+(2/4) Arming ConditionNeedsUpdate...
+(3/4) Updating fontconfig configuration...
+(4/4) Updating fontconfig cache...
+==> Checking buildtime dependencies...
+==> Installing missing dependencies...
+resolving dependencies...
+looking for conflicting packages...
+
+Package (6)              New Version  Net Change  Download Size
+
+extra/clang-libs         23.1.5-1     132.37 MiB      32.56 MiB
+extra/compiler-rt        23.1.5-1      56.19 MiB       3.93 MiB
+extra/llvm               23.1.5-1      84.58 MiB      16.10 MiB
+extra/llvm-lit           23.1.5-1       1.16 MiB       0.23 MiB
+extra/clang              23.1.5-1     115.04 MiB      23.00 MiB
+extra/wayland-protocols  1.50-1         0.99 MiB       0.14 MiB
+
+Total Download Size:    75.96 MiB
+Total Installed Size:  390.33 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ clang-libs-23.1.5-1-x86_64 downloading...
+ clang-23.1.5-1-x86_64 downloading...
+ llvm-23.1.5-1-x86_64 downloading...
+ compiler-rt-23.1.5-1-x86_64 downloading...
+ llvm-lit-23.1.5-1-x86_64 downloading...
+ wayland-protocols-1.50-1-any downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing clang-libs...
+Optional dependencies for clang-libs
+    python: for the libclang Python bindings [installed]
+installing llvm-lit...
+installing llvm...
+installing compiler-rt...
+installing clang...
+Optional dependencies for clang
+    openmp: OpenMP support in clang with -fopenmp
+    python: for scan-view and git-clang-format [installed]
+installing wayland-protocols...
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
+==> Retrieving sources...
+  -> Cloning cutefish-toolkit git repo...
+Cloning into bare repository '/home/builder/packaging/cutefish-toolkit/cutefish-toolkit'...
+==> Validating source files with sha256sums...
+    cutefish-toolkit ... Skipped
+==> Extracting sources...
+  -> Creating working copy of cutefish-toolkit git repo...
+Cloning into 'cutefish-toolkit'...
+done.
+Switched to a new branch 'makepkg'
+==> Starting prepare()...
+==> Starting build()...
+-- The C compiler identification is GNU 16.2.1
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "3.0.11")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Checking for modules 'wayland-client>=1.23;wayland-egl'
+--   Found wayland-client, version 1.26.0
+--   Found wayland-egl, version 18.1.0
+-- Checking for module 'egl'
+--   Found egl, version 1.5
+-- Checking for module 'glesv2'
+--   Found glesv2, version 3.2
+-- Checking for module 'fontconfig'
+--   Found fontconfig, version 2.18.4
+-- Checking for module 'xkbcommon'
+--   Found xkbcommon, version 1.13.2
+-- Checking for module 'libsystemd'
+--   Found libsystemd, version 262
+-- Checking for modules 'icu-uc;icu-i18n'
+--   Found icu-uc, version 78.3
+--   Found icu-i18n, version 78.3
+-- Checking for modules 'libpng;libwebp;libwebpdemux;libtiff-4;libheif;zlib'
+--   Found libpng, version 1.6.59
+--   Found libwebp, version 1.6.0
+--   Found libwebpdemux, version 1.6.0
+--   Found libtiff-4, version 4.7.2
+--   Found libheif, version 1.23.7
+--   Found zlib, version 1.4
+-- Checking for modules 'libjxl;libjxl_threads'
+--   Found libjxl, version 0.13.0
+--   Found libjxl_threads, version 0.13.0
+-- Checking for modules 'freetype2;harfbuzz;icu-uc;libpng;libjpeg;zlib;expat'
+--   Found freetype2, version 26.7.20
+--   Found harfbuzz, version 15.2.0
+--   Found icu-uc, version 78.3
+--   Found libpng, version 1.6.59
+--   Found libjpeg, version 3.2.1
+--   Found zlib, version 1.4
+--   Found expat, version 2.11.0
+-- Checking for module 'wayland-protocols>=1.39'
+--   Found wayland-protocols, version 1.50
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/builder/packaging/cutefish-toolkit/src/cutefish-toolkit/build
+[0/2] Re-checking globbed directories...
+[1/246] Creating directories for 'skia-build'
+[2/246] No download step for 'skia-build'
+[3/246] No update step for 'skia-build'
+[4/246] No patch step for 'skia-build'
+[5/246] Performing configure step for 'skia-build'
+Done. Made 98 targets from 55 files in 529ms
+[5/246] Performing build step for 'skia-build'
+ninja: Entering directory `/home/builder/packaging/cutefish-toolkit/src/cutefish-toolkit/build/skia'
+[1/978] stamp obj/src/partition_alloc/raw_ptr.stamp
+[2/978] compile ../../third_party/skia/src/codec/SkIcoCodec.cpp
+[3/978] compile ../../third_party/skia/src/encode/SkPngEncoderBase.cpp
+[4/978] stamp obj/png_encode_common.stamp
+[5/978] compile ../../third_party/skia/src/codec/SkPngCompositeChunkReader.cpp
+[6/978] stamp obj/third_party/freetype2/freetype2.stamp
+[7/978] stamp obj/third_party/libpng/libpng.stamp
+[8/978] compile ../../third_party/skia/src/codec/SkPngCodecBase.cpp
+[9/978] compile ../../third_party/skia/src/codec/SkPngCodec.cpp
+[10/978] stamp obj/png_decode_common.stamp
+[11/978] compile ../../third_party/skia/src/encode/SkPngEncoderImpl.cpp
+[12/978] compile ../../third_party/skia/src/capture/SkCapture.cpp
+[13/978] compile ../../third_party/skia/src/core/RasterContext.cpp
+[14/978] compile ../../third_party/skia/src/capture/SkCaptureManager.cpp
+[15/978] compile ../../third_party/skia/src/capture/SkCaptureCanvas.cpp
+[16/978] compile ../../third_party/skia/src/core/SkATrace.cpp
+[17/978] compile ../../third_party/skia/src/core/SkAlphaRuns.cpp
+[18/978] compile ../../third_party/skia/src/core/Recorder.cpp
+[19/978] compile ../../third_party/skia/src/ports/SkFontHost_FreeType.cpp
+[20/978] compile ../../third_party/skia/src/ports/SkFontHost_FreeType_common.cpp
+[21/978] compile ../../third_party/skia/src/core/SkAnalyticEdge.cpp
+[22/978] compile ../../third_party/skia/src/core/SkBase64.cpp
+[23/978] compile ../../third_party/skia/src/core/SkAAClip.cpp
+[24/978] compile ../../third_party/skia/src/core/SkArenaAlloc.cpp
+[25/978] compile ../../third_party/skia/src/core/SkAnnotation.cpp
+[26/978] compile ../../third_party/skia/src/core/SkAutoPixmapStorage.cpp
+[27/978] compile ../../third_party/skia/src/core/SkBezierCurves.cpp
+[28/978] compile ../../third_party/skia/src/core/SkBBHFactory.cpp
+[29/978] compile ../../third_party/skia/src/core/SkBitmapCache.cpp
+[30/978] compile ../../third_party/skia/src/core/SkBitmapProcState_opts_lasx.cpp
+[31/978] compile ../../third_party/skia/src/core/SkBitmap.cpp
+[32/978] compile ../../third_party/skia/src/core/SkBitmapProcState.cpp
+[33/978] compile ../../third_party/skia/src/core/SkBitmapProcState_matrixProcs.cpp
+[34/978] compile ../../third_party/skia/src/core/SkBitmapDevice.cpp
+[35/978] compile ../../third_party/skia/src/core/SkBitmapProcState_opts.cpp
+[36/978] compile ../../third_party/skia/src/core/SkBlendMode.cpp
+[37/978] compile ../../third_party/skia/src/core/SkBitmapProcState_opts_ssse3.cpp
+[38/978] compile ../../third_party/skia/src/core/SkBlitMask_opts.cpp
+[39/978] compile ../../third_party/skia/src/core/SkBlitMask_opts_ssse3.cpp
+[40/978] compile ../../third_party/skia/src/core/SkBlendModeBlender.cpp
+[41/978] compile ../../third_party/skia/src/core/SkBlitRow_D32.cpp
+[42/978] compile ../../third_party/skia/src/core/SkBlitRow_opts_lasx.cpp
+[43/978] compile ../../third_party/skia/src/core/SkBlitter_A8.cpp
+[44/978] compile ../../third_party/skia/src/core/SkBlitRow_opts.cpp
+[45/978] compile ../../third_party/skia/src/core/SkBlitter_ARGB32.cpp
+[46/978] compile ../../third_party/skia/src/core/SkBlockAllocator.cpp
+[47/978] compile ../../third_party/skia/src/core/SkBlitRow_opts_ml3.cpp
+[48/978] compile ../../third_party/skia/src/core/SkBlitter.cpp
+[49/978] compile ../../third_party/skia/src/core/SkBuffer.cpp
+[50/978] compile ../../third_party/skia/src/core/SkBlitter_Sprite.cpp
+[51/978] compile ../../third_party/skia/src/core/SkCachedData.cpp
+[52/978] compile ../../third_party/skia/src/core/SkBlurMask.cpp
+[53/978] compile ../../third_party/skia/src/core/SkBlurMaskFilterImpl.cpp
+[54/978] compile ../../third_party/skia/src/core/SkBlurEngine.cpp
+[55/978] compile ../../third_party/skia/src/core/SkCanvas_Raster.cpp
+[56/978] compile ../../third_party/skia/src/core/SkCapabilities.cpp
+[57/978] compile ../../third_party/skia/src/core/SkCanvasPriv.cpp
+[58/978] compile ../../third_party/skia/src/core/SkChecksum.cpp
+[59/978] compile ../../third_party/skia/src/core/SkCanvas.cpp
+[60/978] compile ../../third_party/skia/src/core/SkColor.cpp
+[61/978] compile ../../third_party/skia/src/core/SkClipStack.cpp
+[62/978] compile ../../third_party/skia/src/core/SkColorFilter.cpp
+[63/978] compile ../../third_party/skia/src/core/SkClipStackDevice.cpp
+[64/978] compile ../../third_party/skia/src/core/SkColorSpace.cpp
+[65/978] compile ../../third_party/skia/src/core/SkContainers.cpp
+[66/978] compile ../../third_party/skia/src/core/SkColorSpaceXformSteps.cpp
+[67/978] compile ../../third_party/skia/src/core/SkCpu.cpp
+[68/978] compile ../../third_party/skia/src/core/SkCompressedDataUtils.cpp
+[69/978] compile ../../third_party/skia/src/core/SkColorTable.cpp
+[70/978] compile ../../third_party/skia/src/core/SkCubicMap.cpp
+[71/978] compile ../../third_party/skia/src/core/SkContext.cpp
+[72/978] compile ../../third_party/skia/src/core/SkContourMeasure.cpp
+[73/978] compile ../../third_party/skia/src/core/SkCubics.cpp
+[74/978] compile ../../third_party/skia/src/core/SkDebug.cpp
+[75/978] compile ../../third_party/skia/src/core/SkConvertPixels.cpp
+[76/978] compile ../../third_party/skia/src/core/SkDeque.cpp
+[77/978] compile ../../third_party/skia/src/core/SkDataTable.cpp
+[78/978] compile ../../third_party/skia/src/core/SkCubicClipper.cpp
+[79/978] compile ../../third_party/skia/src/core/SkData.cpp
+[80/978] compile ../../third_party/skia/src/core/SkDistanceFieldGen.cpp
+[81/978] compile ../../third_party/skia/src/core/SkDocument.cpp
+[82/978] compile ../../third_party/skia/src/core/SkDescriptor.cpp
+[83/978] compile ../../third_party/skia/src/core/SkDrawShadowInfo.cpp
+[84/978] compile ../../third_party/skia/src/core/SkDevice.cpp
+[85/978] compile ../../third_party/skia/src/core/SkDraw.cpp
+[86/978] compile ../../third_party/skia/src/core/SkDraw_text.cpp
+[87/978] compile ../../third_party/skia/src/core/SkDraw_atlas.cpp
+[88/978] compile ../../third_party/skia/src/core/SkEdge.cpp
+[89/978] compile ../../third_party/skia/src/core/SkDraw_vertices.cpp
+[90/978] compile ../../third_party/skia/src/core/SkDrawable.cpp
+[91/978] compile ../../third_party/skia/src/core/SkEdgeBuilder.cpp
+[92/978] compile ../../third_party/skia/src/core/SkFloatingPoint.cpp
+[93/978] compile ../../third_party/skia/src/core/SkEdgeClipper.cpp
+[94/978] compile ../../third_party/skia/src/core/SkExecutor.cpp
+[95/978] compile ../../third_party/skia/src/core/SkFlattenable.cpp
+[96/978] compile ../../third_party/skia/src/core/SkFontDescriptor.cpp
+[97/978] compile ../../third_party/skia/src/core/SkFont.cpp
+[98/978] compile ../../third_party/skia/src/core/SkFontMetricsPriv.cpp
+[99/978] compile ../../third_party/skia/src/core/SkGaussFilter.cpp
+[100/978] compile ../../third_party/skia/src/core/SkGlobalInitialization_core.cpp
+[101/978] compile ../../third_party/skia/src/core/SkFontMgr.cpp
+[102/978] compile ../../third_party/skia/src/core/SkFontStream.cpp
+[103/978] compile ../../third_party/skia/src/core/SkFont_serial.cpp
+[104/978] compile ../../third_party/skia/src/core/SkHalf.cpp
+[105/978] compile ../../third_party/skia/src/core/SkGeometry.cpp
+[106/978] compile ../../third_party/skia/src/core/SkIDChangeListener.cpp
+[107/978] compile ../../third_party/skia/src/core/SkGraphics.cpp
+[108/978] compile ../../third_party/skia/src/core/SkGlyphRunPainter.cpp
+[109/978] compile ../../third_party/skia/src/core/SkGlyph.cpp
+[110/978] compile ../../third_party/skia/src/core/SkImageFilter.cpp
+[111/978] compile ../../third_party/skia/src/core/SkImageGenerator.cpp
+[112/978] compile ../../third_party/skia/src/core/SkImageFilterCache.cpp
+[113/978] compile ../../third_party/skia/src/core/SkImageInfo.cpp
+[114/978] compile ../../third_party/skia/src/core/SkLog.cpp
+[115/978] compile ../../third_party/skia/src/core/SkKnownRuntimeEffects.cpp
+[116/978] compile ../../third_party/skia/src/core/SkLineClipper.cpp
+[117/978] compile ../../third_party/skia/src/core/SkMalloc.cpp
+[118/978] compile ../../third_party/skia/src/core/SkLatticeIter.cpp
+[119/978] compile ../../third_party/skia/src/core/SkImageFilterTypes.cpp
+[120/978] compile ../../third_party/skia/src/core/SkM44.cpp
+[121/978] compile ../../third_party/skia/src/core/SkLocalMatrixImageFilter.cpp
+[122/978] compile ../../third_party/skia/src/core/SkMD5.cpp
+[123/978] compile ../../third_party/skia/src/core/SkMallocPixelRef.cpp
+[124/978] compile ../../third_party/skia/src/core/SkMask.cpp
+[125/978] compile ../../third_party/skia/src/core/SkMasks.cpp
+[126/978] compile ../../third_party/skia/src/core/SkMaskCache.cpp
+[127/978] compile ../../third_party/skia/src/core/SkMaskFilter.cpp
+[128/978] compile ../../third_party/skia/src/core/SkMathPriv.cpp
+[129/978] compile ../../third_party/skia/src/core/SkMaskBlurFilter.cpp
+[130/978] compile ../../third_party/skia/src/core/SkMatrixInvert.cpp
+[131/978] compile ../../third_party/skia/src/core/SkMaskGamma.cpp
+[132/978] compile ../../third_party/skia/src/core/SkMemset_opts_erms.cpp
+[133/978] compile ../../third_party/skia/src/core/SkMaskFilterBase.cpp
+[134/978] compile ../../third_party/skia/src/core/SkMemset_opts.cpp
+[135/978] compile ../../third_party/skia/src/core/SkMemset_opts_avx.cpp
+[136/978] compile ../../third_party/skia/src/core/SkMipmapDrawDownSampler.cpp
+[137/978] compile ../../third_party/skia/src/core/SkMatrix.cpp
+[138/978] compile ../../third_party/skia/src/core/SkMipmap.cpp
+[139/978] compile ../../third_party/skia/src/core/SkMipmapBuilder.cpp
+[140/978] compile ../../third_party/skia/src/core/SkMipmapAccessor.cpp
+[141/978] compile ../../third_party/skia/src/core/SkMesh.cpp
+[142/978] compile ../../third_party/skia/src/core/SkPaint.cpp
+[143/978] compile ../../third_party/skia/src/core/SkOverdrawCanvas.cpp
+[144/978] compile ../../third_party/skia/src/core/SkPaintPriv.cpp
+[145/978] compile ../../third_party/skia/src/core/SkMipmapHQDownSampler.cpp
+[146/978] compile ../../third_party/skia/src/core/SkPath.cpp
+[147/978] compile ../../third_party/skia/src/core/SkPathData.cpp
+[148/978] compile ../../third_party/skia/src/core/SkPathDump.cpp
+[149/978] compile ../../third_party/skia/src/core/SkPathIter.cpp
+[150/978] compile ../../third_party/skia/src/core/SkPathBuilder.cpp
+[151/978] compile ../../third_party/skia/src/core/SkOpts.cpp
+[152/978] compile ../../third_party/skia/src/core/SkPathEffect.cpp
+[153/978] compile ../../third_party/skia/src/core/SkPathMeasure.cpp
+[154/978] compile ../../third_party/skia/src/core/SkPathRawShapes.cpp
+[155/978] compile ../../third_party/skia/src/core/SkPathRaw.cpp
+[156/978] compile ../../third_party/skia/src/core/SkPathUtils.cpp
+[157/978] compile ../../third_party/skia/src/core/SkPathPriv.cpp
+[158/978] compile ../../third_party/skia/src/core/SkPath_interpolate.cpp
+[159/978] compile ../../third_party/skia/src/core/SkPath_serial.cpp
+[160/978] compile ../../third_party/skia/src/core/SkPicture.cpp
+[161/978] compile ../../third_party/skia/src/core/SkPictureFlat.cpp
+[162/978] compile ../../third_party/skia/src/core/SkPixelStorage.cpp
+[163/978] compile ../../third_party/skia/src/core/SkPictureData.cpp
+[164/978] compile ../../third_party/skia/src/core/SkPicturePlayback.cpp
+[165/978] compile ../../third_party/skia/src/core/SkPixelRef.cpp
+[166/978] compile ../../third_party/skia/src/core/SkPictureRecorder.cpp
+[167/978] compile ../../third_party/skia/src/core/SkPtrRecorder.cpp
+[168/978] compile ../../third_party/skia/src/core/SkPictureRecord.cpp
+[169/978] compile ../../third_party/skia/src/core/SkPoint3.cpp
+[170/978] compile ../../third_party/skia/src/core/SkPoint.cpp
+[171/978] compile ../../third_party/skia/src/core/SkQuads.cpp
+[172/978] compile ../../third_party/skia/src/core/SkRSXform.cpp
+[173/978] compile ../../third_party/skia/src/core/SkPixmap.cpp
+[174/978] compile ../../third_party/skia/src/core/SkPixmapDraw.cpp
+[175/978] compile ../../third_party/skia/src/core/SkQuadClipper.cpp
+[176/978] compile ../../third_party/skia/src/core/SkRTree.cpp
+[177/978] compile ../../third_party/skia/src/core/SkRRect.cpp
+[178/978] compile ../../third_party/skia/src/core/SkRasterClip.cpp
+[179/978] compile ../../third_party/skia/src/core/SkRasterPipeline.cpp
+[180/978] compile ../../third_party/skia/src/core/SkRasterPipelineBlitter.cpp
+[181/978] compile ../../third_party/skia/src/core/SkReadPixelsRec.cpp
+[182/978] compile ../../third_party/skia/src/core/SkReadBuffer.cpp
+[183/978] compile ../../third_party/skia/src/core/SkRecord.cpp
+[184/978] compile ../../third_party/skia/src/core/SkRecordCanvas.cpp
+[185/978] compile ../../third_party/skia/src/core/SkRecordDraw.cpp
+[186/978] compile ../../third_party/skia/src/core/SkRecords.cpp
+[187/978] compile ../../third_party/skia/src/core/SkRecordOpts.cpp
+[188/978] compile ../../third_party/skia/src/core/SkRecordedDrawable.cpp
+[189/978] compile ../../third_party/skia/src/core/SkRect.cpp
+[190/978] compile ../../third_party/skia/src/core/SkSLTypeShared.cpp
+[191/978] compile ../../third_party/skia/src/core/SkSafeMath.cpp
+[192/978] compile ../../third_party/skia/src/core/SkScalar.cpp
+[193/978] compile ../../third_party/skia/src/core/SkResourceCache.cpp
+[194/978] compile ../../third_party/skia/src/core/SkRegion_path.cpp
+[195/978] compile ../../third_party/skia/src/core/SkRegion.cpp
+[196/978] compile ../../third_party/skia/src/core/SkRuntimeBlender.cpp
+[197/978] compile ../../third_party/skia/src/core/SkScan_AntiPath.cpp
+[198/978] compile ../../third_party/skia/src/core/SkScan.cpp
+[199/978] compile ../../third_party/skia/src/core/SkRuntimeEffect.cpp
+[200/978] compile ../../third_party/skia/src/core/SkScalerContext.cpp
+[201/978] compile ../../third_party/skia/src/core/SkScan_Antihair.cpp
+[202/978] compile ../../third_party/skia/src/core/SkScan_AAAPath.cpp
+[203/978] compile ../../third_party/skia/src/core/SkSemaphore.cpp
+[204/978] compile ../../third_party/skia/src/core/SkSpinlock.cpp
+[205/978] compile ../../third_party/skia/src/core/SkSharedMutex.cpp
+[206/978] compile ../../third_party/skia/src/core/SkScan_Path.cpp
+[207/978] compile ../../third_party/skia/src/core/SkScan_Hairline.cpp
+[208/978] compile ../../third_party/skia/src/core/SkSpecialImage.cpp
+[209/978] compile ../../third_party/skia/src/core/SkSpriteBlitter_ARGB32.cpp
+[210/978] compile ../../third_party/skia/src/core/SkSharedContext.cpp
+[211/978] compile ../../third_party/skia/src/core/SkStream.cpp
+[212/978] compile ../../third_party/skia/src/core/SkString.cpp
+[213/978] compile ../../third_party/skia/src/core/SkStringUtils.cpp
+[214/978] compile ../../third_party/skia/src/core/SkStrikeCache.cpp
+[215/978] compile ../../third_party/skia/src/core/SkStrikeRef.cpp
+[216/978] compile ../../third_party/skia/src/core/SkStrike.cpp
+[217/978] compile ../../third_party/skia/src/core/SkStrikeSpec.cpp
+[218/978] compile ../../third_party/skia/src/core/SkSwizzle.cpp
+[219/978] compile ../../third_party/skia/src/core/SkStrokerPriv.cpp
+[220/978] compile ../../third_party/skia/src/core/SkStrokeRec.cpp
+[221/978] compile ../../third_party/skia/src/core/SkStroke.cpp
+[222/978] compile ../../third_party/skia/src/core/SkTDArray.cpp
+[223/978] compile ../../third_party/skia/src/core/SkSwizzler_opts_lasx.cpp
+[224/978] compile ../../third_party/skia/src/core/SkTSearch.cpp
+[225/978] compile ../../third_party/skia/src/core/SkSwizzler_opts.cpp
+[226/978] compile ../../third_party/skia/src/core/SkThreadID.cpp
+[227/978] compile ../../third_party/skia/src/core/SkSynchronizedResourceCache.cpp
+[228/978] compile ../../third_party/skia/src/core/SkTaskGroup.cpp
+[229/978] compile ../../third_party/skia/src/core/SkSwizzler_opts_ssse3.cpp
+[230/978] compile ../../third_party/skia/src/core/SkSwizzler_opts_ml3.cpp
+[231/978] compile ../../third_party/skia/src/core/SkUTF.cpp
+[232/978] compile ../../third_party/skia/src/core/SkTime.cpp
+[233/978] compile ../../third_party/skia/src/core/SkUtils.cpp
+[234/978] compile ../../third_party/skia/src/core/SkTextBlob.cpp
+[235/978] compile ../../third_party/skia/src/core/SkTypefaceCache.cpp
+[236/978] compile ../../third_party/skia/src/core/SkTypeface.cpp
+[237/978] compile ../../third_party/skia/src/core/SkUnPreMultiply.cpp
+[238/978] compile ../../third_party/skia/src/core/SkVertState.cpp
+[239/978] compile ../../third_party/skia/src/core/SkTypeface_remote.cpp
+[240/978] compile ../../third_party/skia/src/core/SkWritePixelsRec.cpp
+[241/978] compile ../../third_party/skia/src/core/SkVertices.cpp
+[242/978] compile ../../third_party/skia/src/core/SkWriteBuffer.cpp
+[243/978] compile ../../third_party/skia/src/core/SkWriter32.cpp
+[244/978] compile ../../third_party/skia/src/core/SkYUVAInfo.cpp
+[245/978] compile ../../third_party/skia/src/core/SkYUVMath.cpp
+[246/978] compile ../../third_party/skia/src/core/SkYUVAPixmaps.cpp
+[247/978] compile ../../third_party/skia/src/core/SkYUVPlanesCache.cpp
+[248/978] compile ../../third_party/skia/src/image/SkImage.cpp
+[249/978] compile ../../third_party/skia/src/image/SkImage_Base.cpp
+[250/978] compile ../../third_party/skia/src/image/SkImage_Lazy.cpp
+[251/978] compile ../../third_party/skia/src/image/SkImage_LazyFactories.cpp
+[252/978] compile ../../third_party/skia/src/image/SkImage_Picture.cpp
+[253/978] compile ../../third_party/skia/src/image/SkImage_RasterFactories.cpp
+[254/978] compile ../../third_party/skia/src/image/SkImage_Raster.cpp
+[255/978] compile ../../third_party/skia/src/image/SkPictureImageGenerator.cpp
+[256/978] compile ../../third_party/skia/src/image/SkRescaleAndReadPixels.cpp
+[257/978] compile ../../third_party/skia/src/image/SkSurface.cpp
+[258/978] compile ../../third_party/skia/src/image/SkSurface_Base.cpp
+[259/978] compile ../../third_party/skia/src/lazy/SkDiscardableMemoryPool.cpp
+[260/978] compile ../../third_party/skia/src/image/SkSurface_Null.cpp
+[261/978] compile ../../third_party/skia/src/image/SkSurface_Raster.cpp
+[262/978] compile ../../third_party/skia/src/image/SkTiledImageUtils.cpp
+[263/978] compile ../../third_party/skia/src/shaders/SkBitmapProcShader.cpp
+[264/978] compile ../../third_party/skia/src/shaders/SkEmptyShader.cpp
+[265/978] compile ../../third_party/skia/src/shaders/SkBlendShader.cpp
+[266/978] compile ../../third_party/skia/src/shaders/SkColorShader.cpp
+[267/978] compile ../../third_party/skia/src/shaders/SkColorFilterShader.cpp
+[268/978] compile ../../third_party/skia/src/shaders/SkGainmapShader.cpp
+[269/978] compile ../../third_party/skia/src/shaders/SkCoordClampShader.cpp
+[270/978] compile ../../third_party/skia/src/shaders/SkLocalMatrixShader.cpp
+[271/978] compile ../../third_party/skia/src/shaders/SkPerlinNoiseShaderImpl.cpp
+[272/978] compile ../../third_party/skia/src/shaders/SkShader.cpp
+[273/978] compile ../../third_party/skia/src/shaders/SkImageShader.cpp
+[274/978] compile ../../third_party/skia/src/shaders/SkPictureShader.cpp
+[275/978] compile ../../third_party/skia/src/shaders/SkRuntimeShader.cpp
+[276/978] compile ../../third_party/skia/src/shaders/SkShaderBase.cpp
+[277/978] compile ../../third_party/skia/src/shaders/SkTransformShader.cpp
+[278/978] stamp obj/fontmgr_mac_ct.stamp
+[279/978] stamp obj/fontmgr_win.stamp
+[280/978] stamp obj/fontmgr_win_gdi.stamp
+[281/978] stamp obj/png_decode_libpng.stamp
+[282/978] stamp obj/png_encode_libpng.stamp
+[283/978] stamp obj/typeface_fontations.stamp
+[284/978] stamp obj/typeface_freetype.stamp
+[285/978] compile ../../third_party/skia/src/shaders/SkWorkingColorSpaceShader.cpp
+[286/978] compile ../../third_party/skia/src/shaders/SkTriColorShader.cpp
+[287/978] compile ../../third_party/skia/src/text/SlugFromBuffer.cpp
+[288/978] compile ../../third_party/skia/src/text/GlyphRun.cpp
+[289/978] compile ../../third_party/skia/src/gpu/Blend.cpp
+[290/978] compile ../../third_party/skia/src/gpu/BlendFormula.cpp
+[291/978] compile ../../third_party/skia/src/text/StrikeForGPU.cpp
+[292/978] stamp obj/core.stamp
+[293/978] compile ../../third_party/skia/src/gpu/GlobalResourceStats.cpp
+[294/978] compile ../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:200:29: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  200 |                             SK_FONTCONFIGPARSER_WARNING("'%c%c%c%c' axis specified more than once",
+      |                             ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:200:29: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  200 |                             SK_FONTCONFIGPARSER_WARNING("'%c%c%c%c' axis specified more than once",
+      |                             ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:208:21: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  208 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid axis tag", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:208:21: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  208 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid axis tag", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:214:21: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  214 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid axis stylevalue", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:214:21: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  214 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid axis stylevalue", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:244:21: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  244 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid weight", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:244:21: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  244 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid weight", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:255:21: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  255 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid index", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:255:21: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  255 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid index", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:401:21: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  401 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid weight", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:401:21: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  401 |                     SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid weight", value);
+      |                     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:409:13: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  409 |             SK_FONTCONFIGPARSER_WARNING("'%s' alias target not found", to.c_str());
+      |             ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:409:13: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  409 |             SK_FONTCONFIGPARSER_WARNING("'%s' alias target not found", to.c_str());
+      |             ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:476:25: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  476 |                         SK_FONTCONFIGPARSER_WARNING("'%s' unexpected variant found\n"
+      |                         ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:476:25: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  476 |                         SK_FONTCONFIGPARSER_WARNING("'%s' unexpected variant found\n"
+      |                         ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:492:25: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  492 |                         SK_FONTCONFIGPARSER_WARNING("'%s' unexpected language found\n"
+      |                         ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:492:25: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  492 |                         SK_FONTCONFIGPARSER_WARNING("'%s' unexpected language found\n"
+      |                         ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:499:25: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  499 |                         SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid index", value);
+      |                         ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:499:25: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  499 |                         SK_FONTCONFIGPARSER_WARNING("'%s' is an invalid index", value);
+      |                         ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:660:13: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  660 |             SK_FONTCONFIGPARSER_WARNING("'%s' tag not recognized, skipping", tag);
+      |             ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:660:13: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  660 |             SK_FONTCONFIGPARSER_WARNING("'%s' tag not recognized, skipping", tag);
+      |             ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:701:5: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  701 |     SK_FONTCONFIGPARSER_WARNING("'%s' entity declaration found, stopping processing", entityName);
+      |     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:141:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  141 |              (int)XML_GetCurrentLineNumber(self->fParser),                        \
+      |                   ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:701:5: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  701 |     SK_FONTCONFIGPARSER_WARNING("'%s' entity declaration found, stopping processing", entityName);
+      |     ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:142:19: note: expanded from macro 'SK_FONTCONFIGPARSER_WARNING'
+  142 |              (int)XML_GetCurrentColumnNumber(self->fParser),                      \
+      |                   ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:761:24: warning: 'XML_GetCurrentLineNumber' is deprecated: please use XML_GetCurrentLineNumber64 instead [-Wdeprecated-declarations]
+  761 |             int line = XML_GetCurrentLineNumber(parser);
+      |                        ^
+/usr/include/expat.h:972:1: note: 'XML_GetCurrentLineNumber' has been explicitly marked deprecated here
+  972 | XML_ATTR_DEPRECATED("please use XML_GetCurrentLineNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+../../third_party/skia/src/ports/SkFontMgr_android_parser.cpp:762:26: warning: 'XML_GetCurrentColumnNumber' is deprecated: please use XML_GetCurrentColumnNumber64 instead [-Wdeprecated-declarations]
+  762 |             int column = XML_GetCurrentColumnNumber(parser);
+      |                          ^
+/usr/include/expat.h:975:1: note: 'XML_GetCurrentColumnNumber' has been explicitly marked deprecated here
+  975 | XML_ATTR_DEPRECATED("please use XML_GetCurrentColumnNumber64 instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+26 warnings generated.
+[295/978] compile ../../third_party/skia/src/gpu/BlurUtils.cpp
+[296/978] compile ../../third_party/skia/src/gpu/MutableTextureState.cpp
+[297/978] compile ../../third_party/skia/src/gpu/DataUtils.cpp
+[298/978] compile ../../third_party/skia/src/gpu/DitherUtils.cpp
+[299/978] compile ../../third_party/skia/src/gpu/RectanizerSkyline.cpp
+[300/978] compile ../../third_party/skia/src/gpu/GradientBitmap.cpp
+[301/978] compile ../../third_party/skia/src/gpu/RectanizerPow2.cpp
+[302/978] compile ../../third_party/skia/src/gpu/ShaderErrorHandler.cpp
+[303/978] compile ../../third_party/skia/src/gpu/ResourceKey.cpp
+[304/978] compile ../../third_party/skia/src/gpu/SkBackingFit.cpp
+[305/978] compile ../../third_party/skia/src/gpu/SkSLToBackend.cpp
+[306/978] compile ../../third_party/skia/src/gpu/Swizzle.cpp
+[307/978] compile ../../third_party/skia/src/gpu/tessellate/FixedCountBufferUtils.cpp
+[308/978] compile ../../third_party/skia/src/gpu/tessellate/Tessellation.cpp
+[309/978] compile ../../third_party/skia/src/text/gpu/DistanceFieldAdjustTable.cpp
+[310/978] compile ../../third_party/skia/src/gpu/TiledTextureUtils.cpp
+[311/978] compile ../../third_party/skia/src/text/gpu/SDFMaskFilter.cpp
+[312/978] compile ../../third_party/skia/src/text/gpu/GlyphVector.cpp
+[313/978] compile ../../third_party/skia/src/text/gpu/SubRunAllocator.cpp
+[314/978] compile ../../third_party/skia/src/text/gpu/Slug.cpp
+[315/978] compile ../../third_party/skia/src/text/gpu/StrikeCache.cpp
+[316/978] compile ../../third_party/skia/src/text/gpu/SlugImpl.cpp
+[317/978] compile ../../third_party/skia/src/text/gpu/SkChromeRemoteGlyphCache.cpp
+[318/978] compile ../../third_party/skia/src/text/gpu/SubRunControl.cpp
+[319/978] compile ../../third_party/skia/src/text/gpu/TextBlob.cpp
+[320/978] compile ../../third_party/skia/src/text/gpu/TextBlobRedrawCoordinator.cpp
+[321/978] compile ../../third_party/skia/src/text/gpu/VertexFiller.cpp
+[322/978] compile ../../third_party/skia/src/text/gpu/SubRunContainer.cpp
+[323/978] compile ../../third_party/skia/src/sksl/codegen/SkSLPipelineStageCodeGenerator.cpp
+[324/978] compile ../../third_party/skia/src/ports/SkTypeface_proxy.cpp
+[325/978] compile ../../third_party/skia/modules/skcms/src/skcms_TransformHsw.cc
+[326/978] stamp obj/third_party/expat/expat.stamp
+[327/978] compile ../../third_party/skia/src/sksl/codegen/SkSLGLSLCodeGenerator.cpp
+[328/978] compile ../../third_party/skia/modules/skcms/src/skcms_TransformSkx.cc
+[329/978] compile ../../third_party/skia/src/ports/SkFontConfigInterface.cpp
+[330/978] compile ../../third_party/skia/src/ports/SkFontConfigInterface_direct.cpp
+[331/978] compile ../../third_party/skia/src/sksl/codegen/SkSLMetalCodeGenerator.cpp
+[332/978] stamp obj/fontmgr_android_parser.stamp
+[333/978] compile ../../third_party/skia/src/ports/SkFontConfigInterface_direct_factory.cpp
+[334/978] compile ../../third_party/skia/src/sksl/codegen/SkSLWGSLCodeGenerator.cpp
+[335/978] compile ../../third_party/skia/src/ports/SkFontMgr_FontConfigInterface.cpp
+[336/978] compile ../../third_party/skia/src/sksl/codegen/SkSLSPIRVCodeGenerator.cpp
+[337/978] compile ../../third_party/skia/src/ports/SkFontMgr_android.cpp
+[338/978] compile ../../third_party/skia/src/ports/SkFontMgr_fontconfig.cpp
+[339/978] compile ../../third_party/skia/src/gpu/ganesh/GrAtlasTypes.cpp
+[340/978] compile ../../third_party/skia/src/gpu/ganesh/GrBackendSemaphore.cpp
+[341/978] compile ../../third_party/skia/src/gpu/ganesh/GrAttachment.cpp
+[342/978] compile ../../third_party/skia/src/gpu/ganesh/ClipStack.cpp
+[343/978] compile ../../third_party/skia/src/gpu/ganesh/GrAuditTrail.cpp
+[344/978] compile ../../third_party/skia/src/gpu/ganesh/Device_drawTexture.cpp
+[345/978] compile ../../third_party/skia/src/gpu/ganesh/GrBackendSurface.cpp
+[346/978] compile ../../third_party/skia/src/gpu/ganesh/Device.cpp
+[347/978] compile ../../third_party/skia/src/gpu/ganesh/GrBackendUtils.cpp
+[348/978] compile ../../third_party/skia/src/gpu/ganesh/GrBackendTextureImageGenerator.cpp
+[349/978] compile ../../third_party/skia/src/gpu/ganesh/GrBufferUpdateRenderTask.cpp
+[350/978] compile ../../third_party/skia/src/gpu/ganesh/GrBufferTransferRenderTask.cpp
+[351/978] compile ../../third_party/skia/src/gpu/ganesh/GrBufferAllocPool.cpp
+[352/978] compile ../../third_party/skia/src/gpu/ganesh/GrCanvas.cpp
+[353/978] compile ../../third_party/skia/src/gpu/ganesh/GrBlurUtils.cpp
+[354/978] compile ../../third_party/skia/src/gpu/ganesh/GrColorInfo.cpp
+[355/978] compile ../../third_party/skia/src/gpu/ganesh/GrColorSpaceXform.cpp
+[356/978] compile ../../third_party/skia/src/gpu/ganesh/GrCaps.cpp
+[357/978] compile ../../third_party/skia/src/gpu/ganesh/GrClientMappedBufferManager.cpp
+[358/978] compile ../../third_party/skia/src/gpu/ganesh/GrContextThreadSafeProxy.cpp
+[359/978] compile ../../third_party/skia/src/gpu/ganesh/GrDataUtils.cpp
+[360/978] compile ../../third_party/skia/src/gpu/ganesh/GrContext_Base.cpp
+[361/978] compile ../../third_party/skia/src/gpu/ganesh/GrCopyRenderTask.cpp
+[362/978] compile ../../third_party/skia/src/gpu/ganesh/GrDDLContext.cpp
+[363/978] compile ../../third_party/skia/src/gpu/ganesh/GrDDLTask.cpp
+[364/978] compile ../../third_party/skia/src/gpu/ganesh/GrDefaultGeoProcFactory.cpp
+[365/978] compile ../../third_party/skia/src/gpu/ganesh/GrDistanceFieldGenFromVector.cpp
+[366/978] compile ../../third_party/skia/src/gpu/ganesh/GrDeferredDisplayList.cpp
+[367/978] compile ../../third_party/skia/src/gpu/ganesh/GrDeferredDisplayListRecorder.cpp
+[368/978] compile ../../third_party/skia/src/gpu/ganesh/GrDriverBugWorkarounds.cpp
+[369/978] compile ../../third_party/skia/src/gpu/ganesh/GrDrawOpAtlas.cpp
+[370/978] compile ../../third_party/skia/src/gpu/ganesh/GrDirectContextPriv.cpp
+[371/978] compile ../../third_party/skia/src/gpu/ganesh/GrDrawOpTest.cpp
+[372/978] compile ../../third_party/skia/src/gpu/ganesh/GrDirectContext.cpp
+[373/978] compile ../../third_party/skia/src/gpu/ganesh/GrFixedClip.cpp
+[374/978] compile ../../third_party/skia/src/gpu/ganesh/GrDynamicAtlas.cpp
+[375/978] compile ../../third_party/skia/src/gpu/ganesh/GrEagerVertexAllocator.cpp
+[376/978] compile ../../third_party/skia/src/gpu/ganesh/GrDrawingManager.cpp
+[377/978] compile ../../third_party/skia/src/gpu/ganesh/GrFragmentProcessor.cpp
+[378/978] compile ../../third_party/skia/src/gpu/ganesh/GrGeometryProcessor.cpp
+[379/978] compile ../../third_party/skia/src/gpu/ganesh/GrGpuBuffer.cpp
+[380/978] compile ../../third_party/skia/src/gpu/ganesh/GrGpu.cpp
+[381/978] compile ../../third_party/skia/src/gpu/ganesh/GrFragmentProcessors.cpp
+[382/978] compile ../../third_party/skia/src/gpu/ganesh/GrMemoryPool.cpp
+[383/978] compile ../../third_party/skia/src/gpu/ganesh/GrImageInfo.cpp
+[384/978] compile ../../third_party/skia/src/gpu/ganesh/GrGpuResource.cpp
+[385/978] compile ../../third_party/skia/src/gpu/ganesh/GrImageContext.cpp
+[386/978] compile ../../third_party/skia/src/gpu/ganesh/GrManagedResource.cpp
+[387/978] compile ../../third_party/skia/src/gpu/ganesh/GrMeshDrawTarget.cpp
+[388/978] compile ../../third_party/skia/src/gpu/ganesh/GrMeshBuffers.cpp
+[389/978] compile ../../third_party/skia/src/gpu/ganesh/GrOnFlushResourceProvider.cpp
+[390/978] compile ../../third_party/skia/src/gpu/ganesh/GrOpFlushState.cpp
+[391/978] compile ../../third_party/skia/src/gpu/ganesh/GrPaint.cpp
+[392/978] compile ../../third_party/skia/src/gpu/ganesh/GrOpsRenderPass.cpp
+[393/978] compile ../../third_party/skia/src/gpu/ganesh/GrProcessorUnitTest.cpp
+[394/978] compile ../../third_party/skia/src/gpu/ganesh/GrProcessor.cpp
+[395/978] compile ../../third_party/skia/src/gpu/ganesh/GrPersistentCacheUtils.cpp
+[396/978] compile ../../third_party/skia/src/gpu/ganesh/GrPipeline.cpp
+[397/978] compile ../../third_party/skia/src/gpu/ganesh/GrPromiseImageTexture.cpp
+[398/978] compile ../../third_party/skia/src/gpu/ganesh/GrProcessorAnalysis.cpp
+[399/978] compile ../../third_party/skia/src/gpu/ganesh/GrProcessorSet.cpp
+[400/978] compile ../../third_party/skia/src/gpu/ganesh/GrProgramDesc.cpp
+[401/978] compile ../../third_party/skia/src/gpu/ganesh/GrProgramInfo.cpp
+[402/978] compile ../../third_party/skia/src/gpu/ganesh/GrRenderTarget.cpp
+[403/978] compile ../../third_party/skia/src/gpu/ganesh/GrRenderTargetProxy.cpp
+[404/978] compile ../../third_party/skia/src/gpu/ganesh/GrRecordingContextPriv.cpp
+[405/978] compile ../../third_party/skia/src/gpu/ganesh/GrRecordingContext.cpp
+[406/978] compile ../../third_party/skia/src/gpu/ganesh/GrProxyProvider.cpp
+[407/978] compile ../../third_party/skia/src/gpu/ganesh/GrRenderTask.cpp
+[408/978] compile ../../third_party/skia/src/gpu/ganesh/GrRenderTaskCluster.cpp
+[409/978] compile ../../third_party/skia/src/gpu/ganesh/GrSPIRVVaryingHandler.cpp
+[410/978] compile ../../third_party/skia/src/gpu/ganesh/GrResourceAllocator.cpp
+[411/978] compile ../../third_party/skia/src/gpu/ganesh/GrResourceProvider.cpp
+[412/978] compile ../../third_party/skia/src/gpu/ganesh/GrRingBuffer.cpp
+[413/978] compile ../../third_party/skia/src/gpu/ganesh/GrSPIRVUniformHandler.cpp
+[414/978] compile ../../third_party/skia/src/gpu/ganesh/GrResourceCache.cpp
+[415/978] compile ../../third_party/skia/src/gpu/ganesh/GrShaderVar.cpp
+[416/978] compile ../../third_party/skia/src/gpu/ganesh/GrShaderCaps.cpp
+[417/978] compile ../../third_party/skia/src/gpu/ganesh/GrStencilSettings.cpp
+[418/978] compile ../../third_party/skia/src/gpu/ganesh/GrStyle.cpp
+[419/978] compile ../../third_party/skia/src/gpu/ganesh/GrSWMaskHelper.cpp
+[420/978] compile ../../third_party/skia/src/gpu/ganesh/GrTestUtils.cpp
+[421/978] compile ../../third_party/skia/src/gpu/ganesh/GrStagingBufferManager.cpp
+[422/978] compile ../../third_party/skia/src/gpu/ganesh/GrSurfaceCharacterization.cpp
+[423/978] compile ../../third_party/skia/src/gpu/ganesh/GrSurfaceProxyView.cpp
+[424/978] compile ../../third_party/skia/src/gpu/ganesh/GrSurface.cpp
+[425/978] compile ../../third_party/skia/src/gpu/ganesh/GrSurfaceProxy.cpp
+[426/978] compile ../../third_party/skia/src/gpu/ganesh/GrTexture.cpp
+[427/978] compile ../../third_party/skia/src/gpu/ganesh/GrTextureProxyCacheAccess.cpp
+[428/978] compile ../../third_party/skia/src/gpu/ganesh/GrTextureProxy.cpp
+[429/978] compile ../../third_party/skia/src/gpu/ganesh/GrThreadSafePipelineBuilder.cpp
+[430/978] compile ../../third_party/skia/src/gpu/ganesh/GrTextureRenderTargetProxy.cpp
+[431/978] compile ../../third_party/skia/src/gpu/ganesh/GrTextureResolveRenderTask.cpp
+[432/978] compile ../../third_party/skia/src/gpu/ganesh/GrUniformDataManager.cpp
+[433/978] compile ../../third_party/skia/src/gpu/ganesh/GrUtil.cpp
+[434/978] compile ../../third_party/skia/src/gpu/ganesh/GrThreadSafeCache.cpp
+[435/978] compile ../../third_party/skia/src/gpu/ganesh/GrVertexChunkArray.cpp
+[436/978] compile ../../third_party/skia/src/gpu/ganesh/GrTransferFromRenderTask.cpp
+[437/978] compile ../../third_party/skia/src/gpu/ganesh/GrYUVABackendTextures.cpp
+[438/978] compile ../../third_party/skia/src/gpu/ganesh/GrWaitRenderTask.cpp
+[439/978] compile ../../third_party/skia/src/gpu/ganesh/GrXferProcessor.cpp
+[440/978] compile ../../third_party/skia/src/gpu/ganesh/GrWritePixelsRenderTask.cpp
+[441/978] compile ../../third_party/skia/src/gpu/ganesh/GrYUVATextureProxies.cpp
+[442/978] compile ../../third_party/skia/src/gpu/ganesh/PathRenderer.cpp
+[443/978] compile ../../third_party/skia/src/gpu/ganesh/PathRendererChain.cpp
+[444/978] compile ../../third_party/skia/src/gpu/ganesh/SkGr.cpp
+[445/978] compile ../../third_party/skia/src/gpu/ganesh/StencilMaskHelper.cpp
+[446/978] compile ../../third_party/skia/src/gpu/ganesh/SurfaceContext.cpp
+[447/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrBezierEffect.cpp
+[448/978] compile ../../third_party/skia/src/gpu/ganesh/SurfaceFillContext.cpp
+[449/978] compile ../../third_party/skia/src/gpu/ganesh/SurfaceDrawContext.cpp
+[450/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrBitmapTextGeoProc.cpp
+[451/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrBicubicEffect.cpp
+[452/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp
+[453/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrConvexPolyEffect.cpp
+[454/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrColorTableEffect.cpp
+[455/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrCoverageSetOpXP.cpp
+[456/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrCustomXfermode.cpp
+[457/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrDisableColorXP.cpp
+[458/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrDistanceFieldGeoProc.cpp
+[459/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrOvalEffect.cpp
+[460/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrMatrixEffect.cpp
+[461/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrModulateAtlasCoverageEffect.cpp
+[462/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrPerlinNoise2Effect.cpp
+[463/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrPorterDuffXferProcessor.cpp
+[464/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrRRectEffect.cpp
+[465/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrShadowGeoProc.cpp
+[466/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrSkSLFP.cpp
+[467/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrTextureEffect.cpp
+[468/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrAAConvexTessellator.cpp
+[469/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrPathUtils.cpp
+[470/978] compile ../../third_party/skia/src/gpu/ganesh/effects/GrYUVtoRGBEffect.cpp
+[471/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrQuad.cpp
+[472/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrAATriangulator.cpp
+[473/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrShape.cpp
+[474/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrQuadUtils.cpp
+[475/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrStyledShape.cpp
+[476/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLBlend.cpp
+[477/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLProgramDataManager.cpp
+[478/978] compile ../../third_party/skia/src/gpu/ganesh/geometry/GrTriangulator.cpp
+[479/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLUniformHandler.cpp
+[480/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.cpp
+[481/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLProgramBuilder.cpp
+[482/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLShaderBuilder.cpp
+[483/978] compile ../../third_party/skia/src/gpu/ganesh/gradients/GrGradientBitmapCache.cpp
+[484/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLVarying.cpp
+[485/978] compile ../../third_party/skia/src/gpu/ganesh/image/GrMippedBitmap.cpp
+[486/978] compile ../../third_party/skia/src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.cpp
+[487/978] compile ../../third_party/skia/src/gpu/ganesh/gradients/GrGradientShader.cpp
+[488/978] compile ../../third_party/skia/src/gpu/ganesh/image/GrTextureGenerator.cpp
+[489/978] compile ../../third_party/skia/src/gpu/ganesh/image/GrImageUtils.cpp
+[490/978] compile ../../third_party/skia/src/gpu/ganesh/image/SkImage_Ganesh.cpp
+[491/978] compile ../../third_party/skia/src/gpu/ganesh/image/SkImage_GaneshBase.cpp
+[492/978] compile ../../third_party/skia/src/gpu/ganesh/image/SkImage_GaneshFactories.cpp
+[493/978] compile ../../third_party/skia/src/gpu/ganesh/image/SkImage_GaneshYUVA.cpp
+[494/978] compile ../../third_party/skia/src/gpu/ganesh/image/SkImage_LazyTexture.cpp
+[495/978] compile ../../third_party/skia/src/gpu/ganesh/image/SkImage_RasterPinnable.cpp
+[496/978] compile ../../third_party/skia/src/gpu/ganesh/mock/GrMockBackendSurface.cpp
+[497/978] compile ../../third_party/skia/src/gpu/ganesh/image/SkSpecialImage_Ganesh.cpp
+[498/978] compile ../../third_party/skia/src/gpu/ganesh/mock/GrMockTypes.cpp
+[499/978] compile ../../third_party/skia/src/gpu/ganesh/mock/GrMockCaps.cpp
+[500/978] compile ../../third_party/skia/src/gpu/ganesh/mock/GrMockGpu.cpp
+[501/978] compile ../../third_party/skia/src/gpu/ganesh/ops/AtlasInstancedHelper.cpp
+[502/978] compile ../../third_party/skia/src/gpu/ganesh/ops/AAConvexPathRenderer.cpp
+[503/978] compile ../../third_party/skia/src/gpu/ganesh/ops/AALinearizingConvexPathRenderer.cpp
+[504/978] compile ../../third_party/skia/src/gpu/ganesh/ops/AAHairLinePathRenderer.cpp
+[505/978] compile ../../third_party/skia/src/gpu/ganesh/ops/AtlasPathRenderer.cpp
+[506/978] compile ../../third_party/skia/src/gpu/ganesh/ops/AtlasRenderTask.cpp
+[507/978] compile ../../third_party/skia/src/gpu/ganesh/ops/ClearOp.cpp
+[508/978] compile ../../third_party/skia/src/gpu/ganesh/ops/DashLinePathRenderer.cpp
+[509/978] compile ../../third_party/skia/src/gpu/ganesh/ops/AtlasTextOp.cpp
+[510/978] compile ../../third_party/skia/src/gpu/ganesh/ops/DashOp.cpp
+[511/978] compile ../../third_party/skia/src/gpu/ganesh/ops/DefaultPathRenderer.cpp
+[512/978] compile ../../third_party/skia/src/gpu/ganesh/ops/DrawAtlasOp.cpp
+[513/978] compile ../../third_party/skia/src/gpu/ganesh/ops/DrawableOp.cpp
+[514/978] compile ../../third_party/skia/src/gpu/ganesh/ops/DrawAtlasPathOp.cpp
+[515/978] compile ../../third_party/skia/src/gpu/ganesh/ops/DrawMeshOp.cpp
+[516/978] compile ../../third_party/skia/src/gpu/ganesh/ops/FillRRectOp.cpp
+[517/978] compile ../../third_party/skia/src/gpu/ganesh/ops/FillRectOp.cpp
+[518/978] compile ../../third_party/skia/src/gpu/ganesh/ops/GrMeshDrawOp.cpp
+[519/978] compile ../../third_party/skia/src/gpu/ganesh/ops/GrOp.cpp
+[520/978] compile ../../third_party/skia/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.cpp
+[521/978] compile ../../third_party/skia/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.cpp
+[522/978] compile ../../third_party/skia/src/gpu/ganesh/ops/GrOvalOpFactory.cpp
+[523/978] compile ../../third_party/skia/src/gpu/ganesh/ops/LatticeOp.cpp
+[524/978] compile ../../third_party/skia/src/gpu/ganesh/ops/OpsTask.cpp
+[525/978] compile ../../third_party/skia/src/gpu/ganesh/ops/PathInnerTriangulateOp.cpp
+[526/978] compile ../../third_party/skia/src/gpu/ganesh/ops/PathStencilCoverOp.cpp
+[527/978] compile ../../third_party/skia/src/gpu/ganesh/ops/PathTessellateOp.cpp
+[528/978] compile ../../third_party/skia/src/gpu/ganesh/ops/RegionOp.cpp
+[529/978] compile ../../third_party/skia/src/gpu/ganesh/ops/QuadPerEdgeAA.cpp
+[530/978] compile ../../third_party/skia/src/gpu/ganesh/ops/SmallPathShapeData.cpp
+[531/978] compile ../../third_party/skia/src/gpu/ganesh/ops/SmallPathAtlasMgr.cpp
+[532/978] compile ../../third_party/skia/src/gpu/ganesh/ops/ShadowRRectOp.cpp
+[533/978] compile ../../third_party/skia/src/gpu/ganesh/ops/SmallPathRenderer.cpp
+[534/978] compile ../../third_party/skia/src/gpu/ganesh/ops/StrokeRectOp.cpp
+[535/978] compile ../../third_party/skia/src/gpu/ganesh/ops/SoftwarePathRenderer.cpp
+[536/978] compile ../../third_party/skia/src/gpu/ganesh/ops/TessellationPathRenderer.cpp
+[537/978] compile ../../third_party/skia/src/gpu/ganesh/ops/StrokeTessellateOp.cpp
+[538/978] compile ../../third_party/skia/src/gpu/ganesh/ops/TextureOp.cpp
+[539/978] compile ../../third_party/skia/src/gpu/ganesh/tessellate/GrTessellationShader.cpp
+[540/978] compile ../../third_party/skia/src/gpu/ganesh/tessellate/GrStrokeTessellationShader.cpp
+[541/978] compile ../../third_party/skia/src/gpu/ganesh/tessellate/GrPathTessellationShader.cpp
+[542/978] compile ../../third_party/skia/src/gpu/ganesh/ops/TriangulatingPathRenderer.cpp
+[543/978] compile ../../third_party/skia/src/gpu/ganesh/surface/SkSurface_Ganesh.cpp
+[544/978] compile ../../third_party/skia/src/gpu/ganesh/text/TextStrike.cpp
+[545/978] compile ../../third_party/skia/src/gpu/ganesh/gl/egl/GrGLMakeEGLInterface.cpp
+[546/978] compile ../../third_party/skia/src/gpu/ganesh/gl/egl/GrGLMakeNativeInterface_egl.cpp
+[547/978] compile ../../third_party/skia/src/gpu/ganesh/text/GrAtlasManager.cpp
+[548/978] compile ../../third_party/skia/src/gpu/ganesh/tessellate/PathTessellator.cpp
+[549/978] compile ../../third_party/skia/src/gpu/ganesh/text/GlyphData.cpp
+[550/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLAssembleGLESInterfaceAutogen.cpp
+[551/978] compile ../../third_party/skia/src/gpu/ganesh/tessellate/StrokeTessellator.cpp
+[552/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLAssembleHelpers.cpp
+[553/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLAssembleWebGLInterfaceAutogen.cpp
+[554/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLAssembleGLInterfaceAutogen.cpp
+[555/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLAssembleInterface.cpp
+[556/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLBackendSurface.cpp
+[557/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLContext.cpp
+[558/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLAttachment.cpp
+[559/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLExtensions.cpp
+[560/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLBuffer.cpp
+[561/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLCaps.cpp
+[562/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLGLSL.cpp
+[563/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLDirectContext.cpp
+[564/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLInterfaceAutogen.cpp
+[565/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLFinishCallbacks.cpp
+[566/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLGpuProgramCache.cpp
+[567/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLProgram.cpp
+[568/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLOpsRenderPass.cpp
+[569/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLGpu.cpp
+[570/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLProgramDataManager.cpp
+[571/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLTypesPriv.cpp
+[572/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLRenderTarget.cpp
+[573/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLSemaphore.cpp
+[574/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLUtil.cpp
+[575/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLTexture.cpp
+[576/978] stamp obj/gpu_shared.stamp
+[577/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLTextureRenderTarget.cpp
+[578/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLUniformHandler.cpp
+[579/978] compile ../../third_party/skia/src/codec/SkJpegDecoderMgr.cpp
+[580/978] compile ../../third_party/skia/src/codec/SkJpegCodec.cpp
+[581/978] compile ../../third_party/skia/src/gpu/ganesh/gl/GrGLVertexArray.cpp
+[582/978] compile ../../third_party/skia/src/gpu/ganesh/gl/builders/GrGLShaderStringBuilder.cpp
+[583/978] compile ../../third_party/skia/src/codec/SkJpegMetadataDecoderImpl.cpp
+[584/978] stamp obj/minify_sksl.stamp
+[585/978] compile ../../third_party/skia/src/encode/SkJPEGWriteUtility.cpp
+[586/978] compile ../../third_party/skia/src/codec/SkJpegUtility.cpp
+[587/978] compile ../../third_party/skia/src/codec/SkJpegSourceMgr.cpp
+[588/978] stamp obj/run_sksllex.stamp
+[589/978] stamp obj/typeface_proxy.stamp
+[590/978] compile ../../third_party/skia/src/gpu/ganesh/gl/builders/GrGLProgramBuilder.cpp
+[591/978] compile ../../third_party/skia/src/encode/SkJpegEncoderImpl.cpp
+[592/978] compile ../../third_party/skia/src/pdf/SkDocument_PDF_None.cpp
+[593/978] compile ../../third_party/skia/src/xml/SkDOM.cpp
+[594/978] compile ../../third_party/skia/src/xml/SkXMLParser.cpp
+../../third_party/skia/src/xml/SkXMLParser.cpp:179:5: warning: 'XML_SetHashSalt' is deprecated: please use XML_SetHashSalt16Bytes instead [-Wdeprecated-declarations]
+  179 |     XML_SetHashSalt(ctx.fXMLParser, get_hash_salt());
+      |     ^
+/usr/include/expat.h:932:1: note: 'XML_SetHashSalt' has been explicitly marked deprecated here
+  932 | XML_ATTR_DEPRECATED("please use XML_SetHashSalt16Bytes instead")
+      | ^
+/usr/include/expat_external.h:133:22: note: expanded from macro 'XML_ATTR_DEPRECATED'
+  133 |       __attribute__((__deprecated__(message)))
+      |                      ^
+1 warning generated.
+[595/978] compile ../../third_party/skia/src/xml/SkXMLWriter.cpp
+[596/978] compile ../../third_party/skia/src/svg/SkSVGCanvas.cpp
+[597/978] compile ../../third_party/skia/src/codec/SkXmp.cpp
+[598/978] stamp obj/modules/skcms/skcms_TransformHsw.stamp
+[599/978] stamp obj/modules/skcms/skcms_TransformSkx.stamp
+[600/978] stamp obj/third_party/fontconfig.stamp
+[601/978] stamp obj/third_party/libjpeg-turbo/libjpeg.stamp
+[602/978] stamp obj/android_utils.stamp
+[603/978] stamp obj/avif.stamp
+[604/978] stamp obj/crabbyavif.stamp
+[605/978] stamp obj/fontmgr_FontConfigInterface.stamp
+[606/978] stamp obj/fontmgr_android.stamp
+[607/978] stamp obj/fontmgr_android_ndk.stamp
+[608/978] stamp obj/fontmgr_custom_directory.stamp
+[609/978] stamp obj/fontmgr_custom_embedded.stamp
+[610/978] stamp obj/fontmgr_custom_empty.stamp
+[611/978] stamp obj/fontmgr_fontations_empty.stamp
+[612/978] stamp obj/fontmgr_fontconfig.stamp
+[613/978] stamp obj/gpu.stamp
+[614/978] stamp obj/graphite.stamp
+[615/978] stamp obj/jpeg_decode.stamp
+[616/978] stamp obj/jpeg_encode.stamp
+[617/978] stamp obj/jpegxl_decode.stamp
+[618/978] stamp obj/lasx.stamp
+[619/978] stamp obj/ndk_images.stamp
+[620/978] stamp obj/pdf.stamp
+[621/978] stamp obj/pdf_jpeg_helpers.stamp
+[622/978] stamp obj/png_decode_rust.stamp
+[623/978] stamp obj/raw.stamp
+[624/978] stamp obj/rust_icc.stamp
+[625/978] compile ../../third_party/skia/src/opts/SkOpts_ml3.cpp
+[626/978] stamp obj/ml3.stamp
+[627/978] compile ../../third_party/skia/modules/skcms/skcms.cc
+[628/978] compile ../../third_party/skia/src/opts/SkOpts_ml4.cpp
+[629/978] stamp obj/ml4.stamp
+[630/978] compile ../../third_party/skia/src/svg/SkSVGDevice.cpp
+[631/978] compile ../../third_party/skia/src/utils/SkCharToGlyphCache.cpp
+[632/978] compile ../../third_party/skia/modules/skcms/src/skcms_TransformBaseline.cc
+[633/978] compile ../../third_party/skia/src/utils/SkCamera.cpp
+[634/978] compile ../../third_party/skia/src/utils/SkEventTracer.cpp
+[635/978] compile ../../third_party/skia/src/utils/SkFloatToDecimal.cpp
+[636/978] compile ../../third_party/skia/src/utils/SkCanvasStack.cpp
+[637/978] compile ../../third_party/skia/src/utils/SkLogHandler.cpp
+[638/978] compile ../../third_party/skia/src/utils/SkDashPath.cpp
+[639/978] compile ../../third_party/skia/src/utils/SkJSONWriter.cpp
+[640/978] compile ../../third_party/skia/src/utils/SkMatrix22.cpp
+[641/978] compile ../../third_party/skia/src/utils/SkCanvasStateUtils.cpp
+[642/978] compile ../../third_party/skia/src/utils/SkCustomTypeface.cpp
+[643/978] compile ../../third_party/skia/src/utils/SkOSPath.cpp
+[644/978] compile ../../third_party/skia/src/utils/SkMultiPictureDocument.cpp
+[645/978] compile ../../third_party/skia/src/utils/SkNullCanvas.cpp
+[646/978] compile ../../third_party/skia/src/utils/SkNWayCanvas.cpp
+[647/978] compile ../../third_party/skia/src/utils/SkPaintFilterCanvas.cpp
+[648/978] compile ../../third_party/skia/src/utils/SkOrderedFontMgr.cpp
+[649/978] compile ../../third_party/skia/src/utils/SkParseColor.cpp
+[650/978] compile ../../third_party/skia/src/utils/SkParse.cpp
+[651/978] compile ../../third_party/skia/src/utils/SkPatchUtils.cpp
+[652/978] compile ../../third_party/skia/src/utils/SkParsePath.cpp
+[653/978] compile ../../third_party/skia/src/utils/mac/SkCTFont.cpp
+[654/978] compile ../../third_party/skia/src/utils/mac/SkCTFontCreateExactCopy.cpp
+[655/978] compile ../../third_party/skia/src/utils/mac/SkCreateCGImageRef.cpp
+[656/978] compile ../../third_party/skia/src/utils/win/SkAutoCoInitialize.cpp
+[657/978] compile ../../third_party/skia/src/utils/win/SkDWrite.cpp
+[658/978] compile ../../third_party/skia/src/utils/win/SkDWriteFontFileStream.cpp
+[659/978] compile ../../third_party/skia/src/utils/win/SkDWriteGeometrySink.cpp
+[660/978] compile ../../third_party/skia/src/utils/win/SkHRESULT.cpp
+[661/978] compile ../../third_party/skia/src/utils/win/SkIStream.cpp
+[662/978] compile ../../third_party/skia/src/utils/SkPolyUtils.cpp
+[663/978] compile ../../third_party/skia/src/utils/SkShaderUtils.cpp
+[664/978] compile ../../third_party/skia/src/utils/SkShadowTessellator.cpp
+[665/978] compile ../../third_party/skia/src/utils/SkShadowUtils.cpp
+[666/978] compile ../../third_party/skia/src/effects/SkColorMatrix.cpp
+[667/978] compile ../../third_party/skia/src/utils/SkTextUtils.cpp
+[668/978] compile ../../third_party/skia/src/effects/SkColorMatrixFilter.cpp
+[669/978] compile ../../third_party/skia/src/effects/Sk1DPathEffect.cpp
+[670/978] compile ../../third_party/skia/src/effects/SkBlenders.cpp
+[671/978] compile ../../third_party/skia/src/effects/Sk2DPathEffect.cpp
+[672/978] compile ../../third_party/skia/src/effects/SkCornerPathEffect.cpp
+[673/978] compile ../../third_party/skia/src/effects/SkDashPathEffect.cpp
+[674/978] compile ../../third_party/skia/src/effects/SkEmbossMask.cpp
+[675/978] compile ../../third_party/skia/src/effects/SkDiscretePathEffect.cpp
+[676/978] compile ../../third_party/skia/src/effects/SkHighContrastFilter.cpp
+[677/978] compile ../../third_party/skia/src/effects/SkEmbossMaskFilter.cpp
+[678/978] compile ../../third_party/skia/src/effects/SkTrimPathEffect.cpp
+[679/978] compile ../../third_party/skia/src/effects/SkShaderMaskFilterImpl.cpp
+[680/978] compile ../../third_party/skia/src/effects/SkTableMaskFilter.cpp
+[681/978] compile ../../third_party/skia/src/shaders/gradients/SkLinearGradient.cpp
+[682/978] compile ../../third_party/skia/src/shaders/gradients/SkConicalGradient.cpp
+[683/978] compile ../../third_party/skia/src/shaders/gradients/SkGradientBaseShader.cpp
+[684/978] compile ../../third_party/skia/src/shaders/gradients/SkRadialGradient.cpp
+[685/978] compile ../../third_party/skia/src/effects/colorfilters/SkColorFilterBase.cpp
+[686/978] compile ../../third_party/skia/src/effects/colorfilters/SkBlendModeColorFilter.cpp
+[687/978] compile ../../third_party/skia/src/shaders/gradients/SkSweepGradient.cpp
+[688/978] compile ../../third_party/skia/src/effects/colorfilters/SkColorSpaceXformColorFilter.cpp
+[689/978] compile ../../third_party/skia/src/effects/colorfilters/SkComposeColorFilter.cpp
+[690/978] compile ../../third_party/skia/src/effects/colorfilters/SkGaussianColorFilter.cpp
+[691/978] compile ../../third_party/skia/src/effects/colorfilters/SkTableColorFilter.cpp
+[692/978] compile ../../third_party/skia/src/effects/colorfilters/SkMatrixColorFilter.cpp
+[693/978] compile ../../third_party/skia/src/effects/colorfilters/SkRuntimeColorFilter.cpp
+[694/978] compile ../../third_party/skia/src/effects/colorfilters/SkWorkingFormatColorFilter.cpp
+[695/978] compile ../../third_party/skia/src/effects/imagefilters/SkBlendImageFilter.cpp
+[696/978] compile ../../third_party/skia/src/effects/imagefilters/SkBlurImageFilter.cpp
+[697/978] compile ../../third_party/skia/src/effects/imagefilters/SkComposeImageFilter.cpp
+[698/978] compile ../../third_party/skia/src/effects/imagefilters/SkColorFilterImageFilter.cpp
+[699/978] compile ../../third_party/skia/src/effects/imagefilters/SkCropImageFilter.cpp
+[700/978] compile ../../third_party/skia/src/effects/imagefilters/SkDisplacementMapImageFilter.cpp
+[701/978] compile ../../third_party/skia/src/effects/imagefilters/SkDropShadowImageFilter.cpp
+[702/978] compile ../../third_party/skia/src/effects/imagefilters/SkImageImageFilter.cpp
+[703/978] compile ../../third_party/skia/src/effects/imagefilters/SkLightingImageFilter.cpp
+[704/978] compile ../../third_party/skia/src/effects/imagefilters/SkMagnifierImageFilter.cpp
+[705/978] compile ../../third_party/skia/src/effects/imagefilters/SkMatrixTransformImageFilter.cpp
+[706/978] compile ../../third_party/skia/src/effects/imagefilters/SkMatrixConvolutionImageFilter.cpp
+[707/978] compile ../../third_party/skia/src/effects/imagefilters/SkMergeImageFilter.cpp
+[708/978] compile ../../third_party/skia/src/effects/imagefilters/SkMorphologyImageFilter.cpp
+[709/978] compile ../../third_party/skia/src/effects/imagefilters/SkPictureImageFilter.cpp
+[710/978] compile ../../third_party/skia/src/codec/SkColorPalette.cpp
+[711/978] compile ../../third_party/skia/src/effects/imagefilters/SkShaderImageFilter.cpp
+[712/978] compile ../../third_party/skia/src/effects/imagefilters/SkRuntimeImageFilter.cpp
+[713/978] compile ../../third_party/skia/src/codec/SkCodecColorProfile.cpp
+[714/978] compile ../../third_party/skia/src/codec/SkCodec.cpp
+[715/978] compile ../../third_party/skia/src/codec/SkCodecImageGenerator.cpp
+[716/978] compile ../../third_party/skia/src/codec/SkEncodedInfo.cpp
+[717/978] compile ../../third_party/skia/src/codec/SkExif.cpp
+[718/978] compile ../../third_party/skia/src/codec/SkGainmapInfo.cpp
+[719/978] compile ../../third_party/skia/src/codec/SkHdrAgtm.cpp
+[720/978] compile ../../third_party/skia/src/codec/SkHdrAgtmParse.cpp
+[721/978] compile ../../third_party/skia/src/codec/SkParseEncodedOrigin.cpp
+[722/978] compile ../../third_party/skia/src/codec/SkHdrMetadata.cpp
+[723/978] compile ../../third_party/skia/src/codec/SkImageGenerator_FromEncoded.cpp
+[724/978] compile ../../third_party/skia/src/codec/SkMaskSwizzler.cpp
+[725/978] compile ../../third_party/skia/src/codec/SkPixmapUtils.cpp
+[726/978] compile ../../third_party/skia/src/codec/SkSampler.cpp
+[727/978] compile ../../third_party/skia/src/codec/SkTiffUtility.cpp
+[728/978] compile ../../third_party/skia/src/codec/SkSwizzler.cpp
+[729/978] compile ../../third_party/skia/src/codec/SkBmpBaseCodec.cpp
+[730/978] compile ../../third_party/skia/src/codec/SkBmpCodec.cpp
+[731/978] compile ../../third_party/skia/src/codec/SkBmpMaskCodec.cpp
+[732/978] compile ../../third_party/skia/src/codec/SkBmpRLECodec.cpp
+[733/978] compile ../../third_party/skia/src/encode/SkEncoder.cpp
+[734/978] compile ../../third_party/skia/src/codec/SkBmpStandardCodec.cpp
+[735/978] compile ../../third_party/skia/src/codec/SkWbmpCodec.cpp
+[736/978] compile ../../third_party/skia/src/sksl/SkSLContext.cpp
+[737/978] compile ../../third_party/skia/src/encode/SkICC.cpp
+[738/978] compile ../../third_party/skia/src/sksl/SkSLAnalysis.cpp
+[739/978] compile ../../third_party/skia/src/sksl/SkSLBuiltinTypes.cpp
+[740/978] compile ../../third_party/skia/src/sksl/SkSLErrorReporter.cpp
+[741/978] compile ../../third_party/skia/src/sksl/SkSLLexer.cpp
+[742/978] compile ../../third_party/skia/src/sksl/SkSLConstantFolder.cpp
+[743/978] compile ../../third_party/skia/src/sksl/SkSLCompiler.cpp
+[744/978] compile ../../third_party/skia/src/sksl/SkSLIntrinsicList.cpp
+[745/978] compile ../../third_party/skia/src/sksl/SkSLModule.cpp
+[746/978] compile ../../third_party/skia/src/sksl/SkSLMangler.cpp
+[747/978] compile ../../third_party/skia/src/sksl/SkSLOutputStream.cpp
+[748/978] compile ../../third_party/skia/src/sksl/SkSLOperator.cpp
+[749/978] compile ../../third_party/skia/src/sksl/SkSLPosition.cpp
+[750/978] compile ../../third_party/skia/src/sksl/SkSLPool.cpp
+[751/978] compile ../../third_party/skia/src/sksl/SkSLInliner.cpp
+[752/978] compile ../../third_party/skia/src/sksl/SkSLModuleLoader.cpp
+[753/978] compile ../../third_party/skia/src/sksl/SkSLSampleUsage.cpp
+[754/978] compile ../../third_party/skia/src/sksl/SkSLString.cpp
+[755/978] compile ../../third_party/skia/src/sksl/SkSLUtil.cpp
+[756/978] compile ../../third_party/skia/src/sksl/analysis/SkSLCanExitWithoutReturningValue.cpp
+[757/978] compile ../../third_party/skia/src/sksl/analysis/SkSLCheckSymbolTableCorrectness.cpp
+[758/978] compile ../../third_party/skia/src/sksl/analysis/SkSLCheckProgramStructure.cpp
+[759/978] compile ../../third_party/skia/src/sksl/analysis/SkSLGetLoopControlFlowInfo.cpp
+[760/978] compile ../../third_party/skia/src/sksl/SkSLParser.cpp
+[761/978] compile ../../third_party/skia/src/sksl/analysis/SkSLFinalizationChecks.cpp
+[762/978] compile ../../third_party/skia/src/sksl/analysis/SkSLGetLoopUnrollInfo.cpp
+[763/978] compile ../../third_party/skia/src/sksl/analysis/SkSLGetReturnComplexity.cpp
+[764/978] compile ../../third_party/skia/src/sksl/analysis/SkSLHasSideEffects.cpp
+[765/978] compile ../../third_party/skia/src/sksl/analysis/SkSLIsConstantExpression.cpp
+[766/978] compile ../../third_party/skia/src/sksl/analysis/SkSLIsTrivialExpression.cpp
+[767/978] compile ../../third_party/skia/src/sksl/analysis/SkSLIsDynamicallyUniformExpression.cpp
+[768/978] compile ../../third_party/skia/src/sksl/analysis/SkSLIsSameExpressionTree.cpp
+[769/978] compile ../../third_party/skia/src/sksl/analysis/SkSLReturnsInputAlpha.cpp
+[770/978] compile ../../third_party/skia/src/sksl/analysis/SkSLProgramUsage.cpp
+[771/978] compile ../../third_party/skia/src/sksl/analysis/SkSLSwitchCaseContainsExit.cpp
+[772/978] compile ../../third_party/skia/src/sksl/analysis/SkSLSymbolTableStackBuilder.cpp
+[773/978] compile ../../third_party/skia/src/sksl/analysis/SkSLSpecialization.cpp
+[774/978] compile ../../third_party/skia/src/sksl/ir/SkSLBinaryExpression.cpp
+[775/978] compile ../../third_party/skia/src/sksl/ir/SkSLBlock.cpp
+[776/978] compile ../../third_party/skia/src/sksl/ir/SkSLChildCall.cpp
+[777/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructor.cpp
+[778/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorArray.cpp
+[779/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorArrayCast.cpp
+[780/978] compile ../../third_party/skia/src/sksl/codegen/SkSLRasterPipelineCodeGenerator.cpp
+[781/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorCompound.cpp
+[782/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorCompoundCast.cpp
+[783/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorDiagonalMatrix.cpp
+[784/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorMatrixResize.cpp
+[785/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorScalarCast.cpp
+[786/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorSplat.cpp
+[787/978] compile ../../third_party/skia/src/sksl/ir/SkSLConstructorStruct.cpp
+[788/978] compile ../../third_party/skia/src/sksl/codegen/SkSLRasterPipelineBuilder.cpp
+[789/978] compile ../../third_party/skia/src/sksl/ir/SkSLDiscardStatement.cpp
+[790/978] compile ../../third_party/skia/src/sksl/ir/SkSLExpression.cpp
+[791/978] compile ../../third_party/skia/src/sksl/ir/SkSLDoStatement.cpp
+[792/978] compile ../../third_party/skia/src/sksl/ir/SkSLExpressionStatement.cpp
+[793/978] compile ../../third_party/skia/src/sksl/ir/SkSLExtension.cpp
+[794/978] compile ../../third_party/skia/src/sksl/ir/SkSLFieldAccess.cpp
+[795/978] compile ../../third_party/skia/src/sksl/ir/SkSLForStatement.cpp
+[796/978] compile ../../third_party/skia/src/sksl/ir/SkSLFunctionCall.cpp
+[797/978] compile ../../third_party/skia/src/sksl/ir/SkSLFunctionDefinition.cpp
+[798/978] compile ../../third_party/skia/src/sksl/ir/SkSLFunctionDeclaration.cpp
+[799/978] compile ../../third_party/skia/src/sksl/ir/SkSLIfStatement.cpp
+[800/978] compile ../../third_party/skia/src/sksl/ir/SkSLIndexExpression.cpp
+[801/978] compile ../../third_party/skia/src/sksl/ir/SkSLInterfaceBlock.cpp
+[802/978] compile ../../third_party/skia/src/sksl/ir/SkSLModifierFlags.cpp
+[803/978] compile ../../third_party/skia/src/sksl/ir/SkSLLayout.cpp
+[804/978] compile ../../third_party/skia/src/sksl/ir/SkSLLiteral.cpp
+[805/978] compile ../../third_party/skia/src/sksl/ir/SkSLModifiersDeclaration.cpp
+[806/978] compile ../../third_party/skia/src/sksl/ir/SkSLPostfixExpression.cpp
+[807/978] compile ../../third_party/skia/src/sksl/ir/SkSLProgram.cpp
+[808/978] compile ../../third_party/skia/src/sksl/ir/SkSLSwitchCase.cpp
+[809/978] compile ../../third_party/skia/src/sksl/ir/SkSLSetting.cpp
+[810/978] compile ../../third_party/skia/src/sksl/ir/SkSLPrefixExpression.cpp
+[811/978] compile ../../third_party/skia/src/sksl/ir/SkSLStructDefinition.cpp
+[812/978] compile ../../third_party/skia/src/sksl/ir/SkSLSwitchStatement.cpp
+[813/978] compile ../../third_party/skia/src/sksl/ir/SkSLSwizzle.cpp
+[814/978] compile ../../third_party/skia/src/sksl/ir/SkSLSymbol.cpp
+[815/978] compile ../../third_party/skia/src/sksl/ir/SkSLTernaryExpression.cpp
+[816/978] compile ../../third_party/skia/src/sksl/ir/SkSLSymbolTable.cpp
+[817/978] compile ../../third_party/skia/src/sksl/ir/SkSLType.cpp
+[818/978] compile ../../third_party/skia/src/sksl/ir/SkSLVariableReference.cpp
+[819/978] compile ../../third_party/skia/src/sksl/ir/SkSLTypeReference.cpp
+[820/978] compile ../../third_party/skia/src/sksl/ir/SkSLVarDeclarations.cpp
+[821/978] compile ../../third_party/skia/src/sksl/tracing/SkSLDebugTracePriv.cpp
+[822/978] compile ../../third_party/skia/src/sksl/ir/SkSLVariable.cpp
+[823/978] compile ../../third_party/skia/src/sksl/tracing/SkSLTraceHook.cpp
+[824/978] compile ../../third_party/skia/src/sksl/transform/SkSLAddConstToVarModifiers.cpp
+[825/978] compile ../../third_party/skia/src/sksl/transform/SkSLEliminateDeadFunctions.cpp
+[826/978] compile ../../third_party/skia/src/sksl/transform/SkSLEliminateDeadGlobalVariables.cpp
+[827/978] compile ../../third_party/skia/src/sksl/transform/SkSLEliminateEmptyStatements.cpp
+[828/978] compile ../../third_party/skia/src/sksl/transform/SkSLEliminateDeadLocalVariables.cpp
+[829/978] compile ../../third_party/skia/src/sksl/transform/SkSLEliminateUnnecessaryBraces.cpp
+[830/978] compile ../../third_party/skia/src/sksl/transform/SkSLEliminateUnreachableCode.cpp
+[831/978] compile ../../third_party/skia/src/sksl/transform/SkSLFindAndDeclareBuiltinFunctions.cpp
+[832/978] compile ../../third_party/skia/src/sksl/transform/SkSLFindAndDeclareBuiltinStructs.cpp
+[833/978] compile ../../third_party/skia/src/sksl/transform/SkSLFindAndDeclareBuiltinVariables.cpp
+[834/978] compile ../../third_party/skia/src/sksl/transform/SkSLHoistSwitchVarDeclarationsAtTopLevel.cpp
+[835/978] compile ../../third_party/skia/src/sksl/transform/SkSLRenamePrivateSymbols.cpp
+[836/978] compile ../../third_party/skia/src/sksl/transform/SkSLReplaceConstVarsWithLiterals.cpp
+[837/978] compile ../../third_party/skia/src/sksl/transform/SkSLTransform.cpp
+[838/978] compile ../../third_party/skia/src/sksl/transform/SkSLReplaceSplatCastsWithSwizzles.cpp
+[839/978] compile ../../third_party/skia/src/sksl/transform/SkSLRewriteIndexedSwizzle.cpp
+[840/978] compile ../../third_party/skia/src/sksl/SkSLModuleDataDefault.cpp
+[841/978] compile ../../third_party/skia/src/ports/SkOSFile_stdio.cpp
+[842/978] compile ../../third_party/skia/src/ports/SkGlobalInitialization_default.cpp
+[843/978] compile ../../third_party/skia/src/sksl/tracing/SkSLDebugTracePlayer.cpp
+[844/978] compile ../../third_party/skia/src/image/SkImage_AndroidFactories.cpp
+[845/978] compile ../../third_party/skia/src/ports/SkDiscardableMemory_none.cpp
+[846/978] compile ../../third_party/skia/src/android/SkAnimatedImage.cpp
+[847/978] compile ../../third_party/skia/src/ports/SkMemory_malloc.cpp
+[848/978] compile ../../third_party/skia/src/android/SkAndroidFrameworkUtils.cpp
+[849/978] compile ../../third_party/skia/src/codec/SkAndroidCodec.cpp
+[850/978] compile ../../third_party/skia/src/ports/SkLog_stdio.cpp
+[851/978] stamp obj/vello.stamp
+[852/978] stamp obj/webp_decode.stamp
+[853/978] stamp obj/webp_encode.stamp
+[854/978] stamp obj/wuffs.stamp
+[855/978] compile ../../third_party/skia/src/codec/SkAndroidCodecAdapter.cpp
+[856/978] stamp obj/xml.stamp
+[857/978] stamp obj/xps.stamp
+[858/978] link libskcms.a
+[859/978] compile ../../third_party/skia/src/sfnt/SkOTTable_name.cpp
+[860/978] compile ../../third_party/skia/src/codec/SkSampledCodec.cpp
+[861/978] compile ../../third_party/skia/src/ports/SkOSFile_posix.cpp
+[862/978] compile ../../third_party/skia/src/sfnt/SkOTUtils.cpp
+[863/978] compile ../../third_party/skia/modules/skunicode/src/SkUnicode_hardcoded.cpp
+[864/978] link libskia.a
+[865/978] stamp obj/third_party/icu/icu.stamp
+[866/978] compile ../../third_party/skia/modules/skunicode/src/SkUnicode.cpp
+[867/978] link libskunicode_core.a
+[868/978] compile ../../third_party/skia/modules/skunicode/src/SkUnicode_icu_bidi.cpp
+[869/978] compile ../../third_party/skia/modules/skunicode/src/SkBidiFactory_icu_full.cpp
+[870/978] compile ../../third_party/skia/modules/skunicode/src/SkUnicode_icu_builtin.cpp
+[871/978] compile ../../third_party/skia/modules/skunicode/src/SkUnicode_icu.cpp
+[872/978] link libskunicode_icu.a
+[873/978] compile ../../third_party/skia/src/pathops/SkAddIntersections.cpp
+[874/978] compile ../../third_party/skia/src/pathops/SkDCubicLineIntersection.cpp
+[875/978] compile ../../third_party/skia/src/pathops/SkDConicLineIntersection.cpp
+[876/978] compile ../../third_party/skia/src/pathops/SkDCubicToQuads.cpp
+[877/978] compile ../../third_party/skia/src/pathops/SkDLineIntersection.cpp
+[878/978] compile ../../third_party/skia/src/pathops/SkIntersections.cpp
+[879/978] compile ../../third_party/skia/src/pathops/SkDQuadLineIntersection.cpp
+[880/978] compile ../../third_party/skia/src/pathops/SkOpAngle.cpp
+[881/978] compile ../../third_party/skia/src/pathops/SkOpBuilder.cpp
+[882/978] compile ../../third_party/skia/src/pathops/SkOpCoincidence.cpp
+[883/978] compile ../../third_party/skia/src/pathops/SkOpContour.cpp
+[884/978] compile ../../third_party/skia/src/pathops/SkOpCubicHull.cpp
+[885/978] compile ../../third_party/skia/src/pathops/SkOpEdgeBuilder.cpp
+[886/978] compile ../../third_party/skia/src/pathops/SkOpSpan.cpp
+[887/978] compile ../../third_party/skia/src/pathops/SkPathOpsCommon.cpp
+[888/978] compile ../../third_party/skia/src/pathops/SkOpSegment.cpp
+[889/978] compile ../../third_party/skia/src/pathops/SkPathOpsConic.cpp
+[890/978] compile ../../third_party/skia/src/pathops/SkPathOpsAsWinding.cpp
+[891/978] compile ../../third_party/skia/src/pathops/SkPathOpsCurve.cpp
+[892/978] compile ../../third_party/skia/src/pathops/SkPathOpsCubic.cpp
+[893/978] compile ../../third_party/skia/src/pathops/SkPathOpsLine.cpp
+[894/978] compile ../../third_party/skia/src/pathops/SkPathOpsDebug.cpp
+[895/978] compile ../../third_party/skia/src/pathops/SkPathOpsOp.cpp
+[896/978] compile ../../third_party/skia/src/pathops/SkPathOpsQuad.cpp
+[897/978] compile ../../third_party/skia/src/pathops/SkPathOpsRect.cpp
+[898/978] compile ../../third_party/skia/src/pathops/SkPathOpsSimplify.cpp
+[899/978] compile ../../third_party/skia/src/pathops/SkPathOpsTightBounds.cpp
+[900/978] stamp obj/experimental/ffmpeg/video_decoder.stamp
+[901/978] compile ../../third_party/skia/src/pathops/SkPathOpsTypes.cpp
+[902/978] compile ../../third_party/skia/src/pathops/SkPathOpsTSect.cpp
+[903/978] compile ../../third_party/skia/src/pathops/SkPathOpsWinding.cpp
+[904/978] compile ../../third_party/skia/src/pathops/SkReduceOrder.cpp
+[905/978] compile ../../third_party/skia/src/pathops/SkPathWriter.cpp
+[906/978] compile ../../third_party/skia/modules/skresources/src/SkAnimCodecPlayer.cpp
+[907/978] compile ../../third_party/skia/modules/skresources/src/SkResources.cpp
+[908/978] compile ../../third_party/skia/modules/skshaper/src/SkShaper_factory.cpp
+[909/978] stamp obj/modules/skunicode/skunicode.stamp
+[910/978] stamp obj/third_party/harfbuzz/harfbuzz.stamp
+[911/978] stamp obj/pathops.stamp
+[912/978] compile ../../third_party/skia/modules/skshaper/src/SkShaper.cpp
+[913/978] compile ../../third_party/skia/modules/skshaper/src/SkShaper_primitive.cpp
+[914/978] compile ../../third_party/skia/modules/skshaper/src/SkShaper_skunicode.cpp
+[915/978] compile ../../third_party/skia/modules/skparagraph/src/FontArguments.cpp
+[916/978] compile ../../third_party/skia/modules/skparagraph/src/Decorations.cpp
+[917/978] compile ../../third_party/skia/modules/skshaper/src/SkShaper_harfbuzz.cpp
+[918/978] compile ../../third_party/skia/modules/skparagraph/src/FontCollection.cpp
+[919/978] compile ../../third_party/skia/modules/skparagraph/src/ParagraphBuilderImpl.cpp
+[920/978] compile ../../third_party/skia/modules/skparagraph/src/ParagraphPainterImpl.cpp
+[921/978] compile ../../third_party/skia/modules/skparagraph/src/OneLineShaper.cpp
+[922/978] compile ../../third_party/skia/modules/skparagraph/src/ParagraphCache.cpp
+[923/978] compile ../../third_party/skia/modules/skparagraph/src/ParagraphStyle.cpp
+[924/978] compile ../../third_party/skia/modules/skparagraph/src/TextShadow.cpp
+[925/978] compile ../../third_party/skia/modules/skparagraph/src/Run.cpp
+[926/978] link libskresources.a
+[927/978] link libskshaper.a
+[928/978] compile ../../third_party/skia/modules/skparagraph/src/ParagraphImpl.cpp
+[929/978] compile ../../third_party/skia/modules/skparagraph/src/TextStyle.cpp
+[930/978] compile ../../third_party/skia/modules/skparagraph/src/TypefaceFontProvider.cpp
+[931/978] compile ../../third_party/skia/modules/skparagraph/src/TextWrapper.cpp
+[932/978] compile ../../third_party/skia/modules/svg/src/SkSVGAttribute.cpp
+[933/978] compile ../../third_party/skia/modules/skparagraph/src/TextLine.cpp
+[934/978] compile ../../third_party/skia/modules/svg/src/SkSVGClipPath.cpp
+[935/978] compile ../../third_party/skia/modules/svg/src/SkSVGAttributeParser.cpp
+[936/978] compile ../../third_party/skia/modules/svg/src/SkSVGCircle.cpp
+[937/978] compile ../../third_party/skia/modules/svg/src/SkSVGContainer.cpp
+[938/978] compile ../../third_party/skia/modules/svg/src/SkSVGEllipse.cpp
+[939/978] compile ../../third_party/skia/modules/svg/src/SkSVGFe.cpp
+[940/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeBlend.cpp
+[941/978] compile ../../third_party/skia/modules/svg/src/SkSVGDOM.cpp
+[942/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeColorMatrix.cpp
+[943/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeComponentTransfer.cpp
+[944/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeComposite.cpp
+[945/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeLightSource.cpp
+[946/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeImage.cpp
+[947/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeDisplacementMap.cpp
+[948/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeGaussianBlur.cpp
+[949/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeFlood.cpp
+[950/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeMerge.cpp
+[951/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeLighting.cpp
+[952/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeTurbulence.cpp
+[953/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeOffset.cpp
+[954/978] compile ../../third_party/skia/modules/svg/src/SkSVGFilter.cpp
+[955/978] compile ../../third_party/skia/modules/svg/src/SkSVGFeMorphology.cpp
+[956/978] compile ../../third_party/skia/modules/svg/src/SkSVGFilterContext.cpp
+[957/978] compile ../../third_party/skia/modules/svg/src/SkSVGLine.cpp
+[958/978] compile ../../third_party/skia/modules/svg/src/SkSVGGradient.cpp
+[959/978] compile ../../third_party/skia/modules/svg/src/SkSVGImage.cpp
+[960/978] compile ../../third_party/skia/modules/svg/src/SkSVGMask.cpp
+[961/978] compile ../../third_party/skia/modules/svg/src/SkSVGLinearGradient.cpp
+[962/978] compile ../../third_party/skia/modules/svg/src/SkSVGPattern.cpp
+[963/978] compile ../../third_party/skia/modules/svg/src/SkSVGPath.cpp
+[964/978] compile ../../third_party/skia/modules/svg/src/SkSVGRadialGradient.cpp
+[965/978] compile ../../third_party/skia/modules/svg/src/SkSVGPoly.cpp
+[966/978] compile ../../third_party/skia/modules/svg/src/SkSVGOpenTypeSVGDecoder.cpp
+[967/978] compile ../../third_party/skia/modules/svg/src/SkSVGNode.cpp
+[968/978] compile ../../third_party/skia/modules/svg/src/SkSVGShape.cpp
+[969/978] compile ../../third_party/skia/modules/svg/src/SkSVGRect.cpp
+[970/978] compile ../../third_party/skia/modules/svg/src/SkSVGSVG.cpp
+[971/978] compile ../../third_party/skia/modules/svg/src/SkSVGValue.cpp
+[972/978] compile ../../third_party/skia/modules/svg/src/SkSVGStop.cpp
+[973/978] link libskparagraph.a
+[974/978] compile ../../third_party/skia/modules/svg/src/SkSVGRenderContext.cpp
+[975/978] compile ../../third_party/skia/modules/svg/src/SkSVGUse.cpp
+[976/978] compile ../../third_party/skia/modules/svg/src/SkSVGTransformableNode.cpp
+[977/978] compile ../../third_party/skia/modules/svg/src/SkSVGText.cpp
+[978/978] link libsvg.a
+[58/246] Creating library symlink src/base/libcutefish-toolkit-base.so.1 src/base/libcutefish-toolkit-base.so
+[60/246] No install step for 'skia-build'
+[61/246] Completed 'skia-build'
+[62/246] Generating wayland-protocols/viewporter-protocol.c
+[63/246] Generating wayland-protocols/xdg-shell-protocol.c
+[64/246] Generating wayland-protocols/xdg-shell-client-protocol.h
+[65/246] Generating wayland-protocols/viewporter-client-protocol.h
+[66/246] Generating wayland-protocols/presentation-time-protocol.c
+[67/246] Generating wayland-protocols/presentation-time-client-protocol.h
+[68/246] Generating wayland-protocols/fractional-scale-v1-protocol.c
+[69/246] Generating wayland-protocols/fractional-scale-v1-client-protocol.h
+[70/246] Generating wayland-protocols/pointer-gestures-unstable-v1-protocol.c
+[71/246] Generating wayland-protocols/cursor-shape-v1-protocol.c
+[72/246] Generating wayland-protocols/primary-selection-unstable-v1-client-protocol.h
+[73/246] Generating wayland-protocols/cursor-shape-v1-client-protocol.h
+[74/246] Generating wayland-protocols/xdg-toplevel-drag-v1-protocol.c
+[75/246] Generating wayland-protocols/pointer-gestures-unstable-v1-client-protocol.h
+[76/246] Generating wayland-protocols/primary-selection-unstable-v1-protocol.c
+[77/246] Generating wayland-protocols/xdg-toplevel-drag-v1-client-protocol.h
+[78/246] Generating wayland-protocols/text-input-unstable-v3-protocol.c
+[79/246] Generating wayland-protocols/text-input-unstable-v3-client-protocol.h
+[80/246] Generating wayland-protocols/xdg-dialog-v1-protocol.c
+[81/246] Generating wayland-protocols/xdg-dialog-v1-client-protocol.h
+[82/246] Generating wayland-protocols/xdg-activation-v1-protocol.c
+[83/246] Generating wayland-protocols/xdg-foreign-unstable-v2-client-protocol.h
+[84/246] Generating wayland-protocols/xdg-output-unstable-v1-protocol.c
+[85/246] Generating wayland-protocols/xdg-foreign-unstable-v2-protocol.c
+[86/246] Generating wayland-protocols/xdg-activation-v1-client-protocol.h
+[87/246] Generating wayland-protocols/xdg-output-unstable-v1-client-protocol.h
+[88/246] Generating wayland-protocols/tablet-unstable-v2-protocol.c
+[89/246] Generating wayland-protocols/virtual-keyboard-unstable-v1-protocol.c
+[90/246] Generating wayland-protocols/tablet-unstable-v2-client-protocol.h
+[91/246] Generating wayland-protocols/cutefish-surface-blur-v1-protocol.c
+[92/246] Generating wayland-protocols/virtual-keyboard-unstable-v1-client-protocol.h
+[93/246] Generating wayland-protocols/cutefish-window-hints-v1-protocol.c
+[94/246] Generating wayland-protocols/cutefish-surface-blur-v1-client-protocol.h
+[95/246] Generating wayland-protocols/cutefish-shell-v1-protocol.c
+[96/246] Generating wayland-protocols/cutefish-shell-v1-client-protocol.h
+[97/246] Generating wayland-protocols/cutefish-window-hints-v1-client-protocol.h
+[98/246] Generating wayland-protocols/cutefish-main-menu-v1-protocol.c
+[99/246] Generating wayland-protocols/cutefish-main-menu-v1-client-protocol.h
+[100/246] Generating wayland-protocols/cutefish-status-item-v1-protocol.c
+[101/246] Generating wayland-protocols/cutefish-status-item-v1-client-protocol.h
+[102/246] Generating wayland-protocols/cutefish-window-placement-v1-protocol.c
+[103/246] Generating wayland-protocols/cutefish-window-placement-v1-client-protocol.h
+[104/246] Generating embedded_files.cpp
+[105/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/gpu/gl_interface.cpp.o
+[106/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/primary_selection.cpp.o
+[107/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/gpu/program_cache.cpp.o
+[108/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/gpu/egl_context.cpp.o
+[109/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/data_device.cpp.o
+[110/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/selection.cpp.o
+[111/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/keyboard.cpp.o
+[112/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/connection.cpp.o
+[113/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/text_input.cpp.o
+[114/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/main_menu.cpp.o
+[115/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/shell_surface.cpp.o
+[116/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/animation.cpp.o
+[117/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/wayland/wayland_window.cpp.o
+[118/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/appearance.cpp.o
+[119/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/bubble_shape.cpp.o
+[120/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/animated_image.cpp.o
+[121/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/about_dialog.cpp.o
+[122/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/button.cpp.o
+[123/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/color_profile.cpp.o
+[124/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/color_mixer.cpp.o
+[125/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/check_box.cpp.o
+[126/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/clipboard.cpp.o
+[127/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/color_provider.cpp.o
+[128/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/application.cpp.o
+[129/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/row_combo_box.cpp.o
+[130/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/combo_box.cpp.o
+[131/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/dialog_window.cpp.o
+[132/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/drop_down_popup.cpp.o
+[133/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/editable_text.cpp.o
+[134/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/dated_icon.cpp.o
+[135/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/embedded_gpu.cpp.o
+[136/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/geometry.cpp.o
+[137/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/frame_client.cpp.o
+[138/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/font_fallback.cpp.o
+[139/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/embedded_window.cpp.o
+[140/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/frame_submission.cpp.o
+[141/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/file_drop_area.cpp.o
+[142/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/font_file.cpp.o
+[143/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/header_button_group.cpp.o
+[144/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/header_button.cpp.o
+[145/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/glyph_run.cpp.o
+[146/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/icon.cpp.o
+[147/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/header_backdrop.cpp.o
+[148/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/icon_image.cpp.o
+[149/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/jxl_library.cpp.o
+[150/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/file_chooser.cpp.o
+[151/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/image.cpp.o
+[152/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/gif_decoder.cpp.o
+[153/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/image_formats.cpp.o
+[154/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/image_decoder.cpp.o
+[155/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/line_breaks.cpp.o
+[156/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/layout.cpp.o
+[157/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/image_view.cpp.o
+[158/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/image_info.cpp.o
+[159/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/icon_loader.cpp.o
+[160/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/label.cpp.o
+[161/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/list_view.cpp.o
+[162/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/navigation_buttons.cpp.o
+[163/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/multi_effect_blur.cpp.o
+[164/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/raster_image.cpp.o
+[165/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/bitmap.cpp.o
+[166/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/path.cpp.o
+[167/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/painter.cpp.o
+[168/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/bitmap_painter.cpp.o
+[169/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/menu.cpp.o
+[170/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/popup_glass.cpp.o
+[171/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/canvas_2d.cpp.o
+[172/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/fast_blur.cpp.o
+[173/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/blurred_copy.cpp.o
+[174/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/dmabuf_image.cpp.o
+[175/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/platform_window.cpp.o
+[176/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/masked_layer.cpp.o
+[177/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/cell_layout.cpp.o
+[178/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/smooth_rectangle.cpp.o
+[179/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/rounded_path.cpp.o
+[180/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/round_image_button.cpp.o
+[181/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/progress_bar.cpp.o
+[182/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/rounded_shape.cpp.o
+[183/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/scroll_view.cpp.o
+[184/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/search_field.cpp.o
+[185/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/scroll_bar.cpp.o
+[186/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/scroller.cpp.o
+[187/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/sidebar_divider.cpp.o
+[188/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/segmented_control.cpp.o
+[189/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/styled_label.cpp.o
+[190/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/status_item.cpp.o
+[191/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/slider.cpp.o
+[192/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/shortcut_convention.cpp.o
+[193/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/switch.cpp.o
+[194/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/subsurface.cpp.o
+[195/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/test_input.cpp.o
+[196/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/test_driver.cpp.o
+[197/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/text_area.cpp.o
+[198/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/text_context.cpp.o
+[199/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/text_field.cpp.o
+[200/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/theme.cpp.o
+[201/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/toolkit_colors.cpp.o
+[202/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/text_layout.cpp.o
+[203/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/text_lines.cpp.o
+[204/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/trusted_connection.cpp.o
+[205/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/thumbnail_cache.cpp.o
+[206/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/toggle_control.cpp.o
+[207/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/view.cpp.o
+[208/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/toast.cpp.o
+[209/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/window_controls.cpp.o
+[210/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/view_underlay.cpp.o
+[211/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/window_shell.cpp.o
+[212/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/window_compositing.cpp.o
+[213/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/xdg-shell-protocol.c.o
+[214/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/window_restore.cpp.o
+[215/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/viewporter-protocol.c.o
+[216/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/presentation-time-protocol.c.o
+[217/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/fractional-scale-v1-protocol.c.o
+[218/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/pointer-gestures-unstable-v1-protocol.c.o
+[219/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/cursor-shape-v1-protocol.c.o
+[220/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/xdg-toplevel-drag-v1-protocol.c.o
+[221/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/primary-selection-unstable-v1-protocol.c.o
+[222/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/text-input-unstable-v3-protocol.c.o
+[223/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/xdg-activation-v1-protocol.c.o
+[224/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/xdg-dialog-v1-protocol.c.o
+[225/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/xdg-foreign-unstable-v2-protocol.c.o
+[226/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/xdg-output-unstable-v1-protocol.c.o
+[227/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/virtual-keyboard-unstable-v1-protocol.c.o
+[228/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/tablet-unstable-v2-protocol.c.o
+[229/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/cutefish-window-hints-v1-protocol.c.o
+[230/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/cutefish-shell-v1-protocol.c.o
+[231/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/cutefish-surface-blur-v1-protocol.c.o
+[232/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/cutefish-main-menu-v1-protocol.c.o
+[233/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/cutefish-status-item-v1-protocol.c.o
+[234/246] Building C object src/CMakeFiles/cutefish-toolkit.dir/wayland-protocols/cutefish-window-placement-v1-protocol.c.o
+[235/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/window_header.cpp.o
+[236/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/embedded_files.cpp.o
+[237/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/zoomable_image_view.cpp.o
+[238/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/window.cpp.o
+[239/246] Building CXX object src/CMakeFiles/cutefish-toolkit.dir/ui/window_tab_bar.cpp.o
+[240/246] Building CXX object examples/CMakeFiles/cutefish-toolkit-demo.dir/demo/main.cpp.o
+[241/246] Building CXX object examples/CMakeFiles/cutefish-toolkit-gallery.dir/gallery/main.cpp.o
+[242/246] Linking CXX shared library src/libcutefish-toolkit.so.1.0
+[243/246] Creating library symlink src/libcutefish-toolkit.so.1 src/libcutefish-toolkit.so
+[244/246] Linking CXX executable examples/cutefish-toolkit-demo
+[245/246] Linking CXX executable examples/cutefish-toolkit-gallery
+==> Entering fakeroot environment...
+==> Starting package()...
+-- Install configuration: "Release"
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/libcutefish-toolkit-base.so.1.0
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/libcutefish-toolkit-base.so.1
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/libcutefish-toolkit-base.so
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/application_bundle.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/application_registry.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/auto_reset.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/byte_stream.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/collator.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/command_line.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/dbus.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/dbus_types.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/elapsed_timer.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/desktop_entry.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/event_loop.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/file.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/file_watcher.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/geometry.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/hash.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/i18n.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/json.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/local_socket.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/locale.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/logging.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/lru_cache.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/mime_apps.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/mime_database.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/paths.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/process.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/property_list.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/region.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/session_language.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/settings.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/signal.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/strings.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/thread_pool.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/timer.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/transform.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/url.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/uuid.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit-base/base/weak_ptr.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/libcutefish-toolkit.so.1.0
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/libcutefish-toolkit.so.1
+-- Set non-toolchain portion of runtime path of "/home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/libcutefish-toolkit.so.1.0" to ""
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/libcutefish-toolkit.so
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/about_dialog.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/animated_image.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/animation.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/application.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/bitmap.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/bitmap_painter.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/canvas_2d.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/blurred_copy.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/fast_blur.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/frame_submission.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/bubble_shape.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/button.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/check_box.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/clipboard.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/color_id.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/color_mixer.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/color_provider.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/combo_box.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/row_combo_box.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/dialog_window.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/drag.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/drop_down_popup.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/editable_text.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/file_drop_area.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/embedded_gpu.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/embedded_host.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/embedded_window.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/event.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/frame_client.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/geometry.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/geometry_conversions.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/glyph_run.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/file_chooser.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/font_file.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/header_backdrop.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/header_button.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/header_button_group.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/icon.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/icon_image.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/image.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/image_info.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/image_view.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/keys.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/label.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/layout.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/list_view.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/menu.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/navigation_buttons.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/painter.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/path.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/popup_glass.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/progress_bar.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/raster_image.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/cell_layout.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/round_image_button.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/scroll_bar.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/scroll_view.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/scroller.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/search_field.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/segmented_control.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/sidebar_divider.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/shortcut_convention.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/slider.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/status_item.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/styled_label.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/subsurface.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/switch.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/test_driver.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/test_input.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/text_area.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/text_field.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/text_layout.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/theme.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/toast.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/trusted_connection.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/toggle_control.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/view.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/view_underlay.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/window.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/window_controls.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/window_header.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/window_tab_bar.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/include/cutefish-toolkit/ui/zoomable_image_view.h
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/cmake/CutefishToolkit/CutefishToolkitTargets.cmake
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/cmake/CutefishToolkit/CutefishToolkitTargets-release.cmake
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/cs/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/de/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/es/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/fr/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/id/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/it/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/ja/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/ko/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/ms/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/nl/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/pl/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/pt_BR/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/ru/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/sv/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/tr/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/uk/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/vi/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/zh_CN/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/zh_HK/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/share/locale/zh_TW/LC_MESSAGES/cutefish-toolkit.mo
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/cmake/CutefishToolkit/CutefishToolkitConfig.cmake
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/cmake/CutefishToolkit/CutefishToolkitConfigVersion.cmake
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/cmake/CutefishToolkit/CutefishTranslations.cmake
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/cmake/CutefishToolkit/CutefishTranslationsUpdate.cmake
+-- Installing: /home/builder/packaging/cutefish-toolkit/pkg/cutefish-toolkit/usr/lib/cmake/CutefishToolkit/CutefishTranslationsCheck.cmake
+==> Tidying install...
+  -> Removing libtool files...
+  -> Removing static library files...
+  -> Purging unwanted files...
+  -> Stripping unneeded symbols from binaries and libraries...
+  -> Compressing man and info pages...
+==> Checking for packaging issues...
+==> Creating package "cutefish-toolkit"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Creating package "cutefish-toolkit-debug"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Leaving fakeroot environment.
+==> Finished making: cutefish-toolkit 1.0.r09bd80c-1 (Fri Dec  4 08:45:59 2026)
+
+[1m==> building cutefish-framework[0m
+==> Making package: cutefish-framework 1.0.ra8890fd-1 (Fri Dec  4 08:46:01 2026)
+==> Checking runtime dependencies...
+==> Installing missing dependencies...
+resolving dependencies...
+looking for conflicting packages...
+
+Package (118)                         New Version             Net Change  Download Size
+
+extra/abseil-cpp                      20260817.0-2              7.15 MiB       1.35 MiB
+extra/adwaita-cursors                 51.0-1                   11.41 MiB       0.35 MiB
+extra/adwaita-fonts                   51.0-2                    7.27 MiB       2.17 MiB
+extra/adwaita-icon-theme              51.0-1                    0.92 MiB       0.19 MiB
+extra/adwaita-icon-theme-legacy       46.2-3                    2.23 MiB       2.17 MiB
+extra/alsa-card-profiles              1:1.6.12-1                0.19 MiB       0.03 MiB
+extra/alsa-lib                        1.2.16.1-1                1.75 MiB       0.52 MiB
+extra/alsa-topology-conf              1.2.5.1-4                 0.33 MiB       0.01 MiB
+extra/alsa-ucm-conf                   1.2.16.1-1                0.68 MiB       0.13 MiB
+extra/at-spi2-core                    2.62.2-1                  4.04 MiB       0.58 MiB
+extra/avahi                           1:0.9rc5-2                1.88 MiB       0.42 MiB
+extra/bluez-libs                      5.88-1                    0.31 MiB       0.09 MiB
+extra/bubblewrap                      0.13.1-1                  0.10 MiB       0.04 MiB
+extra/cairo                           1.18.6-1                  1.77 MiB       0.68 MiB
+extra/dav1d                           1.5.5-1                   1.85 MiB       0.66 MiB
+extra/dconf                           51.0-1                    0.46 MiB       0.11 MiB
+extra/desktop-file-utils              0.29-1                    0.18 MiB       0.05 MiB
+extra/duktape                         2.7.0-7                   0.78 MiB       0.17 MiB
+extra/fftw                            3.3.11-1                  8.83 MiB       2.67 MiB
+extra/flac                            1.5.0-1                   1.14 MiB       0.33 MiB
+extra/fribidi                         1.0.18-1                  0.26 MiB       0.07 MiB
+extra/gcr                             3.41.2-2                  3.84 MiB       0.72 MiB
+extra/gcr-4                           4.4.1-1                   3.05 MiB       0.55 MiB
+extra/gdk-pixbuf2                     2.44.8-1                  3.01 MiB       0.49 MiB
+extra/glib-networking                 1:2.90.1-1                0.71 MiB       0.15 MiB
+extra/glycin                          2.2.6-2                  19.13 MiB       4.07 MiB
+core/gpm                              1.20.7.r38.ge82d1a6-7     0.38 MiB       0.14 MiB
+extra/gsettings-desktop-schemas       51.0-1                    6.65 MiB       0.87 MiB
+extra/gsettings-system-schemas        51.0-1                    0.02 MiB       0.01 MiB
+extra/gtk-update-icon-cache           1:4.24.2-1                0.04 MiB       0.02 MiB
+extra/gtk3                            1:3.24.52-2              53.22 MiB       8.93 MiB
+extra/iso-codes                       4.20.1-1                 22.30 MiB       3.60 MiB
+extra/json-glib                       1.10.8-1                  1.01 MiB       0.17 MiB
+extra/lame                            4.0-1                     1.10 MiB       0.30 MiB
+extra/lcms2                           2.20-1                    0.70 MiB       0.23 MiB
+extra/libasyncns                      1:0.8+r3+g68cd5af-3       0.05 MiB       0.02 MiB
+extra/libcloudproviders               0.4.2-1                   0.32 MiB       0.05 MiB
+extra/libcolord                       1.4.8-2                   1.24 MiB       0.18 MiB
+extra/libcups                         2:2.4.20-2                0.79 MiB       0.28 MiB
+extra/libdaemon                       0.14-6                    0.06 MiB       0.02 MiB
+extra/libdatrie                       0.2.14-1                  0.49 MiB       0.11 MiB
+extra/libebur128                      1.2.6-2                   0.05 MiB       0.02 MiB
+extra/libepoxy                        1.5.10-3                  2.64 MiB       0.30 MiB
+extra/libfdk-aac                      3.0.0-1                   2.81 MiB       1.30 MiB
+extra/libfreeaptx                     0.2.2-1                   0.06 MiB       0.02 MiB
+extra/libgudev                        238-4                     0.17 MiB       0.03 MiB
+extra/libimobiledevice                1.4.0-3                   6.23 MiB       0.63 MiB
+extra/libimobiledevice-glue           1.3.2-1                   0.10 MiB       0.04 MiB
+extra/liblc3                          1.1.3-2                   0.28 MiB       0.12 MiB
+extra/libldac                         2.0.2.6-1                 0.10 MiB       0.04 MiB
+extra/libmm-glib                      1.24.2-2                  7.43 MiB       0.56 MiB
+extra/libmysofa                       1.3.5-1                   1.27 MiB       1.11 MiB
+extra/libndp                          1.9-1                     0.06 MiB       0.02 MiB
+extra/libnewt                         0.52.25-2                 0.28 MiB       0.09 MiB
+extra/libnm                           1.58.1-3                  6.41 MiB       0.91 MiB
+extra/libogg                          1.3.6-1                   0.44 MiB       0.19 MiB
+extra/libpgm                          5.3.128-4                 0.35 MiB       0.17 MiB
+extra/libpipewire                     1:1.6.12-1                5.78 MiB       1.49 MiB
+extra/libplist                        2.7.0-3                   0.52 MiB       0.16 MiB
+extra/libproxy                        0.5.12-1                  0.10 MiB       0.03 MiB
+extra/libpulse                        17.0+r134+g77d25a1e6-2    1.49 MiB       0.40 MiB
+extra/librsvg                         2:2.63.4-1               10.28 MiB       2.35 MiB
+extra/libsndfile                      1.2.2-4                   0.93 MiB       0.31 MiB
+extra/libsodium                       1.0.22-1                  0.64 MiB       0.21 MiB
+extra/libsoup3                        3.8.1-1                   2.06 MiB       0.42 MiB
+extra/libstemmer                      3.2.0-1                   0.44 MiB       0.14 MiB
+extra/libtatsu                        1.0.5-1                   0.05 MiB       0.02 MiB
+extra/libteam                         1.32-3                    0.33 MiB       0.11 MiB
+extra/libthai                         0.1.30-1                  1.24 MiB       0.26 MiB
+extra/libusbmuxd                      2.1.1-2                   0.08 MiB       0.03 MiB
+extra/libvorbis                       1.3.7-4                   0.83 MiB       0.18 MiB
+extra/libwireplumber                  0.5.19-1                  1.72 MiB       0.30 MiB
+extra/libxcomposite                   0.4.7-1                   0.02 MiB       0.01 MiB
+extra/libxcursor                      1.2.3-1                   0.07 MiB       0.03 MiB
+extra/libxdamage                      1.1.7-1                   0.02 MiB       0.01 MiB
+extra/libxfixes                       6.0.2-1                   0.04 MiB       0.01 MiB
+extra/libxft                          2.3.9-1                   0.13 MiB       0.06 MiB
+extra/libxi                           1.8.4-1                   0.41 MiB       0.07 MiB
+extra/libxinerama                     1.1.6-1                   0.02 MiB       0.01 MiB
+extra/libxrandr                       1.5.5-1                   0.07 MiB       0.03 MiB
+extra/libxrender                      0.9.13-1                  0.10 MiB       0.03 MiB
+extra/libxtst                         1.2.6-1                   0.11 MiB       0.03 MiB
+extra/lilv                            0.28.0-1                  0.20 MiB       0.06 MiB
+extra/lua                             5.5.1-1                   1.59 MiB       0.38 MiB
+extra/lv2                             1.18.10-2                 0.98 MiB       0.15 MiB
+core/lzo                              2.10-5                    0.38 MiB       0.09 MiB
+extra/mobile-broadband-provider-info  20261111-1                0.51 MiB       0.06 MiB
+extra/mpg123                          1.33.7-1                  1.20 MiB       0.45 MiB
+core/nspr                             4.41-1                    0.72 MiB       0.20 MiB
+core/nss                              3.134-1                   5.48 MiB       1.74 MiB
+core/openssh                          10.6p2-1                  6.76 MiB       1.43 MiB
+extra/opus                            1.6.1-1                   4.16 MiB       3.29 MiB
+extra/pango                           1:1.58.2-1                2.38 MiB       0.43 MiB
+core/pcre                             8.45-5                    3.54 MiB       1.00 MiB
+extra/pcsclite                        2.5.4-1                   0.31 MiB       0.10 MiB
+extra/pipewire-audio                  1:1.6.12-1                4.45 MiB       1.31 MiB
+extra/pixman                          0.46.4-1                  0.74 MiB       0.28 MiB
+extra/polkit                          128-1                     2.00 MiB       0.42 MiB
+extra/sbc                             2.2-1                     0.21 MiB       0.05 MiB
+extra/serd                            0.32.10-1                 0.17 MiB       0.06 MiB
+extra/shared-mime-info                2.5.1-2                   5.83 MiB       0.75 MiB
+extra/slang                           2.3.3-4                   3.36 MiB       0.81 MiB
+extra/sord                            0.16.22-1                 0.12 MiB       0.04 MiB
+extra/spandsp                         3.1.2-1                   2.05 MiB       0.52 MiB
+extra/sratom                          0.6.22-1                  0.05 MiB       0.02 MiB
+extra/tinysparql                      3.12.0-1                  3.92 MiB       1.06 MiB
+extra/webrtc-audio-processing-1       1.3-6                     1.48 MiB       0.53 MiB
+core/wpa_supplicant                   2:2.12-2                  8.27 MiB       2.20 MiB
+extra/xorg-xprop                      1.2.8-1                   0.05 MiB       0.03 MiB
+extra/zeromq                          4.3.5-3                   3.03 MiB       0.55 MiB
+extra/zix                             0.8.2-1                   0.13 MiB       0.04 MiB
+extra/bluez                           5.88-1                    1.81 MiB       0.69 MiB
+extra/gnome-keyring                   1:51.1-1                  3.31 MiB       0.72 MiB
+extra/networkmanager                  1.58.1-3                 18.09 MiB       4.04 MiB
+extra/pipewire                        1:1.6.12-1                1.30 MiB       0.27 MiB
+extra/pipewire-pulse                  1:1.6.12-1                0.55 MiB       0.21 MiB
+extra/upower                          1.91.5-1                  0.85 MiB       0.17 MiB
+extra/wireplumber                     0.5.19-1                  1.32 MiB       0.31 MiB
+
+Total Download Size:    70.34 MiB
+Total Installed Size:  319.06 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ gtk3-1:3.24.52-2-x86_64 downloading...
+ glycin-2.2.6-2-x86_64 downloading...
+ networkmanager-1.58.1-3-x86_64 downloading...
+ iso-codes-4.20.1-1-any downloading...
+ opus-1.6.1-1-x86_64 downloading...
+ fftw-3.3.11-1-x86_64 downloading...
+ librsvg-2:2.63.4-1-x86_64 downloading...
+ wpa_supplicant-2:2.12-2-x86_64 downloading...
+ adwaita-fonts-51.0-2-any downloading...
+ adwaita-icon-theme-legacy-46.2-3-any downloading...
+ nss-3.134-1-x86_64 downloading...
+ libpipewire-1:1.6.12-1-x86_64 downloading...
+ openssh-10.6p2-1-x86_64 downloading...
+ abseil-cpp-20260817.0-2-x86_64 downloading...
+ pipewire-audio-1:1.6.12-1-x86_64 downloading...
+ libfdk-aac-3.0.0-1-x86_64 downloading...
+ libmysofa-1.3.5-1-x86_64 downloading...
+ tinysparql-3.12.0-1-x86_64 downloading...
+ pcre-8.45-5-x86_64 downloading...
+ libnm-1.58.1-3-x86_64 downloading...
+ gsettings-desktop-schemas-51.0-1-any downloading...
+ slang-2.3.3-4-x86_64 downloading...
+ shared-mime-info-2.5.1-2-x86_64 downloading...
+ gnome-keyring-1:51.1-1-x86_64 downloading...
+ gcr-3.41.2-2-x86_64 downloading...
+ bluez-5.88-1-x86_64 downloading...
+ cairo-1.18.6-1-x86_64 downloading...
+ dav1d-1.5.5-1-x86_64 downloading...
+ libimobiledevice-1.4.0-3-x86_64 downloading...
+ at-spi2-core-2.62.2-1-x86_64 downloading...
+ libmm-glib-1.24.2-2-x86_64 downloading...
+ zeromq-4.3.5-3-x86_64 downloading...
+ gcr-4-4.4.1-1-x86_64 downloading...
+ webrtc-audio-processing-1-1.3-6-x86_64 downloading...
+ spandsp-3.1.2-1-x86_64 downloading...
+ alsa-lib-1.2.16.1-1-x86_64 downloading...
+ gdk-pixbuf2-2.44.8-1-x86_64 downloading...
+ mpg123-1.33.7-1-x86_64 downloading...
+ pango-1:1.58.2-1-x86_64 downloading...
+ polkit-128-1-x86_64 downloading...
+ libsoup3-3.8.1-1-x86_64 downloading...
+ avahi-1:0.9rc5-2-x86_64 downloading...
+ libpulse-17.0+r134+g77d25a1e6-2-x86_64 downloading...
+ lua-5.5.1-1-x86_64 downloading...
+ adwaita-cursors-51.0-1-any downloading...
+ flac-1.5.0-1-x86_64 downloading...
+ wireplumber-0.5.19-1-x86_64 downloading...
+ libsndfile-1.2.2-4-x86_64 downloading...
+ lame-4.0-1-x86_64 downloading...
+ libwireplumber-0.5.19-1-x86_64 downloading...
+ libepoxy-1.5.10-3-x86_64 downloading...
+ pixman-0.46.4-1-x86_64 downloading...
+ libcups-2:2.4.20-2-x86_64 downloading...
+ pipewire-1:1.6.12-1-x86_64 downloading...
+ libthai-0.1.30-1-x86_64 downloading...
+ lcms2-2.20-1-x86_64 downloading...
+ pipewire-pulse-1:1.6.12-1-x86_64 downloading...
+ libsodium-1.0.22-1-x86_64 downloading...
+ nspr-4.41-1-x86_64 downloading...
+ adwaita-icon-theme-51.0-1-any downloading...
+ libogg-1.3.6-1-x86_64 downloading...
+ libcolord-1.4.8-2-x86_64 downloading...
+ libvorbis-1.3.7-4-x86_64 downloading...
+ libpgm-5.3.128-4-x86_64 downloading...
+ duktape-2.7.0-7-x86_64 downloading...
+ json-glib-1.10.8-1-x86_64 downloading...
+ upower-1.91.5-1-x86_64 downloading...
+ libplist-2.7.0-3-x86_64 downloading...
+ lv2-1.18.10-2-x86_64 downloading...
+ glib-networking-1:2.90.1-1-x86_64 downloading...
+ libstemmer-3.2.0-1-x86_64 downloading...
+ gpm-1.20.7.r38.ge82d1a6-7-x86_64 downloading...
+ alsa-ucm-conf-1.2.16.1-1-any downloading...
+ liblc3-1.1.3-2-x86_64 downloading...
+ dconf-51.0-1-x86_64 downloading...
+ libteam-1.32-3-x86_64 downloading...
+ libdatrie-0.2.14-1-x86_64 downloading...
+ pcsclite-2.5.4-1-x86_64 downloading...
+ libnewt-0.52.25-2-x86_64 downloading...
+ bluez-libs-5.88-1-x86_64 downloading...
+ lzo-2.10-5-x86_64 downloading...
+ fribidi-1.0.18-1-x86_64 downloading...
+ libxi-1.8.4-1-x86_64 downloading...
+ serd-0.32.10-1-x86_64 downloading...
+ lilv-0.28.0-1-x86_64 downloading...
+ mobile-broadband-provider-info-20261111-1-any downloading...
+ libxft-2.3.9-1-x86_64 downloading...
+ sbc-2.2-1-x86_64 downloading...
+ desktop-file-utils-0.29-1-x86_64 downloading...
+ libcloudproviders-0.4.2-1-x86_64 downloading...
+ zix-0.8.2-1-x86_64 downloading...
+ bubblewrap-0.13.1-1-x86_64 downloading...
+ libldac-2.0.2.6-1-x86_64 downloading...
+ sord-0.16.22-1-x86_64 downloading...
+ libimobiledevice-glue-1.3.2-1-x86_64 downloading...
+ libxcursor-1.2.3-1-x86_64 downloading...
+ libxrender-0.9.13-1-x86_64 downloading...
+ libproxy-0.5.12-1-x86_64 downloading...
+ libgudev-238-4-x86_64 downloading...
+ alsa-card-profiles-1:1.6.12-1-x86_64 downloading...
+ libusbmuxd-2.1.1-2-x86_64 downloading...
+ libxrandr-1.5.5-1-x86_64 downloading...
+ libxtst-1.2.6-1-x86_64 downloading...
+ xorg-xprop-1.2.8-1-x86_64 downloading...
+ sratom-0.6.22-1-x86_64 downloading...
+ libndp-1.9-1-x86_64 downloading...
+ libdaemon-0.14-6-x86_64 downloading...
+ libfreeaptx-0.2.2-1-x86_64 downloading...
+ gtk-update-icon-cache-1:4.24.2-1-x86_64 downloading...
+ libtatsu-1.0.5-1-x86_64 downloading...
+ libebur128-1.2.6-2-x86_64 downloading...
+ libasyncns-1:0.8+r3+g68cd5af-3-x86_64 downloading...
+ libxfixes-6.0.2-1-x86_64 downloading...
+ alsa-topology-conf-1.2.5.1-4-any downloading...
+ libxcomposite-0.4.7-1-x86_64 downloading...
+ libxinerama-1.1.6-1-x86_64 downloading...
+ libxdamage-1.1.7-1-x86_64 downloading...
+ gsettings-system-schemas-51.0-1-any downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing alsa-topology-conf...
+installing alsa-ucm-conf...
+installing alsa-lib...
+installing bluez...
+installing dconf...
+installing libxrender...
+installing lzo...
+installing pixman...
+installing cairo...
+installing bubblewrap...
+installing lcms2...
+installing dav1d...
+Optional dependencies for dav1d
+    dav1d-doc: HTML documentation
+installing fribidi...
+installing libdatrie...
+installing libthai...
+installing libxft...
+installing pango...
+installing librsvg...
+installing glycin...
+Optional dependencies for glycin
+    libheif: Load .avif, .heic and .heif [installed]
+installing shared-mime-info...
+installing gdk-pixbuf2...
+Optional dependencies for gdk-pixbuf2
+    libheif: Load .avif, .heic and .heif [installed]
+    libopenraw: Load .arw, .cr2, .crw, .dng, .erf, .mrw, .nef, .orf, .pef and .raf
+    libwmf: Load .apm and .wmf
+installing adwaita-fonts...
+installing adwaita-icon-theme-legacy...
+installing adwaita-cursors...
+installing adwaita-icon-theme...
+installing gsettings-system-schemas...
+installing gsettings-desktop-schemas...
+installing libxfixes...
+installing libxi...
+installing libxtst...
+installing xorg-xprop...
+installing at-spi2-core...
+installing desktop-file-utils...
+installing iso-codes...
+installing libcloudproviders...
+installing libcolord...
+installing libdaemon...
+installing avahi...
+Optional dependencies for avahi
+    avahi-bookmarks: avahi-bookmarks
+    avahi-gtk: avahi-discover, avahi-discover-standalone, bshell, bssh, bvnc
+    nss-mdns: NSS support for mDNS
+    python-dbus: Python bindings
+installing libcups...
+installing libepoxy...
+installing libxcomposite...
+installing libxcursor...
+installing libxdamage...
+installing libxinerama...
+installing libxrandr...
+installing json-glib...
+installing duktape...
+installing libproxy...
+installing glib-networking...
+installing libsoup3...
+Optional dependencies for libsoup3
+    samba: Windows Domain SSO
+installing libstemmer...
+installing tinysparql...
+installing gtk-update-icon-cache...
+installing gtk3...
+Optional dependencies for gtk3
+    papers: default print previewer
+    evince: legacy print previewer
+installing openssh...
+Optional dependencies for openssh
+    libfido2: FIDO/U2F support
+    sh: for ssh-copy-id and findssl.sh [installed]
+    x11-ssh-askpass: input passphrase in X
+    xorg-xauth: X11 forwarding
+installing gcr...
+installing gcr-4...
+Optional dependencies for gcr-4
+    gtk4: gcr-viewer-gtk4
+installing gnome-keyring...
+Created symlink '/etc/systemd/user/sockets.target.wants/gnome-keyring-daemon.socket' → '/usr/lib/systemd/user/gnome-keyring-daemon.socket'.
+installing libmm-glib...
+installing libndp...
+installing gpm...
+installing pcre...
+installing slang...
+installing libnewt...
+Optional dependencies for libnewt
+    python: libnewt support with the _snack module [installed]
+    tcl: whiptcl support
+installing nspr...
+installing nss...
+installing libnm...
+installing libsodium...
+installing libpgm...
+installing zeromq...
+Optional dependencies for zeromq
+    cppzmq: C++ binding for libzmq
+installing libteam...
+installing mobile-broadband-provider-info...
+installing polkit...
+installing pcsclite...
+Optional dependencies for pcsclite
+    python: API call trace logging with the pcsc-spy [installed]
+    ccid: USB Chip/Smart Card Interface Devices driver
+installing wpa_supplicant...
+installing networkmanager...
+Optional dependencies for networkmanager
+    bluez: Bluetooth support [installed]
+    dhcpcd: alternative DHCP client
+    dnsmasq: connection sharing
+    firewalld: firewall support
+    iptables: connection sharing [installed]
+    iwd: wpa_supplicant alternative
+    libnvme: NBFT support
+    modemmanager: cellular network support
+    nftables: connection sharing [installed]
+    openresolv: alternative resolv.conf manager
+    pacrunner: PAC proxy support
+    polkit: let non-root users control networking [installed]
+    ppp: dialup connection support
+installing libpipewire...
+installing pipewire...
+Created symlink '/etc/systemd/user/sockets.target.wants/pipewire.socket' → '/usr/lib/systemd/user/pipewire.socket'.
+Optional dependencies for pipewire
+    gst-plugin-pipewire: GStreamer plugin
+    pipewire-alsa: ALSA configuration
+    pipewire-audio: Audio support [pending]
+    pipewire-docs: Documentation
+    pipewire-ffado: FireWire support
+    pipewire-jack-client: PipeWire as JACK client
+    pipewire-jack: JACK replacement
+    pipewire-libcamera: Libcamera support
+    pipewire-netjack2: netJACK2 support
+    pipewire-onnx: ONNX filter support
+    pipewire-pulse: PulseAudio replacement [pending]
+    pipewire-roc: ROC streaming
+    pipewire-session-manager: Session manager [pending]
+    pipewire-system-services: System daemon (not recommended)
+    pipewire-v4l2: V4L2 interceptor
+    pipewire-x11-bell: X11 bell
+    pipewire-zeroconf: Zeroconf support
+    realtime-privileges: realtime privileges with rt module
+    rtkit: realtime privileges with rtkit module
+installing alsa-card-profiles...
+installing bluez-libs...
+installing fftw...
+Optional dependencies for fftw
+    fftw-openmpi: for OpenMPI integration
+installing libebur128...
+installing libfdk-aac...
+installing libfreeaptx...
+installing liblc3...
+Optional dependencies for liblc3
+    python: Python bindings [installed]
+installing libldac...
+installing libmysofa...
+installing libogg...
+installing flac...
+installing mpg123...
+Optional dependencies for mpg123
+    sdl2-compat: for sdl audio support
+    jack: for jack audio support
+    libpulse: for pulse audio support [pending]
+    perl: for conplay [installed]
+installing lame...
+installing libvorbis...
+installing opus...
+installing libsndfile...
+Optional dependencies for libsndfile
+    alsa-lib: for sndfile-play [installed]
+installing serd...
+Optional dependencies for serd
+    serd-docs: for developer documentation
+installing zix...
+Optional dependencies for zix
+    zix-docs: for developer documentation
+installing sord...
+Optional dependencies for sord
+    sord-docs: for developer documentation
+installing lv2...
+Optional dependencies for lv2
+    lv2-docs: for developer documentation
+    lv2-example-plugins: for example plugins
+    python-lxml: for lv2specgen.py
+    python-markdown: for lv2specgen.py
+    python-pygments: for lv2specgen.py
+    python-rdflib: for lv2specgen.py
+    sord: for lv2_validate [installed]
+installing sratom...
+Optional dependencies for sratom
+    sratom-docs: for developer documentation
+installing lilv...
+Optional dependencies for lilv
+    lilv-docs: for documentation
+    lilv-tools: for CLI tools
+    python-lilv: for Python bindings
+installing sbc...
+installing spandsp...
+installing abseil-cpp...
+installing webrtc-audio-processing-1...
+installing pipewire-audio...
+installing libasyncns...
+installing libpulse...
+Optional dependencies for libpulse
+    pulse-native-provider: PulseAudio backend [pending]
+installing libwireplumber...
+installing lua...
+installing wireplumber...
+Created symlink '/etc/systemd/user/pipewire-session-manager.service' → '/usr/lib/systemd/user/wireplumber.service'.
+Created symlink '/etc/systemd/user/pipewire.service.wants/wireplumber.service' → '/usr/lib/systemd/user/wireplumber.service'.
+Optional dependencies for wireplumber
+    wireplumber-docs: Documentation
+    wireplumber-system-services: System daemon (not recommended)
+installing pipewire-pulse...
+Created symlink '/etc/systemd/user/sockets.target.wants/pipewire-pulse.socket' → '/usr/lib/systemd/user/pipewire-pulse.socket'.
+installing libgudev...
+installing libplist...
+Optional dependencies for libplist
+    python: Python bindings [installed]
+installing libimobiledevice-glue...
+installing libtatsu...
+installing libusbmuxd...
+installing libimobiledevice...
+Optional dependencies for libimobiledevice
+    python: Python bindings [installed]
+installing upower...
+Optional dependencies for upower
+    usbmuxd: Read charge status of iOS devices
+:: Running post-transaction hooks...
+( 1/16) Creating system user accounts...
+Creating group 'polkitd' with GID 102.
+Creating group 'avahi' with GID 968.
+Creating user 'avahi' (Avahi mDNS/DNS-SD daemon) with UID 968 and GID 968.
+Creating group 'pcscd' with GID 967.
+Creating user 'pcscd' (PC/SC Smart Card Daemon) with UID 967 and GID 967.
+Creating user 'polkitd' (User for polkitd) with UID 102 and GID 102.
+( 2/16) Creating temporary files...
+/usr/lib/tmpfiles.d/journal-nocow.conf:26: Failed to resolve specifier: uninitialized /etc/ detected, skipping.
+All rules containing unresolvable specifiers will be skipped.
+( 3/16) Updating udev hardware database...
+( 4/16) Reloading system manager configuration...
+  Skipped: Current root is not booted.
+( 5/16) Reloading user manager configuration...
+  Skipped: Current root is not booted.
+( 6/16) Updating the MIME type database...
+( 7/16) Reloading device manager configuration...
+  Skipped: Current root is not booted.
+( 8/16) Arming ConditionNeedsUpdate...
+( 9/16) Loading new kernel modules...
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+error: command failed to execute correctly
+(10/16) Reloading system bus configuration...
+  Skipped: Current root is not booted.
+(11/16) Updating fontconfig cache...
+(12/16) Updating GIO module cache...
+(13/16) Compiling GSettings XML schema files...
+(14/16) Updating GTK 3 input method module cache...
+(15/16) Updating icon theme caches...
+(16/16) Updating the desktop file MIME type cache...
+==> Checking buildtime dependencies...
+==> Installing missing dependencies...
+resolving dependencies...
+:: There are 2 providers available for jack:
+:: Repository extra
+   1) jack2  2) pipewire-jack
+
+Enter a number (default=1): 
+looking for conflicting packages...
+
+Package (55)             New Version    Net Change  Download Size
+
+extra/cjson              1.7.19-1         0.09 MiB       0.03 MiB
+extra/glslang            1:1.4.363.0-1   13.98 MiB       2.60 MiB
+extra/gsm                1.0.24-1         0.10 MiB       0.04 MiB
+extra/hidapi             0.15.0-1         0.13 MiB       0.04 MiB
+extra/jack2              1.9.22-2         1.84 MiB       0.46 MiB
+extra/libass             0.17.5-1         0.30 MiB       0.12 MiB
+extra/libavc1394         0.5.4-7          0.12 MiB       0.03 MiB
+extra/libbluray          1.5.1-1          1.26 MiB       0.88 MiB
+extra/libbs2b            3.1.0-11         0.07 MiB       0.02 MiB
+extra/libbsd             0.12.2-2         0.33 MiB       0.16 MiB
+extra/libdovi            3.4.0-1          0.66 MiB       0.28 MiB
+extra/libdvdnav          7.0.0-1          0.16 MiB       0.06 MiB
+extra/libdvdread         7.1.1-1          0.43 MiB       0.14 MiB
+extra/libiec61883        1.2.0-9          0.12 MiB       0.03 MiB
+extra/libmd              1.3.0-1          0.13 MiB       0.06 MiB
+core/libmicrohttpd       1.0.11-1         0.62 MiB       0.29 MiB
+extra/libmodplug         0.8.9.2-1        0.38 MiB       0.17 MiB
+extra/libopenmpt         0.8.10-1         2.53 MiB       0.90 MiB
+extra/libplacebo         7.387.0-1        1.72 MiB       0.55 MiB
+extra/libraw1394         2.1.2-4          0.16 MiB       0.05 MiB
+extra/librist            0.2.20-1         0.67 MiB       0.18 MiB
+extra/libsamplerate      0.2.2-3          1.55 MiB       1.33 MiB
+extra/libsoxr            0.1.3-5          0.21 MiB       0.08 MiB
+extra/libssh             0.12.2-2         0.75 MiB       0.25 MiB
+extra/libtheora          1.2.0-1          2.34 MiB       0.42 MiB
+extra/libunibreak        7.0-1            0.15 MiB       0.03 MiB
+extra/libva              2.24.1-1         1.00 MiB       0.20 MiB
+extra/libvdpau           1.5-4            0.28 MiB       0.06 MiB
+extra/libvpl             2.17.0-1         0.99 MiB       0.23 MiB
+extra/libvpx             1.17.0-1         3.72 MiB       1.32 MiB
+extra/libxv              1.0.13-1         0.06 MiB       0.03 MiB
+extra/mbedtls3           3.6.8-1          6.19 MiB       1.12 MiB
+extra/ocl-icd            2.3.5-1          0.50 MiB       0.10 MiB
+extra/opencore-amr       0.1.6-2          0.29 MiB       0.14 MiB
+extra/portaudio          1:19.7.0-4       0.33 MiB       0.10 MiB
+extra/rav1e              0.8.1-3          7.49 MiB       1.58 MiB
+extra/rubberband         4.0.0-2          1.52 MiB       0.29 MiB
+extra/sdl2-compat        2.32.74-1        3.09 MiB       0.46 MiB
+extra/sdl3               3.4.22-1         6.99 MiB       1.72 MiB
+extra/shaderc            2026.4-1         0.68 MiB       0.16 MiB
+extra/snappy             1.3.1-1          0.11 MiB       0.04 MiB
+extra/sndio              1.11.0-1         0.28 MiB       0.12 MiB
+extra/speex              1.2.1-3          0.64 MiB       0.47 MiB
+extra/speexdsp           1.2.1-3          0.54 MiB       0.44 MiB
+extra/srt                1.5.7-3          1.60 MiB       0.54 MiB
+extra/svt-av1            4.3.0-1          5.51 MiB       2.04 MiB
+extra/v4l-utils          1.32.0-2        11.31 MiB       1.99 MiB
+extra/vapoursynth        81-1            11.91 MiB       3.25 MiB
+extra/vid.stab           1.1.2-1          0.52 MiB       0.09 MiB
+extra/vmaf               3.2.1-1          7.11 MiB       0.48 MiB
+extra/vulkan-icd-loader  1.4.363.0-1      0.67 MiB       0.18 MiB
+extra/xvidcore           1.3.7-4          0.66 MiB       0.22 MiB
+extra/zimg               3.0.6-2          0.70 MiB       0.24 MiB
+extra/ffmpeg             2:9.1-2         50.24 MiB      16.11 MiB
+extra/openjpeg2          2.5.4-1         13.37 MiB       0.87 MiB
+
+Total Download Size:    43.81 MiB
+Total Installed Size:  169.09 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ ffmpeg-2:9.1-2-x86_64 downloading...
+ vapoursynth-81-1-x86_64 downloading...
+ glslang-1:1.4.363.0-1-x86_64 downloading...
+ svt-av1-4.3.0-1-x86_64 downloading...
+ v4l-utils-1.32.0-2-x86_64 downloading...
+ sdl3-3.4.22-1-x86_64 downloading...
+ rav1e-0.8.1-3-x86_64 downloading...
+ libsamplerate-0.2.2-3-x86_64 downloading...
+ libvpx-1.17.0-1-x86_64 downloading...
+ mbedtls3-3.6.8-1-x86_64 downloading...
+ libopenmpt-0.8.10-1-x86_64 downloading...
+ libbluray-1.5.1-1-x86_64 downloading...
+ openjpeg2-2.5.4-1-x86_64 downloading...
+ libplacebo-7.387.0-1-x86_64 downloading...
+ srt-1.5.7-3-x86_64 downloading...
+ vmaf-3.2.1-1-x86_64 downloading...
+ speex-1.2.1-3-x86_64 downloading...
+ jack2-1.9.22-2-x86_64 downloading...
+ sdl2-compat-2.32.74-1-x86_64 downloading...
+ speexdsp-1.2.1-3-x86_64 downloading...
+ libtheora-1.2.0-1-x86_64 downloading...
+ rubberband-4.0.0-2-x86_64 downloading...
+ libmicrohttpd-1.0.11-1-x86_64 downloading...
+ libdovi-3.4.0-1-x86_64 downloading...
+ libssh-0.12.2-2-x86_64 downloading...
+ zimg-3.0.6-2-x86_64 downloading...
+ libvpl-2.17.0-1-x86_64 downloading...
+ xvidcore-1.3.7-4-x86_64 downloading...
+ libva-2.24.1-1-x86_64 downloading...
+ vulkan-icd-loader-1.4.363.0-1-x86_64 downloading...
+ librist-0.2.20-1-x86_64 downloading...
+ libmodplug-0.8.9.2-1-x86_64 downloading...
+ shaderc-2026.4-1-x86_64 downloading...
+ libbsd-0.12.2-2-x86_64 downloading...
+ opencore-amr-0.1.6-2-x86_64 downloading...
+ libdvdread-7.1.1-1-x86_64 downloading...
+ sndio-1.11.0-1-x86_64 downloading...
+ libass-0.17.5-1-x86_64 downloading...
+ ocl-icd-2.3.5-1-x86_64 downloading...
+ portaudio-1:19.7.0-4-x86_64 downloading...
+ vid.stab-1.1.2-1-x86_64 downloading...
+ libsoxr-0.1.3-5-x86_64 downloading...
+ libvdpau-1.5-4-x86_64 downloading...
+ libmd-1.3.0-1-x86_64 downloading...
+ libdvdnav-7.0.0-1-x86_64 downloading...
+ libraw1394-2.1.2-4-x86_64 downloading...
+ hidapi-0.15.0-1-x86_64 downloading...
+ gsm-1.0.24-1-x86_64 downloading...
+ snappy-1.3.1-1-x86_64 downloading...
+ libxv-1.0.13-1-x86_64 downloading...
+ libiec61883-1.2.0-9-x86_64 downloading...
+ libavc1394-0.5.4-7-x86_64 downloading...
+ cjson-1.7.19-1-x86_64 downloading...
+ libunibreak-7.0-1-x86_64 downloading...
+ libbs2b-3.1.0-11-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing gsm...
+installing libsamplerate...
+installing jack2...
+Optional dependencies for jack2
+    a2jmidid: for ALSA MIDI to JACK MIDI bridging
+    libffado: for firewire support using FFADO
+    jack-example-tools: for official JACK example-clients and tools
+    jack2-dbus: for dbus integration
+    jack2-docs: for developer documentation
+    realtime-privileges: for realtime privileges
+installing libunibreak...
+installing libass...
+installing libraw1394...
+installing libavc1394...
+installing libbluray...
+Optional dependencies for libbluray
+    java-runtime: BD-J library
+installing libbs2b...
+installing libdvdread...
+Optional dependencies for libdvdread
+    libdvdcss: Decoding encrypted DVDs
+installing libdvdnav...
+installing libiec61883...
+installing libmodplug...
+installing portaudio...
+installing libopenmpt...
+installing vulkan-icd-loader...
+Optional dependencies for vulkan-icd-loader
+    vulkan-driver: packaged vulkan driver
+installing glslang...
+installing shaderc...
+installing libdovi...
+installing libplacebo...
+installing cjson...
+installing libmicrohttpd...
+installing mbedtls3...
+installing librist...
+installing libsoxr...
+installing libssh...
+installing libtheora...
+installing libva...
+Optional dependencies for libva
+    intel-media-driver: backend for Intel GPUs (>= Broadwell)
+    libva-intel-driver: backend for Intel GPUs (<= Haswell)
+    libva-mesa-driver: backend for AMD and NVIDIA GPUs [installed]
+installing libvdpau...
+Optional dependencies for libvdpau
+    libvdpau-va-gl: driver using VAAPI
+    nvidia-utils: driver for NVIDIA
+installing libvpx...
+installing libxv...
+installing ocl-icd...
+Optional dependencies for ocl-icd
+    opencl-driver: packaged opencl driver
+installing libvpl...
+Optional dependencies for libvpl
+    intel-media-sdk: runtime implementation for legacy Intel GPUs
+    vpl-gpu-rt: runtime implementation for Tiger Lake and newer GPUs
+installing opencore-amr...
+installing openjpeg2...
+installing rav1e...
+installing rubberband...
+installing hidapi...
+Optional dependencies for hidapi
+    libusb: for hidapi-libusb [installed]
+installing sdl3...
+Optional dependencies for sdl3
+    alsa-lib: ALSA audio driver [installed]
+    libpulse: PulseAudio audio driver [installed]
+    jack: JACK audio driver [installed]
+    pipewire: PipeWire audio driver [installed]
+    vulkan-driver: vulkan renderer
+    sndio: sndio audio driver [pending]
+    libdecor: Wayland client decorations
+installing sdl2-compat...
+installing snappy...
+installing libmd...
+installing libbsd...
+installing sndio...
+installing speexdsp...
+installing speex...
+installing srt...
+installing svt-av1...
+installing v4l-utils...
+Optional dependencies for v4l-utils
+    qt6-base: for qv4l2 and qvidcap
+    qt6-5compat: for qv4l2
+    alsa-lib: for qv4l2 [installed]
+installing zimg...
+installing vapoursynth...
+installing vid.stab...
+installing vmaf...
+installing xvidcore...
+installing ffmpeg...
+Optional dependencies for ffmpeg
+    avisynthplus: AviSynthPlus support
+    frei0r-plugins: Frei0r video effects support
+    intel-media-sdk: Intel QuickSync support (legacy)
+    ladspa: LADSPA filters
+    nvidia-utils: Nvidia NVDEC/NVENC support
+    onevpl-intel-gpu: Intel QuickSync support
+:: Running post-transaction hooks...
+(1/7) Reloading system manager configuration...
+  Skipped: Current root is not booted.
+(2/7) Reloading user manager configuration...
+  Skipped: Current root is not booted.
+(3/7) Updating the MIME type database...
+(4/7) Reloading device manager configuration...
+  Skipped: Current root is not booted.
+(5/7) Arming ConditionNeedsUpdate...
+(6/7) Updating icon theme caches...
+(7/7) Updating the desktop file MIME type cache...
+==> Retrieving sources...
+  -> Cloning cutefish-framework git repo...
+Cloning into bare repository '/home/builder/packaging/cutefish-framework/cutefish-framework'...
+==> Validating source files with sha256sums...
+    cutefish-framework ... Skipped
+==> Extracting sources...
+  -> Creating working copy of cutefish-framework git repo...
+Cloning into 'cutefish-framework'...
+done.
+Switched to a new branch 'makepkg'
+==> Starting build()...
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "3.0.11")
+-- Checking for module 'libpipewire-0.3>=0.3.65'
+--   Found libpipewire-0.3, version 1.6.12
+-- Checking for module 'libspa-0.2'
+--   Found libspa-0.2, version 0.2
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Checking for module 'icu-uc'
+--   Found icu-uc, version 78.3
+-- Checking for module 'libpng'
+--   Found libpng, version 1.6.59
+-- The C compiler identification is GNU 16.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at pdf/CMakeLists.txt:15 (message):
+  PDFium is missing; run scripts/fetch-pdfium.sh
+
+
+-- Configuring incomplete, errors occurred!
+==> ERROR: A failure occurred in build().
+    Aborting...
+[31m==> cutefish-framework FAILED[0m
+
+[1m==> packages[0m
+  cutefish-toolkit-1.0.r09bd80c-1-x86_64.pkg.tar.zst     4.5M
+  cutefish-toolkit-debug-1.0.r09bd80c-1-x86_64.pkg.tar.zst      29M
+  lzfse-1.0-1-x86_64.pkg.tar.zst                      32K
+  lzfse-debug-1.0-1-x86_64.pkg.tar.zst               132K
+
+[31mBUILD_FAILED: cutefish-framework[0m
+##[error]Process completed with exit code 1.
