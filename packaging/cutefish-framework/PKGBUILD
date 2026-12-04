@@ -21,9 +21,19 @@ sha256sums=('SKIP')
 prepare() {
   cd "cutefish-framework"
 
-  # PDFium is not tracked either: the script pins a revision of
-  # chromium/8158 and fetches the few Chromium build files it includes.
-  scripts/fetch-pdfium.sh
+  # PDFium is not tracked either: the script pins a revision of chromium/8158
+  # and fetches the few build files it includes from gitiles. Those fetches
+  # answer with a 503 often enough that a single try is not worth failing an
+  # hour of compiling over, so a stamped run is retried.
+  if [[ "$(cat third_party/pdfium-deps/.revision 2>/dev/null)" != 99da130a26ad610843d041a509efd8ea68cc05b7 ]]; then
+    for attempt in 1 2 3; do
+      if scripts/fetch-pdfium.sh; then
+        break
+      fi
+      echo "fetch-pdfium: attempt $attempt failed, retrying"
+      sleep 15
+    done
+  fi
 }
 
 build() {
