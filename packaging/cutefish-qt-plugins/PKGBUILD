@@ -14,6 +14,31 @@ makedepends=(
 source=("git+https://github.com/cutefishos/qt-plugins.git#commit=8d79992d37764b6e487b7e7a16c83eab6f4b69ee")
 sha256sums=('SKIP')
 
+prepare() {
+  cd "qt-plugins"
+
+  python3 - <<'PY'
+from pathlib import Path
+p = Path('platformtheme/platformtheme.cpp')
+s = p.read_text()
+old = '''    connect(m_hints, &HintsSettings::cursorThemeChanged, this, [] {
+        for (auto *window : qGuiApp->allWindows()) {
+            QWindowSystemInterface::handleThemeChange(window);
+        }
+    });'''
+new = '''    connect(m_hints, &HintsSettings::cursorThemeChanged, this, [] {
+        QWindowSystemInterface::handleThemeChange();
+    });'''
+if old in s:
+    p.write_text(s.replace(old, new, 1))
+    print('patched handleThemeChange for Qt 6.12')
+elif 'handleThemeChange();' in s and 'allWindows()' not in s:
+    print('already patched')
+else:
+    raise SystemExit('patch pattern not found in platformtheme.cpp')
+PY
+}
+
 build() {
   cd "qt-plugins"
 
