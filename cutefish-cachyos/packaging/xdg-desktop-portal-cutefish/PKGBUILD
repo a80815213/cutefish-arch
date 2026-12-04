@@ -1,0 +1,33 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=xdg-desktop-portal-cutefish
+pkgver=1.0.rae7c5f9
+pkgrel=1
+pkgdesc="Cutefish backend for xdg-desktop-portal"
+arch=('x86_64')
+url="https://github.com/cutefishos/xdg-desktop-portal-cutefish"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit' 'xdg-desktop-portal'
+)
+makedepends=(
+  'cmake' 'cutefish-toolkit' 'git' 'libdrm' 'libpipewire' 'mesa' 'ninja' 'pkgconf'
+  'systemd-libs' 'wayland' 'wayland-protocols'
+)
+source=("git+https://github.com/cutefishos/xdg-desktop-portal-cutefish.git#commit=ae7c5f93b1acc627926f0a5bf4dcbf4e8badfbc7")
+sha256sums=('SKIP')
+
+build() {
+  cd "xdg-desktop-portal-cutefish"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "xdg-desktop-portal-cutefish"
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,33 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-plymouth-theme
+pkgver=1.0.rd7f6543
+pkgrel=1
+pkgdesc="Cutefish boot splash and GRUB theme"
+arch=('any')
+url="https://github.com/cutefishos/plymouth-theme"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'cmake' 'git' 'ninja' 'pkgconf'
+)
+optdepends=(
+  'plymouth: shows the boot splash this theme draws'
+)
+source=("git+https://github.com/cutefishos/plymouth-theme.git#commit=d7f6543ae2bf5f7b83678472e053a85ee4063516")
+sha256sums=('SKIP')
+
+build() {
+  cd "plymouth-theme"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "plymouth-theme"
+  DESTDIR="$pkgdir" cmake --install build
+}

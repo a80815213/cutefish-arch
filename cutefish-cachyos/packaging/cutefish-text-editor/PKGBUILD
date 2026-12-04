@@ -1,0 +1,32 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-text-editor
+pkgver=1.0.r55219b3
+pkgrel=1
+pkgdesc="Cutefish text editor"
+arch=('x86_64')
+url="https://github.com/cutefishos/text-editor"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit'
+)
+makedepends=(
+  'cmake' 'cutefish-toolkit' 'git' 'icu' 'ninja' 'pcre2' 'pkgconf'
+)
+source=("git+https://github.com/cutefishos/text-editor.git#commit=55219b3172c602de3fd41f8be3c5929326bc0a7b")
+sha256sums=('SKIP')
+
+build() {
+  cd "text-editor"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "text-editor"
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,62 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-ghostty-vt
+pkgver=1.0.1
+pkgrel=1
+pkgdesc="libghostty-vt static library, for building cutefish-terminal"
+arch=('x86_64')
+url="https://github.com/ghostty-org/ghostty"
+license=('MIT')
+depends=()
+makedepends=('git')
+source=(
+  "https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1.tar.gz"
+  "https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1-deps.tar.gz"
+  "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz"
+)
+sha256sums=(
+  '333dfce97641ef9b536bb9e08907ad86abaaada50e8f7417b70d9284adef37aa'
+  '91a4e10960a52bf5bf4b15aa2a2cddaff8a89d6cd903d3055bda4fd17de3356d'
+  '3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a'
+)
+
+# The release pins the Zig it builds with; Arch's zig moves faster than that.
+_zig="$srcdir/zig-x86_64-linux-0.17.1/zig"
+
+build() {
+  cd "libghostty-vt-1.0.1"
+  mkdir -p zigdeps
+  tar -xf "$srcdir/libghostty-vt-1.0.1-deps.tar.gz" -C zigdeps --strip-components=1
+
+  export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-cache"
+  "$_zig" build \
+    --prefix /usr \
+    --prefix-lib-dir lib/cutefish-ghostty-vt \
+    --prefix-include-dir include/cutefish-ghostty-vt \
+    --system zigdeps \
+    -Dcpu=baseline \
+    -Doptimize=ReleaseFast
+}
+
+package() {
+  cd "libghostty-vt-1.0.1"
+
+  # Paths of their own, so this never collides with a distribution's
+  # libghostty-vt if one ever appears.
+  install -d "$pkgdir/usr/lib/cutefish-ghostty-vt" \
+             "$pkgdir/usr/include/cutefish-ghostty-vt" \
+             "$pkgdir/usr/lib/pkgconfig"
+  install -m644 zig-out/lib/libghostty-vt.a "$pkgdir/usr/lib/cutefish-ghostty-vt/"
+  cp -a zig-out/include/cutefish-ghostty-vt/. "$pkgdir/usr/include/cutefish-ghostty-vt/"
+
+  cat > "$pkgdir/usr/lib/pkgconfig/cutefish-ghostty-vt.pc" <<'EOF'
+prefix=/usr
+libdir=${prefix}/lib/cutefish-ghostty-vt
+includedir=${prefix}/include/cutefish-ghostty-vt
+
+Name: cutefish-ghostty-vt
+Description: libghostty-vt as a static library for building cutefish-terminal
+Version: 1.0.1
+Libs: -L${libdir} -lghostty-vt
+Cflags: -I${includedir}
+EOF
+}

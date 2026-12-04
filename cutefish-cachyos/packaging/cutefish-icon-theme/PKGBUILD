@@ -1,0 +1,30 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-icon-theme
+pkgver=1.0.r79e9253
+pkgrel=1
+pkgdesc="Cutefish icon theme"
+arch=('any')
+url="https://github.com/cutefishos/icons"
+license=('GPL-3.0')
+depends=()
+makedepends=(
+  'cmake' 'git' 'ninja' 'pkgconf'
+)
+source=("git+https://github.com/cutefishos/icons.git#commit=79e92537a2c67d7023db9fd9395b36f09de18218")
+sha256sums=('SKIP')
+
+build() {
+  cd "icons"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "icons"
+  DESTDIR="$pkgdir" cmake --install build
+}

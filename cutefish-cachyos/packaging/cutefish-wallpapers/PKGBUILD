@@ -1,0 +1,30 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-wallpapers
+pkgver=1.0.rd0e37fb
+pkgrel=1
+pkgdesc="Cutefish wallpapers"
+arch=('any')
+url="https://github.com/cutefishos/wallpapers"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'cmake' 'git' 'ninja' 'pkgconf'
+)
+source=("git+https://github.com/cutefishos/wallpapers.git#commit=d0e37fb7e9a6498b0d5f31c51a7df3facbae15c9")
+sha256sums=('SKIP')
+
+build() {
+  cd "wallpapers"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "wallpapers"
+  DESTDIR="$pkgdir" cmake --install build
+}

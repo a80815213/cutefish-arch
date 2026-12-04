@@ -1,0 +1,44 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-toolkit
+pkgver=1.0.r09bd80c
+pkgrel=1
+pkgdesc="Cutefish UI toolkit: a Wayland client that draws with Skia on GLES"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-toolkit"
+license=('BSD-3-Clause')
+depends=(
+  'wayland' 'libglvnd' 'libxkbcommon' 'systemd-libs' 'fontconfig' 'freetype2' 'harfbuzz' 'icu'
+  'libpng' 'libjpeg-turbo' 'zlib' 'expat' 'libwebp' 'libtiff' 'libheif' 'libjxl'
+)
+makedepends=(
+  'clang' 'cmake' 'expat' 'fontconfig' 'freetype2' 'git' 'harfbuzz' 'icu' 'libglvnd' 'libheif'
+  'libjpeg-turbo' 'libjxl' 'libpng' 'libtiff' 'libwebp' 'libxkbcommon' 'ninja' 'pkgconf'
+  'python' 'systemd-libs' 'wayland' 'wayland-protocols' 'zlib'
+)
+source=("git+https://github.com/cutefishos/cutefish-toolkit.git#commit=09bd80ccfb015066b2c6de4c99dbc8a8f79ed141")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "cutefish-toolkit"
+
+  # Skia is not tracked: the script pins a revision of chrome/m156 and checks
+  # out only the folders the build needs, then fetches the GN binary it uses.
+  # Network access here is the price of not vendoring a 1 GB tree.
+  scripts/fetch-skia.sh
+}
+
+build() {
+  cd "cutefish-toolkit"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "cutefish-toolkit"
+  DESTDIR="$pkgdir" cmake --install build
+}

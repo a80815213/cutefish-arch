@@ -1,0 +1,51 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+# The display manager needs three things Debian ships for it and Arch does not:
+# PAM stacks that read /etc/locale.conf instead of /etc/default/locale, the
+# greeter account, and a unit whose EnvironmentFile points at the Arch path.
+# They are carried here rather than patched in at build time so that pacman
+# owns them.
+pkgname=cutefish-dm
+pkgver=1.0.r8236a7e
+pkgrel=1
+pkgdesc="Cutefish display manager"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-dm"
+license=('BSD-3-Clause')
+depends=(
+  'cutefish-toolkit' 'cutefish-compositor'
+)
+makedepends=(
+  'cmake' 'cutefish-compositor' 'cutefish-toolkit' 'git' 'ninja' 'pam' 'pkgconf' 'systemd-libs'
+)
+backup=('etc/pam.d/cutefish-dm' 'etc/pam.d/cutefish-dm-greeter')
+source=("git+https://github.com/cutefishos/cutefish-dm.git#commit=8236a7e72c68de4d9013330dd0223f784130732d"
+        'cutefish-dm.pam'
+        'cutefish-dm-greeter.pam'
+        'cutefish-greeter.conf')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+install=cutefish-dm.install
+
+build() {
+  cd cutefish-dm
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd cutefish-dm
+  DESTDIR="$pkgdir" cmake --install build
+
+  # Arch keeps the locale in /etc/locale.conf; upstream's unit reads the
+  # Debian path, which would leave the greeter without a locale.
+  local unit="$pkgdir/usr/lib/systemd/system/cutefish-dm.service"
+  [[ -f "$unit" ]] && sed -i 's|/etc/default/locale|/etc/locale.conf|g' "$unit"
+
+  install -Dm644 "$srcdir/cutefish-dm.pam" "$pkgdir/etc/pam.d/cutefish-dm"
+  install -Dm644 "$srcdir/cutefish-dm-greeter.pam" "$pkgdir/etc/pam.d/cutefish-dm-greeter"
+  install -Dm644 "$srcdir/cutefish-greeter.conf" \
+    "$pkgdir/usr/lib/sysusers.d/cutefish-greeter.conf"
+}
