@@ -36,7 +36,9 @@ build() {
 
   export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-cache"
   # Installs straight into pkgdir: zig has no DESTDIR, and the builder user
-  # cannot write to the live /usr anyway.
+  # cannot write to the live /usr anyway. makepkg does not create pkgdir
+  # before build() runs, so the tree zig writes into is made here.
+  mkdir -p "$pkgdir/usr/lib/cutefish-ghostty-vt"            "$pkgdir/usr/include/cutefish-ghostty-vt"
   "$zig" build \
     --prefix "$pkgdir/usr" \
     --prefix-lib-dir lib/cutefish-ghostty-vt \
