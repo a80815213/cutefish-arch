@@ -8,14 +8,16 @@ url="https://github.com/cutefishos/qt-plugins"
 license=('BSD-3-Clause')
 depends=()
 makedepends=(
-  'cmake' 'git' 'libheif' 'libjxl' 'librsvg' 'ninja' 'pkgconf' 'qt6-base' 'qt6-declarative'
-  'wayland' 'wayland-protocols'
+  'cmake' 'dbus' 'git' 'libheif' 'libjxl' 'librsvg' 'ninja' 'pkgconf' 'qt6-base'
+  'qt6-declarative' 'wayland' 'wayland-protocols'
 )
 source=("git+https://github.com/cutefishos/qt-plugins.git#commit=8d79992d37764b6e487b7e7a16c83eab6f4b69ee")
 sha256sums=('SKIP')
 
 build() {
   cd "qt-plugins"
+
+  export PATH="/usr/lib/qt6/bin:$PATH"
 
   cmake -S . -B build -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
