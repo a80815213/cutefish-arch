@@ -29,6 +29,7 @@ build() {
   cd cutefish-dm
   cmake -S . -B build -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DBUILD_TESTING=OFF
   cmake --build build
