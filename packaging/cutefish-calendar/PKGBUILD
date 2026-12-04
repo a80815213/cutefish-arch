@@ -19,44 +19,389 @@ prepare() {
   cd "calendar"
 
   python3 - <<'PY'
+"""Rewrite calendar's libical usage onto the libical 4 API.
+
+libical 4 turned icalrecurrencetype into an opaque handle: get_rrule hands out
+a pointer, its fields are gone and icalrecurrencetype_clear() no longer exists.
+It also dropped the int duration helpers. calendar is written against the old
+value API, so a small Rule facade over the RRULE text keeps its logic intact:
+reads parse the text, writes patch and reparse the same property.
+"""
+import re
+import sys
 from pathlib import Path
 
-p = Path('src/eventfile.cpp')
-s = p.read_text()
+SHIM = r'''
+#if defined(LIBICAL_MAJOR_VERSION) && LIBICAL_MAJOR_VERSION >= 4
+#include <map>
+#include <string>
 
-helper = '''
-// libical 4 returns the rule by pointer; the code below reads it as a value.
-static icalrecurrencetype ruleOf(icalproperty *property)
+// The parts of a recurrence rule calendar reads or edits, and nothing else.
+struct Rule {
+    static constexpr int Max = 7;
+    enum Frequency { None, Daily, Weekly, Monthly, Yearly } freq = None;
+    int interval = 1;
+    int count = 0;
+    icaltimetype until = {};
+    short byDay[Max] = {};
+    short byMonthDay[Max] = {};
+    short byMonth[Max] = {};
+    int days = 0;
+    int monthDays = 0;
+    int months = 0;
+    bool otherParts = false;
+
+    bool daily() const { return freq == Daily; }
+    bool weekly() const { return freq == Weekly; }
+    bool monthly() const { return freq == Monthly; }
+    bool yearly() const { return freq == Yearly; }
+
+    static Rule from(icalrecurrencetype input);
+    static Rule from(icalproperty* property) { return from(icalproperty_get_rrule(property)); }
+};
+
+// libical 4 dropped the int duration helpers, but icaldurationtype is still a
+// plain struct.
+static int cfDurationSeconds(icaldurationtype d)
 {
-    icalrecurrencetype *rule = icalproperty_get_rrule(property);
-    return rule ? *rule : icalrecurrencetype{};
+    return d.seconds + d.minutes * 60 + d.hours * 3600 + d.days * 86400
+            + d.weeks * 604800;
 }
+
+static icaldurationtype cfDurationFromSeconds(int seconds)
+{
+    icaldurationtype d = icaldurationtype_null_duration();
+    d.days = seconds / 86400;
+    d.hours = (seconds / 3600) % 24;
+    d.minutes = (seconds / 60) % 60;
+    d.seconds = seconds % 60;
+    return d;
+}
+
+static std::map<std::string, std::string> cfRuleFields(const std::string& text)
+{
+    std::map<std::string, std::string> fields;
+    size_t begin = 0;
+    while (begin < text.size()) {
+        size_t end = text.find(';', begin);
+        if (end == std::string::npos)
+            end = text.size();
+        const std::string part = text.substr(begin, end - begin);
+        const size_t eq = part.find('=');
+        if (eq != std::string::npos && eq > 0)
+            fields[part.substr(0, eq)] = part.substr(eq + 1);
+        begin = end + 1;
+    }
+    return fields;
+}
+
+static std::string cfRuleText(icalrecurrencetype rule)
+{
+    char* raw = icalrecurrencetype_to_string(rule);
+    if (!raw)
+        return std::string();
+    std::string text(raw);
+    icalrecurrencetype_free_string(raw);
+    return text;
+}
+
+static std::string cfJoinFields(const std::map<std::string, std::string>& fields,
+                                const char* skip)
+{
+    std::string text;
+    for (const auto& field : fields) {
+        if (field.first.empty() || field.second.empty() || field.first == skip)
+            continue;
+        if (!text.empty())
+            text += ';';
+        text += field.first + '=' + field.second;
+    }
+    return text;
+}
+
+static int cfWeekdayOf(const std::string& token)
+{
+    static const char* names[] = {"SU", "MO", "TU", "WE", "TH", "FR", "SA"};
+    for (int i = 0; i < 7; ++i) {
+        if (token.size() >= 2 && token.compare(token.size() - 2, 2, names[i]) == 0)
+            return i + 1;
+    }
+    return 0;
+}
+
+static void cfReadDays(const std::string& value, Rule& rule)
+{
+    size_t pos = 0;
+    while (pos < value.size() && rule.days < Rule::Max) {
+        size_t next = value.find(',', pos);
+        if (next == std::string::npos)
+            next = value.size();
+        const int day = cfWeekdayOf(value.substr(pos, next - pos));
+        if (day > 0)
+            rule.byDay[rule.days++] = short(day);
+        pos = next + 1;
+    }
+}
+
+static void cfReadIntegers(const std::string& value, short* out, int& size)
+{
+    size = 0;
+    size_t pos = 0;
+    while (pos < value.size() && size < Rule::Max) {
+        size_t next = value.find(',', pos);
+        if (next == std::string::npos)
+            next = value.size();
+        const std::string token = value.substr(pos, next - pos);
+        if (!token.empty())
+            out[size++] = short(std::stoi(token));
+        pos = next + 1;
+    }
+}
+
+static std::string cfUntilText(icaltimetype until)
+{
+    char text[32] = {};
+    if (until.is_date)
+        std::snprintf(text, sizeof(text), "%04d%02d%02d", until.year, until.month, until.day);
+    else if (icaltime_is_utc(until))
+        std::snprintf(text, sizeof(text), "%04d%02d%02dT%02d%02d%02dZ", until.year, until.month,
+                      until.day, until.hour, until.minute, until.second);
+    else
+        std::snprintf(text, sizeof(text), "%04d%02d%02dT%02d%02d%02d", until.year, until.month,
+                      until.day, until.hour, until.minute, until.second);
+    return text;
+}
+
+static std::string cfDaysText(const Rule& rule)
+{
+    static const char* names[] = {"SU", "MO", "TU", "WE", "TH", "FR", "SA"};
+    std::string text;
+    for (int i = 0; i < rule.days; ++i) {
+        const int day = rule.byDay[i];
+        if (day < 1 || day > 7)
+            continue;
+        if (!text.empty())
+            text += ',';
+        text += names[day - 1];
+    }
+    return text;
+}
+
+static std::string cfIntegersText(const short* values, int size)
+{
+    std::string text;
+    for (int i = 0; i < size; ++i) {
+        if (!text.empty())
+            text += ',';
+        text += std::to_string(values[i]);
+    }
+    return text;
+}
+
+static Rule Rule::from(icalrecurrencetype input)
+{
+    Rule rule;
+    const std::map<std::string, std::string> fields = cfRuleFields(cfRuleText(input));
+
+    auto value = [&fields](const char* key) {
+        auto it = fields.find(key);
+        return it == fields.end() ? std::string() : it->second;
+    };
+    auto has = [&fields](const char* key) { return fields.count(key) > 0; };
+
+    const std::string freq = value("FREQ");
+    if (freq == "DAILY")
+        rule.freq = Rule::Daily;
+    else if (freq == "WEEKLY")
+        rule.freq = Rule::Weekly;
+    else if (freq == "MONTHLY")
+        rule.freq = Rule::Monthly;
+    else if (freq == "YEARLY")
+        rule.freq = Rule::Yearly;
+
+    if (has("INTERVAL"))
+        rule.interval = std::stoi(value("INTERVAL"));
+    if (has("COUNT"))
+        rule.count = std::stoi(value("COUNT"));
+    if (has("UNTIL"))
+        rule.until = icaltime_from_string(value("UNTIL").c_str());
+
+    if (has("BYDAY"))
+        cfReadDays(value("BYDAY"), rule);
+    if (has("BYMONTHDAY"))
+        cfReadIntegers(value("BYMONTHDAY"), rule.byMonthDay, rule.monthDays);
+    if (has("BYMONTH"))
+        cfReadIntegers(value("BYMONTH"), rule.byMonth, rule.months);
+
+    rule.otherParts = has("BYSECOND") || has("BYMINUTE") || has("BYHOUR")
+            || has("BYYEARDAY") || has("BYWEEKNO") || has("BYSETPOS");
+    return rule;
+}
+
+// Writes rule back onto property, keeping every part calendar did not touch as
+// the property had it.
+static void cfSetRulePart(icalproperty* property, const Rule& rule, const char* key,
+                          const std::string& value)
+{
+    icalrecurrencetype out = icalproperty_get_rrule(property);
+    std::string text = cfJoinFields(cfRuleFields(cfRuleText(out)), key);
+    if (!value.empty()) {
+        if (!text.empty())
+            text += ';';
+        text += std::string(key) + '=' + value;
+    }
+    icalrecurrencetype_from_string(out, text.c_str());
+    icalproperty_set_rrule(property, out);
+}
+
+// The whole rule as one string, used when the rule goes back to libical.
+static icalrecurrencetype cfBuild(const Rule& rule)
+{
+    std::string text;
+    auto add = [&text](const char* key, const std::string& value) {
+        if (value.empty())
+            return;
+        if (!text.empty())
+            text += ';';
+        text += std::string(key) + '=' + value;
+    };
+
+    switch (rule.freq) {
+    case Rule::Daily:
+        add("FREQ", "DAILY");
+        break;
+    case Rule::Weekly:
+        add("FREQ", "WEEKLY");
+        break;
+    case Rule::Monthly:
+        add("FREQ", "MONTHLY");
+        break;
+    case Rule::Yearly:
+        add("FREQ", "YEARLY");
+        break;
+    case Rule::None:
+        break;
+    }
+
+    if (rule.interval > 1)
+        add("INTERVAL", std::to_string(rule.interval));
+    if (rule.count > 0)
+        add("COUNT", std::to_string(rule.count));
+    add("BYDAY", cfDaysText(rule));
+    add("BYMONTHDAY", cfIntegersText(rule.byMonthDay, rule.monthDays));
+    add("BYMONTH", cfIntegersText(rule.byMonth, rule.months));
+    if (!icaltime_is_null_time(rule.until))
+        add("UNTIL", cfUntilText(rule.until));
+
+    icalrecurrencetype out = icalrecurrencetype_new();
+    icalrecurrencetype_from_string(out, text.c_str());
+    return out;
+}
+
+// The same rule with this UNTIL, for the iterator.
+static icalrecurrencetype cfWithUntil(icalproperty* property, const Rule& rule)
+{
+    icalrecurrencetype out = icalproperty_get_rrule(property);
+    std::string text = cfJoinFields(cfRuleFields(cfRuleText(out)), "UNTIL");
+    if (!icaltime_is_null_time(rule.until)) {
+        if (!text.empty())
+            text += ';';
+        text += std::string("UNTIL=") + cfUntilText(rule.until);
+    }
+    icalrecurrencetype_from_string(out, text.c_str());
+    return out;
+}
+
+static void cfWriteUntil(icalproperty* property, const Rule& rule)
+{
+    cfSetRulePart(property, rule, "UNTIL",
+                  icaltime_is_null_time(rule.until) ? std::string() : cfUntilText(rule.until));
+}
+
+static void cfWriteCount(icalproperty* property, const Rule& rule)
+{
+    cfSetRulePart(property, rule, "COUNT",
+                  rule.count > 0 ? std::to_string(rule.count) : std::string());
+}
+#endif
 '''
 
-# The helper has to sit at file scope, after the includes: putting it next to
-# the first use would nest it inside that function, out of scope everywhere
-# else in the file.
-lines = s.splitlines(keepends=True)
-last_include = max(i for i, line in enumerate(lines) if line.startswith('#include'))
-s = ''.join(lines[:last_include + 1]) + helper + ''.join(lines[last_include + 1:])
 
-old_value = 'const icalrecurrencetype rule = icalproperty_get_rrule(property);'
-if old_value in s:
-    s = s.replace(old_value, old_value.replace(
-        'icalproperty_get_rrule(property)', 'ruleOf(property)'), 1)
+def replace_once(text, old, new, label):
+    if old not in text:
+        raise SystemExit('calendar: anchor missing for %s' % label)
+    return text.replace(old, new, 1)
 
-for n, old, new in [
-    ('value', 'icalrecurrencetype rule = icalproperty_get_rrule(property);',
-     'icalrecurrencetype rule = ruleOf(property);'),
-    ('set', 'icalproperty_set_rrule(property, rule);',
-     'icalproperty_set_rrule(property, &rule);'),
-]:
-    s = s.replace(old, new)
-    print('calendar: %s patched (%d sites)' % (n, s.count(new)))
 
-if 'ruleOf' not in s:
-    raise SystemExit('calendar: no rule site found')
-p.write_text(s)
+def patch(source):
+    s = source
+
+    # libical 4 dropped both helpers; the struct itself is still plain.
+    s = s.replace('icaldurationtype_as_int(', 'cfDurationSeconds(')
+    s = s.replace('icaldurationtype_from_int(', 'cfDurationFromSeconds(')
+
+    s = replace_once(s, '#include <libical/ical.h>', '#include <libical/ical.h>\n' + SHIM,
+                     'include')
+
+    # Rules are read through the facade.
+    s = s.replace('icalrecurrencetype rule = icalproperty_get_rrule(property);',
+                  'Rule rule = Rule::from(property);')
+    s = s.replace('const icalrecurrencetype rule = icalproperty_get_rrule(property);',
+                  'const Rule rule = Rule::from(property);')
+
+    # And hand-adjusted back to libical.
+    s = s.replace('icalrecur_iterator_new(rule, series.start.wall)',
+                  'icalrecur_iterator_new(cfWithUntil(property, rule), series.start.wall)')
+
+    s = s.replace('rule.freq == ICAL_DAILY_RECURRENCE', 'rule.daily()')
+    s = s.replace('rule.freq == ICAL_WEEKLY_RECURRENCE', 'rule.weekly()')
+    s = s.replace('rule.freq == ICAL_MONTHLY_RECURRENCE', 'rule.monthly()')
+    s = s.replace('rule.freq == ICAL_YEARLY_RECURRENCE', 'rule.yearly()')
+
+    s = s.replace('rule.freq = ICAL_DAILY_RECURRENCE', 'rule.freq = Rule::Daily')
+    s = s.replace('rule.freq = ICAL_WEEKLY_RECURRENCE', 'rule.freq = Rule::Weekly')
+    s = s.replace('rule.freq = ICAL_MONTHLY_RECURRENCE', 'rule.freq = Rule::Monthly')
+    s = s.replace('rule.freq = ICAL_YEARLY_RECURRENCE', 'rule.freq = Rule::Yearly')
+
+    s = s.replace('rule.by_day', 'rule.byDay')
+    s = s.replace('rule.by_month_day', 'rule.byMonthDay')
+    s = s.replace('rule.by_month', 'rule.byMonth')
+
+    # The builder now works on the facade and is turned into a rule at the end.
+    s = replace_once(s, 'icalrecurrencetype rule;\n    icalrecurrencetype_clear(&rule);',
+                     'Rule rule;', 'ruleFor')
+    s = replace_once(s, '    return rule;\n}\n\n// The start of every instance',
+                     '    return cfBuild(rule);\n}\n\n// The start of every instance',
+                     'ruleFor return')
+
+    # Writes.
+    s = replace_once(s, '            rule.until = ruleFor(ending, after).until;\n'
+                        '            icalproperty_set_rrule(property, rule);',
+                     '            rule.until = Rule::from(ruleFor(ending, after)).until;\n'
+                     '            cfWriteUntil(property, rule);', 'until from kind')
+    s = replace_once(s, '            rule.count = std::max(1, rule.count - before);\n'
+                        '            icalproperty_set_rrule(property, rule);',
+                     '            rule.count = std::max(1, rule.count - before);\n'
+                     '            cfWriteCount(property, rule);', 'count')
+    s = replace_once(s, '        icalproperty_set_rrule(property, rule);',
+                     '        cfWriteUntil(property, rule);', 'until to last')
+
+    if 'cfRuleOf(' in s:
+        raise SystemExit('calendar: stale cfRuleOf left behind')
+    if s.count('icalrecurrencetype_clear') or s.count('icalrecurrencetype rule\n'):
+        raise SystemExit('calendar: value-API rule still present')
+
+    return s
+
+
+def main():
+    path = Path(sys.argv[1] if len(sys.argv) > 1 else 'src/eventfile.cpp')
+    path.write_text(patch(path.read_text()))
+    print('calendar: rewritten onto the libical 4 API')
+
+
+if __name__ == '__main__':
+    main()
 PY
 }
 
