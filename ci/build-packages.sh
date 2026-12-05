@@ -67,6 +67,15 @@ if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
   chown "$BUILDER:$BUILDER" "$WORK/gpg-key.asc"
   sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
     --import "$WORK/gpg-key.asc" 2>/dev/null
+  # Trust the key so repo-add --sign works without prompting
+  KEY_FP=$(sudo -u "$BUILDER" gpg --homedir "$KEY_HOME" \
+    --list-secret-keys --with-colons 2>/dev/null \
+    | awk -F: '/^fpr:/{print $10; exit}')
+  if [ -n "$KEY_FP" ]; then
+    printf "%s:6:
+" "$KEY_FP" | sudo -u "$BUILDER" \
+      gpg --homedir "$KEY_HOME" --import-ownertrust 2>/dev/null
+  fi
   # Configure makepkg to sign packages: source default config, add signing
   cat /etc/makepkg.conf > "$WORK/.makepkg.conf.sign"
   printf '\nPkgSign = yes\nPGPKey = %s\n' "$GPG_KEYID" >> "$WORK/.makepkg.conf.sign"
@@ -156,14 +165,13 @@ for pkg in "${ORDER[@]}"; do
     esac
   done
   chown "$BUILDER:$BUILDER" "$REPO"/"${pkg}"-*.pkg.tar.zst
+  REPO_ADD_SIG=""
   if [ -n "${GPG_KEYID:-}" ]; then
-    sudo -u "$BUILDER" env GNUPGHOME="$WORK/.gnupg" \
-      repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
-      "$REPO"/"${pkg}"-*.pkg.tar.zst
-  else
-    sudo -u "$BUILDER" repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
-      "$REPO"/"${pkg}"-*.pkg.tar.zst
+    REPO_ADD_SIG="--sign"
   fi
+  sudo -u "$BUILDER" env GNUPGHOME="$WORK/.gnupg" \
+    repo-add $REPO_ADD_ARGS $REPO_ADD_SIG "$REPO/cutefish-local.db.tar.zst" \
+    "$REPO"/"${pkg}"-*.pkg.tar.zst
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
   pacman -U --noconfirm "$REPO"/"${pkg}"-*.pkg.tar.zst >/dev/null
