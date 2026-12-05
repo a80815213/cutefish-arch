@@ -140,14 +140,9 @@ for pkg in "${ORDER[@]}"; do
   fi
 
   say "building $pkg"
-  MAKEPKG_ARGS="-f --syncdeps --noconfirm --nocheck"
-  MAKEPKG_ENV="PKGDEST=$WORK/pkgs"
-  if [ -n "${GPG_KEYID:-}" ] && [ -f "$WORK/.makepkg.conf.sign" ]; then
-    MAKEPKG_ENV="$MAKEPKG_ENV GNUPGHOME=$WORK/.gnupg MAKEPKG_CONF=$WORK/.makepkg.conf.sign"
-  fi
   if ! ( cd "$WORK/packaging/$pkg" &&
-         sudo -u "$BUILDER" env $MAKEPKG_ENV \
-           makepkg $MAKEPKG_ARGS ); then
+         sudo -u "$BUILDER" env PKGDEST="$WORK/pkgs" \
+           makepkg -f --syncdeps --noconfirm --nocheck ); then
     printf '\033[31m==> %s FAILED\033[0m\n' "$pkg"
     failed+=("$pkg")
     break
@@ -165,12 +160,7 @@ for pkg in "${ORDER[@]}"; do
     esac
   done
   chown "$BUILDER:$BUILDER" "$REPO"/"${pkg}"-*.pkg.tar.zst
-  REPO_ADD_SIG=""
-  if [ -n "${GPG_KEYID:-}" ]; then
-    REPO_ADD_SIG="--sign"
-  fi
-  sudo -u "$BUILDER" env GNUPGHOME="$WORK/.gnupg" \
-    repo-add $REPO_ADD_ARGS $REPO_ADD_SIG "$REPO/cutefish-local.db.tar.zst" \
+  sudo -u "$BUILDER" repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
     "$REPO"/"${pkg}"-*.pkg.tar.zst
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
