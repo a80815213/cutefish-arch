@@ -58,16 +58,19 @@ ci/build-packages.sh cutefish-icon-theme cutefish-wallpapers
 GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产物作为 artifact 上传。
 没有配 push 触发——一次全量要编 Skia 和 PDFium，约一小时，不该每个提交都跑。
 
-## 安装（仓库发布后）
+## 安装
 
 ```
 # /etc/pacman.conf
 [cutefish-cachyos]
-SigLevel = Optional TrustAll
-Server = https://<host>/cutefish-cachyos/$arch
+SigLevel = Required DatabaseOptional
+Server = https://a80815213.github.io/cutefish-cachyOS/$arch
 ```
 
 ```bash
+# 导入签名密钥（一次性）
+sudo pacman-key --recv-keys <KEYID>  # 或从仓库 ci/cutefish-key.asc 导入
+
 sudo pacman -Syu
 sudo pacman -S cutefish-desktop
 ```
@@ -97,9 +100,10 @@ Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器�
 ## 待办
 
 - [x] 流水线跑通：`lzfse`、`cutefish-icon-theme`、`cutefish-wallpapers`、`cutefish-plymouth-theme` 四个包在 CI 容器里构建成功（2026-12-04）
-- [ ] 全量构建跑通，逐个修编译错误（进行中）
-- [ ] 给仓库加签名（`repo-add --sign` + `pacman-key`），把 `TrustAll` 去掉
-- [ ] 发布到固定地址（HuggingFace 或 GitHub Pages），README 写死 URL
+- [x] 全量构建跑通：24 个包全部构建成功，12 项验证检查通过（2026-12-05）
+- [x] 缓存持久化：构建缓存命中后二次构建从 ~50 分钟降至 ~53 秒
+- [x] 发布到 GitHub Pages：`https://a80815213.github.io/cutefish-cachyos/`
+- [ ] 给仓库加签名：需要生成 GPG 密钥，配置 GitHub Actions secrets `CUTFISH_GPG_KEY` 和 `CUTFISH_GPG_PASSPHRASE`
 - [ ] `cutefish-computer-use`（Rust 组件）、`cutefish-webkit`、`cutefish-installer` 尚未打包
 - [ ] 把 `cutefish-arch` 的 ISO 构建切到本仓库，删掉二进制移植步骤
 - [ ] 每次上游提交自动 bump pin 的脚本
