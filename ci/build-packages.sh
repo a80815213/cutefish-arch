@@ -78,14 +78,12 @@ install -d -o "$BUILDER" -g "$BUILDER" "$REPO" "$WORK/pkgs"
 # cutefish-core would need cutefish-toolkit from somewhere else. It is only
 # added to pacman.conf once it holds a database: a section pointing at a
 # missing database makes every transaction fail, not just this one.
-# Signing: when GPG_KEYID is set, packages are signed and the repo
-# requires signature verification. Otherwise, SigLevel = Never for local dev.
+# Signing: makepkg signs packages when GPG_KEYID is set.
+# The local build repo always uses SigLevel = Never (it is only used
+# during the build, not by end users). Package signing is done by
+# makepkg, not repo-add.
 SIGLEVEL="Never"
 REPO_ADD_ARGS="-q -R"
-if [ -n "${GPG_KEYID:-}" ]; then
-  SIGLEVEL="Required"
-  REPO_ADD_ARGS="-q -R --sign"
-fi
 
 add_local_repo() {
   grep -q '^\[cutefish-local\]' /etc/pacman.conf && return 0
