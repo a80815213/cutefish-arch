@@ -1,0 +1,3 @@
+# Cutefish desktop packages
+# All packages come from the cutefish-cachyos repo (added in airootfs/etc/pacman.conf)
+cutefish-desktop
