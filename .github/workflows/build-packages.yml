@@ -39,8 +39,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: out/repo
-          key: cutefish-repo-${{ github.sha }}
-          restore-keys: cutefish-repo-
+          key: cutefish-repo
 
       - name: Build in an Arch Linux container
         env:
