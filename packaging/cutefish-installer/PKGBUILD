@@ -1,0 +1,33 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+pkgname=cutefish-installer
+pkgver=1.0
+pkgrel=1
+pkgdesc="Cutefish system installer"
+arch=('x86_64')
+url="https://github.com/cutefishos/cutefish-installer"
+license=('GPL')
+depends=(
+  'cutefish-toolkit'
+  'cutefish-core'
+)
+makedepends=(
+  'cmake' 'cutefish-toolkit' 'git' 'ninja' 'pkgconf'
+)
+source=("git+https://github.com/cutefishos/cutefish-installer.git")
+sha256sums=('SKIP')
+
+build() {
+  cd "cutefish-installer"
+
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "cutefish-installer"
+  DESTDIR="$pkgdir" cmake --install build
+}
