@@ -69,7 +69,7 @@ Server = https://a80815213.github.io/cutefish-cachyos/$arch
 
 ```bash
 # 导入签名密钥（一次性）
-sudo pacman-key --recv-keys <KEYID>  # 或从仓库 ci/cutefish-key.asc 导入
+sudo pacman-key --recv-keys CDB6BB70B885854F
 
 sudo pacman -Syu
 sudo pacman -S cutefish-desktop
@@ -103,7 +103,7 @@ Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器�
 - [x] 全量构建跑通：24 个包全部构建成功，12 项验证检查通过（2026-12-05）
 - [x] 缓存持久化：构建缓存命中后二次构建从 ~50 分钟降至 ~53 秒
 - [x] 发布到 GitHub Pages：`https://a80815213.github.io/cutefish-cachyos/`
-- [ ] 给仓库加签名：需要生成 GPG 密钥，配置 GitHub Actions secrets `CUTFISH_GPG_KEY` 和 `CUTFISH_GPG_PASSPHRASE`
+- [x] 给仓库加签名：GPG 密钥已生成并嵌入 workflow，公钥在 `ci/cutefish-key.asc`，Key ID `CDB6BB70B885854F`
 - [ ] `cutefish-computer-use`（Rust 组件）、`cutefish-webkit`、`cutefish-installer` 尚未打包
 - [ ] 把 `cutefish-arch` 的 ISO 构建切到本仓库，删掉二进制移植步骤
 - [ ] 每次上游提交自动 bump pin 的脚本
