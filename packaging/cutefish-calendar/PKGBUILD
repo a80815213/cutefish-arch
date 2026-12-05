@@ -55,7 +55,7 @@ struct Rule {
     bool monthly() const { return freq == Monthly; }
     bool yearly() const { return freq == Yearly; }
 
-    static Rule from(icalrecurrencetype input);
+    static Rule from(icalrecurrencetype* input);
     static Rule from(icalproperty* property) { return from(icalproperty_get_rrule(property)); }
 };
 
@@ -94,7 +94,7 @@ static std::map<std::string, std::string> cfRuleFields(const std::string& text)
     return fields;
 }
 
-static std::string cfRuleText(icalrecurrencetype rule)
+static std::string cfRuleText(icalrecurrencetype* rule)
 {
     char* raw = icalrecurrencetype_as_string(rule);
     if (!raw)
@@ -197,7 +197,7 @@ static std::string cfIntegersText(const short* values, int size)
     return text;
 }
 
-static Rule Rule::from(icalrecurrencetype input)
+static Rule Rule::from(icalrecurrencetype* input)
 {
     Rule rule;
     const std::map<std::string, std::string> fields = cfRuleFields(cfRuleText(input));
