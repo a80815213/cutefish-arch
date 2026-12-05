@@ -1,7 +1,0 @@
-*.sh text eol=lf
-PKGBUILD text eol=lf
-*.install text eol=lf
-*.pam text eol=lf
-*.conf text eol=lf
-*.json text eol=lf
-*.yml text eol=lf
