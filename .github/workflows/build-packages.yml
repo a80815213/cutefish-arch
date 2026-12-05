@@ -116,6 +116,3 @@ jobs:
           publish_branch: gh-pages
           publish_dir: out/repo
 
-      - name: Deploy to GitHub Pages
-        if: success()
-        uses: actions/deploy-pages@v4
