@@ -81,9 +81,10 @@ jobs:
 
       # Sign packages and database with GPG (runner has the key imported).
       - name: Sign packages and database
-        if: success() && env.GPG_KEYID != ''
+        if: success()
         env:
           GNUPGHOME: /tmp/gnupg
+          GPG_KEYID: ${{ env.GPG_KEYID }}
         run: |
           if [ -z "$GPG_KEYID" ]; then
             echo "No GPG key, skipping signing"
