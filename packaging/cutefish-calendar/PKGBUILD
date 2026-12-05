@@ -32,7 +32,6 @@ import sys
 from pathlib import Path
 
 SHIM = r'''
-#if defined(LIBICAL_MAJOR_VERSION) && LIBICAL_MAJOR_VERSION >= 4
 #include <map>
 #include <string>
 
@@ -97,11 +96,11 @@ static std::map<std::string, std::string> cfRuleFields(const std::string& text)
 
 static std::string cfRuleText(icalrecurrencetype rule)
 {
-    char* raw = icalrecurrencetype_to_string(rule);
+    char* raw = icalrecurrencetype_as_string(rule);
     if (!raw)
         return std::string();
     std::string text(raw);
-    icalrecurrencetype_free_string(raw);
+    free(raw);
     return text;
 }
 
@@ -243,15 +242,16 @@ static Rule Rule::from(icalrecurrencetype input)
 static void cfSetRulePart(icalproperty* property, const Rule& rule, const char* key,
                           const std::string& value)
 {
-    icalrecurrencetype out = icalproperty_get_rrule(property);
-    std::string text = cfJoinFields(cfRuleFields(cfRuleText(out)), key);
+    icalrecurrencetype old = icalproperty_get_rrule(property);
+    std::string text = cfJoinFields(cfRuleFields(cfRuleText(old)), key);
     if (!value.empty()) {
         if (!text.empty())
             text += ';';
         text += std::string(key) + '=' + value;
     }
-    icalrecurrencetype_from_string(out, text.c_str());
+    icalrecurrencetype out = icalrecurrencetype_new_from_string(text.c_str());
     icalproperty_set_rrule(property, out);
+    icalrecurrencetype_unref(out);
 }
 
 // The whole rule as one string, used when the rule goes back to libical.
@@ -293,22 +293,21 @@ static icalrecurrencetype cfBuild(const Rule& rule)
     if (!icaltime_is_null_time(rule.until))
         add("UNTIL", cfUntilText(rule.until));
 
-    icalrecurrencetype out = icalrecurrencetype_new();
-    icalrecurrencetype_from_string(out, text.c_str());
+    icalrecurrencetype out = icalrecurrencetype_new_from_string(text.c_str());
     return out;
 }
 
 // The same rule with this UNTIL, for the iterator.
 static icalrecurrencetype cfWithUntil(icalproperty* property, const Rule& rule)
 {
-    icalrecurrencetype out = icalproperty_get_rrule(property);
-    std::string text = cfJoinFields(cfRuleFields(cfRuleText(out)), "UNTIL");
+    icalrecurrencetype old = icalproperty_get_rrule(property);
+    std::string text = cfJoinFields(cfRuleFields(cfRuleText(old)), "UNTIL");
     if (!icaltime_is_null_time(rule.until)) {
         if (!text.empty())
             text += ';';
         text += std::string("UNTIL=") + cfUntilText(rule.until);
     }
-    icalrecurrencetype_from_string(out, text.c_str());
+    icalrecurrencetype out = icalrecurrencetype_new_from_string(text.c_str());
     return out;
 }
 
@@ -323,7 +322,6 @@ static void cfWriteCount(icalproperty* property, const Rule& rule)
     cfSetRulePart(property, rule, "COUNT",
                   rule.count > 0 ? std::to_string(rule.count) : std::string());
 }
-#endif
 '''
 
 
@@ -366,6 +364,13 @@ def patch(source):
     s = s.replace('rule.by_day', 'rule.byDay')
     s = s.replace('rule.by_month_day', 'rule.byMonthDay')
     s = s.replace('rule.by_month', 'rule.byMonth')
+
+    # libical 4 renamed icalcomponent_new_clone to icalcomponent_clone.
+    s = s.replace('icalcomponent_new_clone(', 'icalcomponent_clone(')
+
+    # ICAL_RECURRENCE_ARRAY_MAX was removed; 0 is a safe sentinel since
+    # valid weekdays are 1-7.
+    s = s.replace('ICAL_RECURRENCE_ARRAY_MAX', '0')
 
     # The builder now works on the facade and is turned into a rule at the end.
     s = replace_once(s, 'icalrecurrencetype rule;\n    icalrecurrencetype_clear(&rule);',
