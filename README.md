@@ -34,6 +34,8 @@ Cutefish 桌面环境移植到 **CachyOS / Arch Linux** 的打包仓库。
 | `cutefish-filemanager` / `-terminal` / `-settings` / `-system-monitor` / `-text-editor` / `-calculator` / `-clock` / `-disk-utility` / `-preview` / `-video-player` / `-calendar` | 各自仓库 | 应用 |
 | `xdg-desktop-portal-cutefish` | xdg-desktop-portal-cutefish | 文件选择框、截图、屏幕共享 |
 | `cutefish-desktop` | 本仓库 | 元包，装它等于装整套 |
+| `cutefish-computer-use` | cutefish-computer-use | MCP server，agent 操控桌面（Rust） |
+| `cutefish-installer` | cutefish-installer | 系统安装器 |
 
 ## 构建
 
@@ -104,7 +106,9 @@ Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器�
 - [x] 缓存持久化：构建缓存命中后二次构建从 ~50 分钟降至 ~53 秒
 - [x] 发布到 GitHub Pages：`https://a80815213.github.io/cutefish-cachyos/`
 - [x] 给仓库加签名：GPG 密钥已生成并嵌入 workflow，公钥在 `ci/cutefish-key.asc`，Key ID `CDB6BB70B885854F`
-- [ ] `cutefish-computer-use`（Rust 组件）、`cutefish-webkit`、`cutefish-installer` 尚未打包
+- [x] `cutefish-computer-use`（Rust MCP server）已打包
+- [x] `cutefish-installer`（系统安装器）已打包
+- [ ] `cutefish-webkit` 尚未打包：完整 WebKit 移植需 13 CPU 小时构建，不适合 CI，待后续处理
 - [ ] 把 `cutefish-arch` 的 ISO 构建切到本仓库，删掉二进制移植步骤
 - [ ] 每次上游提交自动 bump pin 的脚本
 
