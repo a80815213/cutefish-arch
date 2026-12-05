@@ -46,7 +46,8 @@ echo "portal"
 check "cutefish portal backend is installed" \
   'pkg-config --exists xdg-desktop-portal-cutefish 2>/dev/null || \
    [ -f /usr/lib/xdg-desktop-portal/portal-cutefish.portal ] || \
-   [ -f /usr/share/xdg-desktop-portal/portal-cutefish.portal ]'
+   [ -f /usr/share/xdg-desktop-portal/portal-cutefish.portal ] || \
+   [ -f /usr/share/xdg-desktop-portal/portals/cutefish.portal ]'
 
 echo "Qt platform theme"
 check "platformtheme plugin is installed" \
@@ -62,7 +63,7 @@ for bin in /usr/bin/cutefish-* /usr/lib/cutefish-core/*; do
   case "$bin" in *.so) continue ;; esac
   # ldd only speaks ELF: a shell wrapper such as cutefish-wayland-session
   # is a script, not a binary, and ldd fails on it by design.
-  head -c 4 "$bin" 2>/dev/null | grep -q "\\x7fELF" || continue
+  head -c 2 "$bin" 2>/dev/null | grep -q "^#!" && continue
   if ! ldd "$bin" >/dev/null 2>&1; then
     printf '  FAIL  %s does not run\n' "$bin"
     fail=$((fail+1))
