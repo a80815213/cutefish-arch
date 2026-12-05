@@ -1,0 +1,35 @@
+name: bump pins
+
+# Checks upstream Cutefish repos for new commits and updates the PKGBUILD
+# source pins. Runs daily; only creates a commit when something changed.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-pins
+  cancel-in-progress: true
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Bump upstream pins
+        run: bash ci/bump-pins.sh
+
+      - name: Push changes
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          git config user.name "a80815213"
+          git config user.email "a80815213@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: bump upstream pins"
+          git push
