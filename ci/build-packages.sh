@@ -56,15 +56,40 @@ if ! id "$BUILDER" >/dev/null 2>&1; then
   chmod 440 /etc/sudoers.d/10-builder
 fi
 
+# GPG signing: set up builder's keyring if a signing key was provided.
+if [ -n "${GPG_KEYID:-}" ]; then
+  say "setting up GPG signing for $BUILDER"
+  KEY_HOME="$WORK/.gnupg"
+  install -d -o "$BUILDER" -g "$BUILDER" -m 700 "$KEY_HOME"
+  if [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
+    cp "${GPG_KEY_FILE:-/src/.gpg-key}" "$WORK/gpg-key.asc"
+    chown "$BUILDER:$BUILDER" "$WORK/gpg-key.asc"
+    sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
+      --import "$WORK/gpg-key.asc" 2>/dev/null
+  fi
+  # Configure makepkg to sign packages
+  printf '\nPkgSign = yes\nPGPKey = %s\n' "$GPG_KEYID" \
+    | sudo -u "$BUILDER" tee -a "$WORK/.makepkg.conf.sign" >/dev/null
+fi
+
 install -d -o "$BUILDER" -g "$BUILDER" "$REPO" "$WORK/pkgs"
 
 # The repository of what this run has built so far. Without it, building
 # cutefish-core would need cutefish-toolkit from somewhere else. It is only
 # added to pacman.conf once it holds a database: a section pointing at a
 # missing database makes every transaction fail, not just this one.
+# Signing: when GPG_KEYID is set, packages are signed and the repo
+# requires signature verification. Otherwise, SigLevel = Never for local dev.
+SIGLEVEL="Never"
+REPO_ADD_ARGS="-q -R"
+if [ -n "${GPG_KEYID:-}" ]; then
+  SIGLEVEL="Required"
+  REPO_ADD_ARGS="-q -R --sign"
+fi
+
 add_local_repo() {
   grep -q '^\[cutefish-local\]' /etc/pacman.conf && return 0
-  printf '\n[cutefish-local]\nSigLevel = Never\nServer = file://%s\n' "$REPO" \
+  printf '\n[cutefish-local]\nSigLevel = %s\nServer = file://%s\n' "$SIGLEVEL" "$REPO" \
     >> /etc/pacman.conf
 }
 
@@ -107,9 +132,14 @@ for pkg in "${ORDER[@]}"; do
   fi
 
   say "building $pkg"
+  MAKEPKG_ARGS="-f --syncdeps --noconfirm --nocheck"
+  MAKEPKG_ENV="PKGDEST=$WORK/pkgs"
+  if [ -n "${GPG_KEYID:-}" ]; then
+    MAKEPKG_ENV="$MAKEPKG_ENV GNUPGHOME=$WORK/.gnupg MAKEPKG_CONF=/etc/makepkg.conf"
+  fi
   if ! ( cd "$WORK/packaging/$pkg" &&
-         sudo -u "$BUILDER" env PKGDEST="$WORK/pkgs" \
-           makepkg -f --syncdeps --noconfirm --nocheck ); then
+         sudo -u "$BUILDER" env $MAKEPKG_ENV \
+           makepkg $MAKEPKG_ARGS ); then
     printf '\033[31m==> %s FAILED\033[0m\n' "$pkg"
     failed+=("$pkg")
     break
@@ -127,7 +157,8 @@ for pkg in "${ORDER[@]}"; do
     esac
   done
   chown "$BUILDER:$BUILDER" "$REPO"/"${pkg}"-*.pkg.tar.zst
-  sudo -u "$BUILDER" repo-add -q -R "$REPO/cutefish-local.db.tar.zst" \
+  sudo -u "$BUILDER" env GNUPGHOME="$WORK/.gnupg" \
+    repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
     "$REPO"/"${pkg}"-*.pkg.tar.zst
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
