@@ -43,21 +43,15 @@ jobs:
           path: out/repo
           key: cutefish-repo
 
-      # GPG signing: import the private key if the secret is configured.
-      # Without it, packages are unsigned (SigLevel = Never).
+      # GPG signing: import the private key.
       - name: Set up GPG signing
         env:
           GNUPGHOME: /tmp/gnupg
-          CUTFISH_GPG_KEY: ${{ secrets.CUTFISH_GPG_KEY }}
         run: |
-          if [ -z "$CUTFISH_GPG_KEY" ]; then
-            echo "No GPG key configured, signing disabled"
-            exit 0
-          fi
           mkdir -p "$GNUPGHOME"
           chmod 700 "$GNUPGHOME"
           export GNUPGHOME
-          printf '%s\n' "$CUTFISH_GPG_KEY" | gpg --batch --import
+          echo "$CUTFISH_GPG_KEY_B64" | base64 -d | gpg --batch --import
           KEYID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/{print $5; exit}')
           echo "GPG_KEYID=$KEYID" >> "$GITHUB_ENV"
           echo "GPG setup done, key: $KEYID"
@@ -66,12 +60,12 @@ jobs:
         env:
           WANTED: ${{ inputs.packages }}
           GPG_KEYID: ${{ env.GPG_KEYID }}
-          CUTFISH_GPG_KEY: ${{ secrets.CUTFISH_GPG_KEY }}
+          CUTFISH_GPG_KEY_B64: ${{ secrets.CUTFISH_GPG_KEY_B64 }}
         run: |
           mkdir -p out
           # Write GPG key to file for container access
-          if [ -n "$CUTFISH_GPG_KEY" ]; then
-            printf '%s\n' "$CUTFISH_GPG_KEY" > .gpg-key
+          if [ -n "$CUTFISH_GPG_KEY_B64" ]; then
+            echo "$CUTFISH_GPG_KEY_B64" | base64 -d > .gpg-key
           fi
           docker run --rm \
             -v "$PWD":/src \
