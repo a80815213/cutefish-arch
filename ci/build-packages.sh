@@ -67,9 +67,10 @@ if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
   chown "$BUILDER:$BUILDER" "$WORK/gpg-key.asc"
   sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
     --import "$WORK/gpg-key.asc" 2>/dev/null
-  # Configure makepkg to sign packages
-  printf '\nPkgSign = yes\nPGPKey = %s\n' "$GPG_KEYID" \
-    | sudo -u "$BUILDER" tee -a "$WORK/.makepkg.conf.sign" >/dev/null
+  # Configure makepkg to sign packages: source default config, add signing
+  cat /etc/makepkg.conf > "$WORK/.makepkg.conf.sign"
+  printf '\nPkgSign = yes\nPGPKey = %s\n' "$GPG_KEYID" >> "$WORK/.makepkg.conf.sign"
+  chown "$BUILDER:$BUILDER" "$WORK/.makepkg.conf.sign"
 fi
 
 install -d -o "$BUILDER" -g "$BUILDER" "$REPO" "$WORK/pkgs"
@@ -133,8 +134,7 @@ for pkg in "${ORDER[@]}"; do
   MAKEPKG_ARGS="-f --syncdeps --noconfirm --nocheck"
   MAKEPKG_ENV="PKGDEST=$WORK/pkgs"
   if [ -n "${GPG_KEYID:-}" ] && [ -f "$WORK/.makepkg.conf.sign" ]; then
-    MAKEPKG_ENV="$MAKEPKG_ENV GNUPGHOME=$WORK/.gnupg"
-    MAKEPKG_ARGS="$MAKEPKG_ARGS --config $WORK/.makepkg.conf.sign"
+    MAKEPKG_ENV="$MAKEPKG_ENV GNUPGHOME=$WORK/.gnupg MAKEPKG_CONF=$WORK/.makepkg.conf.sign"
   fi
   if ! ( cd "$WORK/packaging/$pkg" &&
          sudo -u "$BUILDER" env $MAKEPKG_ENV \
