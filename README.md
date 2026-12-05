@@ -110,7 +110,7 @@ Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器�
 - [x] `cutefish-installer`（系统安装器）已打包
 - [ ] `cutefish-webkit` 尚未打包：完整 WebKit 移植需 13 CPU 小时构建，不适合 CI，待后续处理
 - [ ] 把 `cutefish-arch` 的 ISO 构建切到本仓库，删掉二进制移植步骤
-- [ ] 每次上游提交自动 bump pin 的脚本
+- [x] 每次上游提交自动 bump pin 的脚本：`bump-pins.yml` 工作流每日检查上游仓库，自动更新 PKGBUILD 中的 commit pin
 
 ## 许可
 
