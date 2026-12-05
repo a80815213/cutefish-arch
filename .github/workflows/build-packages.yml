@@ -36,7 +36,7 @@ jobs:
       # and PDFium, and re-running after fixing one package should not pay for
       # that again. The packages that changed are rebuilt anyway.
       - name: Restore the built repository
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: out/repo
           key: cutefish-repo
@@ -54,6 +54,15 @@ jobs:
             -e OUT=/out \
             archlinux:latest \
             bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh $WANTED"
+
+      # Save the built repository even if the build or verify fails, so the
+      # next run can reuse the packages that were already compiled.
+      - name: Save the built repository
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: out/repo
+          key: cutefish-repo
 
       - name: Show what was built
         if: always()
