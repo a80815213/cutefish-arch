@@ -57,16 +57,14 @@ if ! id "$BUILDER" >/dev/null 2>&1; then
 fi
 
 # GPG signing: set up builder's keyring if a signing key was provided.
-if [ -n "${GPG_KEYID:-}" ]; then
+if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
   say "setting up GPG signing for $BUILDER"
   KEY_HOME="$WORK/.gnupg"
   install -d -o "$BUILDER" -g "$BUILDER" -m 700 "$KEY_HOME"
-  if [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
-    cp "${GPG_KEY_FILE:-/src/.gpg-key}" "$WORK/gpg-key.asc"
-    chown "$BUILDER:$BUILDER" "$WORK/gpg-key.asc"
-    sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
-      --import "$WORK/gpg-key.asc" 2>/dev/null
-  fi
+  cp "${GPG_KEY_FILE:-/src/.gpg-key}" "$WORK/gpg-key.asc"
+  chown "$BUILDER:$BUILDER" "$WORK/gpg-key.asc"
+  sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
+    --import "$WORK/gpg-key.asc" 2>/dev/null
   # Configure makepkg to sign packages
   printf '\nPkgSign = yes\nPGPKey = %s\n' "$GPG_KEYID" \
     | sudo -u "$BUILDER" tee -a "$WORK/.makepkg.conf.sign" >/dev/null
@@ -134,8 +132,9 @@ for pkg in "${ORDER[@]}"; do
   say "building $pkg"
   MAKEPKG_ARGS="-f --syncdeps --noconfirm --nocheck"
   MAKEPKG_ENV="PKGDEST=$WORK/pkgs"
-  if [ -n "${GPG_KEYID:-}" ]; then
-    MAKEPKG_ENV="$MAKEPKG_ENV GNUPGHOME=$WORK/.gnupg MAKEPKG_CONF=/etc/makepkg.conf"
+  if [ -n "${GPG_KEYID:-}" ] && [ -f "$WORK/.makepkg.conf.sign" ]; then
+    MAKEPKG_ENV="$MAKEPKG_ENV GNUPGHOME=$WORK/.gnupg"
+    MAKEPKG_ARGS="$MAKEPKG_ARGS --config $WORK/.makepkg.conf.sign"
   fi
   if ! ( cd "$WORK/packaging/$pkg" &&
          sudo -u "$BUILDER" env $MAKEPKG_ENV \
@@ -157,9 +156,14 @@ for pkg in "${ORDER[@]}"; do
     esac
   done
   chown "$BUILDER:$BUILDER" "$REPO"/"${pkg}"-*.pkg.tar.zst
-  sudo -u "$BUILDER" env GNUPGHOME="$WORK/.gnupg" \
-    repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
-    "$REPO"/"${pkg}"-*.pkg.tar.zst
+  if [ -n "${GPG_KEYID:-}" ]; then
+    sudo -u "$BUILDER" env GNUPGHOME="$WORK/.gnupg" \
+      repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
+      "$REPO"/"${pkg}"-*.pkg.tar.zst
+  else
+    sudo -u "$BUILDER" repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
+      "$REPO"/"${pkg}"-*.pkg.tar.zst
+  fi
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
   pacman -U --noconfirm "$REPO"/"${pkg}"-*.pkg.tar.zst >/dev/null
