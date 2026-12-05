@@ -64,7 +64,7 @@ GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产
 # /etc/pacman.conf
 [cutefish-cachyos]
 SigLevel = Required DatabaseOptional
-Server = https://a80815213.github.io/cutefish-cachyOS/$arch
+Server = https://a80815213.github.io/cutefish-cachyos/$arch
 ```
 
 ```bash
