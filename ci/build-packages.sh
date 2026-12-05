@@ -43,6 +43,8 @@ ORDER=(
   cutefish-calendar
   xdg-desktop-portal-cutefish
   cutefish-desktop
+  cutefish-computer-use
+  cutefish-installer
 )
 
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
