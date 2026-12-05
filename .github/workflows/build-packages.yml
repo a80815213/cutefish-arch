@@ -43,13 +43,17 @@ jobs:
           path: out/repo
           key: cutefish-repo
 
-      # GPG signing: import the private key if the secrets are configured.
-      # Without them, packages are unsigned (SigLevel = Never).
+      # GPG signing: import the private key if the secret is configured.
+      # Without it, packages are unsigned (SigLevel = Never).
       - name: Set up GPG signing
-        if: ${{ secrets.CUTFISH_GPG_KEY != '' }}
         env:
           GNUPGHOME: /tmp/gnupg
+          CUTFISH_GPG_KEY: ${{ secrets.CUTFISH_GPG_KEY }}
         run: |
+          if [ -z "$CUTFISH_GPG_KEY" ]; then
+            echo "No GPG key configured, signing disabled"
+            exit 0
+          fi
           mkdir -p "$GNUPGHOME"
           chmod 700 "$GNUPGHOME"
           export GNUPGHOME
@@ -62,28 +66,22 @@ jobs:
         env:
           WANTED: ${{ inputs.packages }}
           GPG_KEYID: ${{ env.GPG_KEYID }}
+          CUTFISH_GPG_KEY: ${{ secrets.CUTFISH_GPG_KEY }}
         run: |
           mkdir -p out
-          if [ -n "$GPG_KEYID" ]; then
-            docker run --rm \
-              -v "$PWD":/src \
-              -v "$PWD/out":/out \
-              -w /src \
-              -e SRC=/src \
-              -e OUT=/out \
-              -e GPG_KEYID="$GPG_KEYID" \
-              archlinux:latest \
-              bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh \$WANTED"
-          else
-            docker run --rm \
-              -v "$PWD":/src \
-              -v "$PWD/out":/out \
-              -w /src \
-              -e SRC=/src \
-              -e OUT=/out \
-              archlinux:latest \
-              bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh \$WANTED"
+          # Write GPG key to file for container access
+          if [ -n "$CUTFISH_GPG_KEY" ]; then
+            printf '%s\n' "$CUTFISH_GPG_KEY" > .gpg-key
           fi
+          docker run --rm \
+            -v "$PWD":/src \
+            -v "$PWD/out":/out \
+            -w /src \
+            -e SRC=/src \
+            -e OUT=/out \
+            -e GPG_KEYID="$GPG_KEYID" \
+            archlinux:latest \
+            bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh \$WANTED"
 
       # Save the built repository even if the build or verify fails, so the
       # next run can reuse the packages that were already compiled.
