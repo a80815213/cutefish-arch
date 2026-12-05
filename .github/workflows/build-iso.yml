@@ -1,0 +1,36 @@
+name: build iso
+
+# Builds the Cutefish CachyOS ISO using pacman packages from cutefish-cachyos.
+# Runs on workflow_dispatch only: a full ISO build takes ~30 minutes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install archiso dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq archiso
+
+      - name: Build ISO
+        run: |
+          chmod +x build-iso.sh
+          ./build-iso.sh
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: cutefish-cachyos-iso
+          path: cutefish-cachyos.iso
+          retention-days: 7
