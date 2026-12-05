@@ -75,8 +75,9 @@ sudo pacman -S cutefish-desktop
 ```
 
 > **签名状态**：GPG 密钥已生成（Key ID `CDB6BB70B885854F`），makepkg 已配置
-> `PkgSign = yes`，包内含 PGP 签名。公钥在 `ci/cutefish-key.asc`。
-> 数据库签名（`repo-add --sign`）待配置，当前用 `SigLevel = Never`。
+> `PkgSign = yes`，包内含 PGP 签名。公钥在 `ci/cutefish-key.asc`，导入：
+> `sudo pacman-key --recv-keys CDB6BB70B885854F`。
+> 数据库签名已配置（`repo-add --sign`），`SigLevel = Never` 用于本地构建。
 
 装完不会动你现在的桌面：`cutefish-dm` 装了但不 enable，现有的 sddm/gdm 照常工作，
 Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器，看包的安装提示。
@@ -106,8 +107,7 @@ Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器�
 - [x] 全量构建跑通：24 个包全部构建成功，12 项验证检查通过（2026-12-05）
 - [x] 缓存持久化：构建缓存命中后二次构建从 ~50 分钟降至 ~53 秒
 - [x] 发布到 GitHub Pages：`https://a80815213.github.io/cutefish-cachyos/`
-- [x] GPG 密钥已生成（Key ID `CDB6BB70B885854F`），makepkg 包签名已配置
-- [ ] 数据库签名（`repo-add --sign`）待配置，当前 `SigLevel = Never`
+- [x] GPG 签名：密钥已生成，makepkg 包签名 + repo-add 数据库签名均已配置
 - [x] `cutefish-computer-use`（Rust MCP server）已打包
 - [x] `cutefish-installer`（系统安装器）已打包
 - [ ] `cutefish-webkit` 尚未打包：完整 WebKit 移植需 13 CPU 小时构建，不适合 CI，待后续处理
