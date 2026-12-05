@@ -197,7 +197,7 @@ static std::string cfIntegersText(const short* values, int size)
     return text;
 }
 
-static Rule Rule::from(icalrecurrencetype* input)
+Rule Rule::from(icalrecurrencetype* input)
 {
     Rule rule;
     const std::map<std::string, std::string> fields = cfRuleFields(cfRuleText(input));
@@ -242,20 +242,20 @@ static Rule Rule::from(icalrecurrencetype* input)
 static void cfSetRulePart(icalproperty* property, const Rule& rule, const char* key,
                           const std::string& value)
 {
-    icalrecurrencetype old = icalproperty_get_rrule(property);
+    icalrecurrencetype* old = icalproperty_get_rrule(property);
     std::string text = cfJoinFields(cfRuleFields(cfRuleText(old)), key);
     if (!value.empty()) {
         if (!text.empty())
             text += ';';
         text += std::string(key) + '=' + value;
     }
-    icalrecurrencetype out = icalrecurrencetype_new_from_string(text.c_str());
+    icalrecurrencetype* out = icalrecurrencetype_new_from_string(text.c_str());
     icalproperty_set_rrule(property, out);
     icalrecurrencetype_unref(out);
 }
 
 // The whole rule as one string, used when the rule goes back to libical.
-static icalrecurrencetype cfBuild(const Rule& rule)
+static icalrecurrencetype* cfBuild(const Rule& rule)
 {
     std::string text;
     auto add = [&text](const char* key, const std::string& value) {
@@ -293,21 +293,21 @@ static icalrecurrencetype cfBuild(const Rule& rule)
     if (!icaltime_is_null_time(rule.until))
         add("UNTIL", cfUntilText(rule.until));
 
-    icalrecurrencetype out = icalrecurrencetype_new_from_string(text.c_str());
+    icalrecurrencetype* out = icalrecurrencetype_new_from_string(text.c_str());
     return out;
 }
 
 // The same rule with this UNTIL, for the iterator.
-static icalrecurrencetype cfWithUntil(icalproperty* property, const Rule& rule)
+static icalrecurrencetype* cfWithUntil(icalproperty* property, const Rule& rule)
 {
-    icalrecurrencetype old = icalproperty_get_rrule(property);
+    icalrecurrencetype* old = icalproperty_get_rrule(property);
     std::string text = cfJoinFields(cfRuleFields(cfRuleText(old)), "UNTIL");
     if (!icaltime_is_null_time(rule.until)) {
         if (!text.empty())
             text += ';';
         text += std::string("UNTIL=") + cfUntilText(rule.until);
     }
-    icalrecurrencetype out = icalrecurrencetype_new_from_string(text.c_str());
+    icalrecurrencetype* out = icalrecurrencetype_new_from_string(text.c_str());
     return out;
 }
 
@@ -350,6 +350,10 @@ def patch(source):
     # And hand-adjusted back to libical.
     s = s.replace('icalrecur_iterator_new(rule, series.start.wall)',
                   'icalrecur_iterator_new(cfWithUntil(property, rule), series.start.wall)')
+
+    # ruleFor returns a pointer now, not a value.
+    s = s.replace('static icalrecurrencetype ruleFor(const Repeat& repeat, const Series& series)',
+                  'static icalrecurrencetype* ruleFor(const Repeat& repeat, const Series& series)')
 
     s = s.replace('rule.freq == ICAL_DAILY_RECURRENCE', 'rule.daily()')
     s = s.replace('rule.freq == ICAL_WEEKLY_RECURRENCE', 'rule.weekly()')
