@@ -13,6 +13,9 @@ sha256sums=('SKIP')
 
 build() {
   cd "cutefish-computer-use"
+  # Remove .cargo/config.toml that redirects to a local Debian registry;
+  # use crates.io directly in the Arch container.
+  rm -f .cargo/config.toml
   cargo build --release
 }
 
