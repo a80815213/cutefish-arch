@@ -25,8 +25,8 @@ check() {
 echo "session entry"
 check "cutefish-wayland.desktop exists" \
   '[ -f /usr/share/wayland-sessions/cutefish-wayland.desktop ]'
-check "its Exec= is cutefish-session" \
-  'grep -q "^Exec=.*cutefish-session" /usr/share/wayland-sessions/cutefish-wayland.desktop'
+check "its Exec= launches the Cutefish session" \
+  'grep -qE "^Exec=.*cutefish-(session|wayland-session)" /usr/share/wayland-sessions/cutefish-wayland.desktop'
 check "cutefish-session is on PATH" 'command -v cutefish-session'
 check "cutefish-compositor is on PATH" 'command -v cutefish-compositor'
 
@@ -60,6 +60,9 @@ missing=0
 for bin in /usr/bin/cutefish-* /usr/lib/cutefish-core/*; do
   [ -f "$bin" ] || continue
   case "$bin" in *.so) continue ;; esac
+  # ldd only speaks ELF: a shell wrapper such as cutefish-wayland-session
+  # is a script, not a binary, and ldd fails on it by design.
+  head -c 4 "$bin" 2>/dev/null | grep -q "\\x7fELF" || continue
   if ! ldd "$bin" >/dev/null 2>&1; then
     printf '  FAIL  %s does not run\n' "$bin"
     fail=$((fail+1))
