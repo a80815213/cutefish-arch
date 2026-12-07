@@ -1,13 +1,15 @@
 # Maintainer: cutefish-cachyos maintainers <noreply@example.com>
 pkgname=cutefish-filemanager
 pkgver=1.0.re120824
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish file manager"
 arch=('x86_64')
 url="https://github.com/cutefishos/filemanager"
 license=('BSD-3-Clause')
+# lzfse and the archive libraries are linked at run time, not only built against.
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'udisks2' 'fuse3'
+  'lzfse' 'libarchive' 'libzip' 'bzip2' 'xz'
 )
 makedepends=(
   'bzip2' 'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fuse3' 'git' 'icu' 'libarchive'
