@@ -75,6 +75,7 @@ jobs:
             -w /src \
             -e SRC=/src \
             -e OUT=/out \
+            -e WANTED="$WANTED" \
             -e GPG_KEYID="$GPG_KEYID" \
             archlinux:latest \
             bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh \$WANTED"
