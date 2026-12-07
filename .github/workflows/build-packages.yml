@@ -44,7 +44,13 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: out/repo
-          key: cutefish-repo
+          # A fixed key can only be written once: every later save with the
+          # same key is a no-op, so the cache would freeze at its first state
+          # and silently roll back newer packages. One key per run, restored
+          # by prefix, keeps the newest copy and always allows a save.
+          key: cutefish-repo-${{ github.run_id }}
+          restore-keys: |
+            cutefish-repo
 
       # GPG signing: import the private key.
       - name: Set up GPG signing
@@ -87,7 +93,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: out/repo
-          key: cutefish-repo
+          key: cutefish-repo-${{ github.run_id }}
 
       - name: Show what was built
         if: always()
