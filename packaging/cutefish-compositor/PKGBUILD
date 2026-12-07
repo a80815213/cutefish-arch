@@ -1,13 +1,18 @@
 # Maintainer: cutefish-cachyos maintainers <noreply@example.com>
 pkgname=cutefish-compositor
 pkgver=1.0.r78bcbb9
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish Wayland compositor and shell"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-compositor"
 license=('BSD-3-Clause')
+# seatd is not only a build dependency: the compositor links libseat.so.1 and
+# the dynamic loader needs it at start-up. The rest are the libraries it links
+# against directly, which makedepends alone would not install for a user.
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'xorg-xwayland' 'pipewire'
+  'seatd' 'libdrm' 'libinput' 'libxkbcommon' 'libglvnd' 'mesa' 'wayland'
+  'libxcb' 'freetype2' 'harfbuzz' 'icu' 'fontconfig' 'pam'
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fontconfig' 'freetype2' 'git' 'harfbuzz'
