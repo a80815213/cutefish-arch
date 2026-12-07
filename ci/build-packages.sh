@@ -169,6 +169,21 @@ for pkg in "${ORDER[@]}"; do
   built+=("$pkg")
 done
 
+# Sign packages with GPG (inside container where gpg and key are available)
+if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
+  say "signing packages"
+  KEY_HOME="$WORK/.gnupg"
+  if [ -f "$KEY_HOME/secring.gpg" ] || [ -f "$KEY_HOME/pubring.kbx" ]; then
+    for f in "$REPO"/*.pkg.tar.zst; do
+      sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
+        --detach-sign --output "$f.sig" "$f" 2>/dev/null
+    done
+    say "signing done"
+  else
+    say "GPG key not found in container, skipping signing"
+  fi
+fi
+
 say "packages"
 if (( ${#built[@]} )); then
   for f in "$REPO"/*.pkg.tar.zst; do
