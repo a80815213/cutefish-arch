@@ -157,7 +157,13 @@ for pkg in "${ORDER[@]}"; do
   for f in "$WORK"/pkgs/*.pkg.tar.zst; do
     case "$(basename "$f")" in
       *-debug-*) continue ;;
-      "${pkg}-"*) cp "$f" "$REPO"/; copied+=("$REPO/$(basename "$f")") ;;
+      "${pkg}-"*)
+        # A signature left over from an earlier build of the same file name
+        # would make pacman -U verify against a key this container does not
+        # have. The package is signed again after the loop.
+        rm -f "$REPO/$(basename "$f").sig"
+        cp "$f" "$REPO"/; copied+=("$REPO/$(basename "$f")")
+        ;;
     esac
   done
   (( ${#copied[@]} )) || { printf '\033[31m==> %s produced no package\033[0m\n' "$pkg"; failed+=("$pkg"); break; }
@@ -166,7 +172,10 @@ for pkg in "${ORDER[@]}"; do
     "${copied[@]}"
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
-  pacman -U --noconfirm "${copied[@]}" >/dev/null
+  # --nosignature: this is a build-time install of a package this run just
+  # made. It is signed at the end of the script for end users, but the
+  # container has no reason to verify it against the signing key.
+  pacman -U --noconfirm --nosignature "${copied[@]}" >/dev/null
 
   built+=("$pkg")
 done
