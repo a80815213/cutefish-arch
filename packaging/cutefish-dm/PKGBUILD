@@ -6,13 +6,14 @@
 # owns them.
 pkgname=cutefish-dm
 pkgver=1.0.r8236a7e
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish display manager"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-dm"
 license=('BSD-3-Clause')
+# The daemon links libpam, so pam is a runtime dependency too.
 depends=(
-  'cutefish-toolkit' 'cutefish-compositor'
+  'cutefish-toolkit' 'cutefish-compositor' 'pam'
 )
 makedepends=(
   'cmake' 'cutefish-compositor' 'cutefish-toolkit' 'git' 'ninja' 'pam' 'pkgconf' 'systemd-libs'
