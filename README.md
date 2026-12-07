@@ -74,10 +74,9 @@ sudo pacman -Syu
 sudo pacman -S cutefish-desktop
 ```
 
-> **签名状态**：GPG 密钥已生成（Key ID `CDB6BB70B885854F`），makepkg 已配置
-> `PkgSign = yes`，包内含 PGP 签名。公钥在 `ci/cutefish-key.asc`，导入：
-> `sudo pacman-key --recv-keys CDB6BB70B885854F`。
-> 数据库签名已配置（`repo-add --sign`），`SigLevel = Never` 用于本地构建。
+> **签名状态**：GPG 密钥已生成（Key ID `CDB6BB70B885854F`），CI 构建时通过容器内
+> `gpg --detach-sign` 为每个 `.pkg.tar.zst` 生成 `.sig` 文件。公钥在
+> `ci/cutefish-key.asc`，导入：`sudo pacman-key --recv-keys CDB6BB70B885854F`。
 
 装完不会动你现在的桌面：`cutefish-dm` 装了但不 enable，现有的 sddm/gdm 照常工作，
 Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器，看包的安装提示。
