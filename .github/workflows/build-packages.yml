@@ -103,6 +103,53 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+      # pacman resolves the database as <section>.db inside the server URL, and
+      # the build produces cutefish-local.db. Expose the same files under the
+      # name the README documents, and write an index.html so the site root is
+      # not a 404 when opened in a browser.
+      - name: Prepare Pages index and repository aliases
+        if: success()
+        run: |
+          cd out/repo
+          for ext in db db.tar.zst files files.tar.zst; do
+            if [ -f "cutefish-local.$ext" ]; then
+              cp -f "cutefish-local.$ext" "cutefish-cachyos.$ext"
+            fi
+          done
+          ls -la cutefish-cachyos.* 2>/dev/null || true
+          cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <meta charset="utf-8">
+          <title>cutefish-cachyos pacman 仓库</title>
+          <style>
+            body{font:16px/1.7 system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1.2rem;color:#1c1c1e}
+            code{background:#f2f2f7;padding:.15em .4em;border-radius:4px;font-size:.92em}
+            pre{background:#f2f2f7;padding:1rem;border-radius:8px;overflow-x:auto}
+            pre code{background:none;padding:0}
+            h1{font-size:1.6rem;margin-bottom:.3rem}
+            .sub{color:#6e6e73;margin-top:0}
+          </style>
+          <h1>cutefish-cachyos</h1>
+          <p class="sub">Cutefish 桌面环境的 CachyOS / Arch Linux pacman 仓库</p>
+          <h2>添加仓库</h2>
+          <p>在 <code>/etc/pacman.conf</code> 末尾追加：</p>
+          <pre><code>[cutefish-cachyos]
+          SigLevel = Never
+          Server = https://a80815213.github.io/cutefish-cachyos</code></pre>
+          <p>然后安装：</p>
+          <pre><code>sudo pacman -Syy
+          sudo pacman -S cutefish-desktop</code></pre>
+          <h2>签名</h2>
+          <p>包已用 GPG 签名（Key ID <code>CDB6BB70B885854F</code>）。要验证签名，
+          把 <code>SigLevel</code> 改成 <code>Required</code> 并导入公钥：</p>
+          <pre><code>sudo pacman-key --recv-keys CDB6BB70B885854F</code></pre>
+          <p>源码与文档：<a href="https://github.com/a80815213/cutefish-cachyos">github.com/a80815213/cutefish-cachyos</a></p>
+          </html>
+          HTML
+          # .nojekyll keeps GitHub Pages from running Jekyll over the binaries.
+          touch .nojekyll
+
       # Publish to GitHub Pages: push out/repo to gh-pages branch.
       - name: Publish to GitHub Pages
         if: success()
