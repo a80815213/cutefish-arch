@@ -153,21 +153,37 @@ for pkg in "${ORDER[@]}"; do
   # previous ones are already in the repository, and copying them again makes
   # repo-add re-register entries it already holds. Debug packages stay out of
   # the repository; they are only built because makepkg makes them by default.
+  copied=()
   for f in "$WORK"/pkgs/*.pkg.tar.zst; do
     case "$(basename "$f")" in
-      "${pkg}-"*-debug-*) continue ;;
-      "${pkg}-"*) cp "$f" "$REPO"/ ;;
+      *-debug-*) continue ;;
+      "${pkg}-"*) cp "$f" "$REPO"/; copied+=("$REPO/$(basename "$f")") ;;
     esac
   done
-  chown "$BUILDER:$BUILDER" "$REPO"/"${pkg}"-*.pkg.tar.zst
+  (( ${#copied[@]} )) || { printf '\033[31m==> %s produced no package\033[0m\n' "$pkg"; failed+=("$pkg"); break; }
+  chown "$BUILDER:$BUILDER" "${copied[@]}"
   sudo -u "$BUILDER" repo-add $REPO_ADD_ARGS "$REPO/cutefish-local.db.tar.zst" \
-    "$REPO"/"${pkg}"-*.pkg.tar.zst
+    "${copied[@]}"
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
-  pacman -U --noconfirm "$REPO"/"${pkg}"-*.pkg.tar.zst >/dev/null
+  pacman -U --noconfirm "${copied[@]}" >/dev/null
 
   built+=("$pkg")
 done
+
+# Debug packages are not part of the repository: nothing installs them and
+# they double the published size. Drop whatever an earlier run left behind
+# and rebuild the database so it stops listing them.
+if ls "$REPO"/*-debug-*.pkg.tar.zst >/dev/null 2>&1; then
+  say "dropping debug packages"
+  rm -f "$REPO"/*-debug-*.pkg.tar.zst "$REPO"/*-debug-*.pkg.tar.zst.sig
+  rm -f "$REPO"/cutefish-local.db "$REPO"/cutefish-local.db.tar.zst \
+        "$REPO"/cutefish-local.db.tar.zst.old \
+        "$REPO"/cutefish-local.files "$REPO"/cutefish-local.files.tar.zst \
+        "$REPO"/cutefish-local.files.tar.zst.old
+  sudo -u "$BUILDER" repo-add -q "$REPO/cutefish-local.db.tar.zst" \
+    "$REPO"/*.pkg.tar.zst
+fi
 
 # Sign packages with GPG (inside container where gpg and key are available)
 if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
