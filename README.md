@@ -78,7 +78,7 @@ GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产
 ```
 [cutefish-cachyos]
 SigLevel = Never
-Server = https://a80815213.github.io/cutefish-cachyos/$arch
+Server = https://a80815213.github.io/cutefish-cachyos
 ```
 
 > **关于 `SigLevel`**：仓库里的包已经由 CI 构建时用 GPG 签过名（每个 `.pkg.tar.zst`
