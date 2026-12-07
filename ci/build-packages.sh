@@ -217,9 +217,15 @@ if (( ${#built[@]} )); then
 fi
 
 # Compiling is not integrating: check the session entry, the display manager
-# and the libraries before calling this a success.
-say "verifying the install"
-bash "$SRC/ci/verify-install.sh" || verify_failed=1
+# and the libraries before calling this a success. Only a full build can be
+# checked this way: a partial rebuild installs just the packages it was asked
+# for, so the rest of the desktop is legitimately absent from the container.
+if (( ${#WANT[@]} == 0 )); then
+  say "verifying the install"
+  bash "$SRC/ci/verify-install.sh" || verify_failed=1
+else
+  say "partial build (${WANT[*]}): skipping the whole-install verification"
+fi
 
 if (( ${#failed[@]} )) || (( verify_failed )); then
   printf '\n\033[31mBUILD_FAILED%s\033[0m\n' \
