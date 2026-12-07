@@ -2,7 +2,7 @@ cfbbdd47355f59162fe2bd58574fa43db665d58c9f03cd90d512bef746c7f738  ./cutefish-cal
 8c74c9d55752a0371dd601c5d52b1658ee137b3e0dc21b923c436e26c94098ac  ./cutefish-calendar-1.0.rb57b824-1-x86_64.pkg.tar.zst
 c678cba9fd44da2ea48b96af1907d84ce60857e82f16147f3f536a061d46bcf2  ./cutefish-clock-1.0.r9827c72-1-x86_64.pkg.tar.zst
 c87e7e9761d70be04fc4e101eb8f9d0f8cec054055505f39c9a0d407f3210136  ./cutefish-compositor-1.0.r78bcbb9-1-x86_64.pkg.tar.zst
-030ac4c18173f04fc3be0a7e09d129e1fab723e83ae9194be1c1577e3285a1f2  ./cutefish-computer-use-1.0.r785bf14-1-x86_64.pkg.tar.zst
+a9c105a4bca3b26f4a7a3a576ea8dceab4aa208e21f77bf96e2118cff0d51202  ./cutefish-computer-use-1.0.r785bf14-1-x86_64.pkg.tar.zst
 ccf48c0b9897f9de2d2b9b91a807f773c43a81c5922fdcc323db781e18f83a02  ./cutefish-core-1.0.r701303e-1-x86_64.pkg.tar.zst
 3533bf0d9391c50c86ee4ba9812a1403f0f3620f77623329802e848aa690568f  ./cutefish-desktop-1.0-1-any.pkg.tar.zst
 d9e84ec57f5dd21aed25cee4492e59f8903278c1af6f8cf28066b4eb3e1abb0d  ./cutefish-disk-utility-1.0.rd0f7bfe-1-x86_64.pkg.tar.zst
@@ -11,7 +11,7 @@ ee2e2f93e132c51827bab02a5458553cf3881f9aa1d6995532d804599abbdf74  ./cutefish-dm-
 eccc7d0526a0dbbf5dffe7f7d8863a1900dde1f6b4bbca8d8e68dc8d682a3946  ./cutefish-framework-1.0.ra8890fd-1-x86_64.pkg.tar.zst
 2b92f2d38b38f5a0c0073b50b766a23fbf5abba9f58b8ce41f9a9a2b5bc46870  ./cutefish-ghostty-vt-1.0.1-1-x86_64.pkg.tar.zst
 45681ea462b3c2c57dfe7e3f689c910133988b7ec4ebdfc3934fa9117deda622  ./cutefish-icon-theme-1.0.r79e9253-1-any.pkg.tar.zst
-7cba9a223fcb0089a1b2c8bb64cff7ae55084f734466dd7896bab78ea95c6e83  ./cutefish-installer-1.0-1-x86_64.pkg.tar.zst
+16447775513dfa87adff69424592d8518e9e9ab32ea85d6eb1c98c9932746589  ./cutefish-installer-1.0-1-x86_64.pkg.tar.zst
 336d0bc0c3795516dcf60788cd55c93702f0d930e37ef9c692ab548bbbf86bcc  ./cutefish-plymouth-theme-1.0.rd7f6543-1-any.pkg.tar.zst
 0881e9f8068e5b9b433627eb4babd91eeda5df0c8e067d112068ba693aa785f9  ./cutefish-preview-1.0.r74e9ea9-1-x86_64.pkg.tar.zst
 b7456ac3d78f58ee4f4bd5f7b19977a15bb2bc710098d54e62292fc5df55fa4f  ./cutefish-qt-plugins-1.0.r8d79992-1-x86_64.pkg.tar.zst
