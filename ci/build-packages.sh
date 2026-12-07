@@ -172,10 +172,9 @@ for pkg in "${ORDER[@]}"; do
     "${copied[@]}"
   add_local_repo
   pacman -Syy --noconfirm >/dev/null
-  # --nosignature: this is a build-time install of a package this run just
-  # made. It is signed at the end of the script for end users, but the
-  # container has no reason to verify it against the signing key.
-  pacman -U --noconfirm --nosignature "${copied[@]}" >/dev/null
+  # The package was copied in without a signature (the stale one was removed
+  # above), so pacman installs it without trying to verify against the key.
+  pacman -U --noconfirm "${copied[@]}" >/dev/null
 
   built+=("$pkg")
 done
