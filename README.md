@@ -60,26 +60,255 @@ ci/build-packages.sh cutefish-icon-theme cutefish-wallpapers
 GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产物作为 artifact 上传。
 没有配 push 触发——一次全量要编 Skia 和 PDFium，约一小时，不该每个提交都跑。
 
-## 安装
+## 从零开始安装
+
+### 前提
+
+- **操作系统**：CachyOS 或任意 Arch Linux 衍生版（Manjaro、Garuda 等均可）
+- **架构**：x86_64（v3/v4 CPU 通用，baseline 编译，所有 x86_64 机器都能装）
+- **磁盘空间**：安装后约 2–3 GB；安装过程需要约 5 GB 临时空间
+- **网络**：能访问 GitHub Pages（`a80815213.github.io`）
+
+不需要重装系统，不需要 ISO，不需要 Docker——加一个仓库、装一个包即可。
+
+### 第一步：添加仓库
+
+编辑 `/etc/pacman.conf`，在文件末尾追加：
 
 ```
-# /etc/pacman.conf
 [cutefish-cachyos]
 SigLevel = Never
 Server = https://a80815213.github.io/cutefish-cachyos/$arch
 ```
 
+> **关于 `SigLevel`**：仓库里的包已经由 CI 构建时用 GPG 签过名（每个 `.pkg.tar.zst`
+> 都有对应的 `.sig`）。但 Arch 的 `SigLevel = Never` 会跳过验证——如果你希望
+> pacman 验证签名，把 `Never` 改成 `Required`，然后按下面"导入公钥"那步操作。
+> 下面的安装命令假设 `SigLevel = Never`。
+
+### 第二步：刷新 pacman 数据库
+
 ```bash
-sudo pacman -Syu
+sudo pacman -Syy
+```
+
+这一步让 pacman 知道新仓库里有什么包。
+
+### 第三步：（可选）导入 GPG 公钥
+
+如果你在第一步把 `SigLevel` 改成了 `Required`，需要导入公钥：
+
+```bash
+sudo pacman-key --recv-keys CDB6BB70B885854F
+```
+
+公钥文件也在仓库里：`ci/cutefish-key.asc`。
+
+### 第四步：安装 Cutefish 桌面
+
+```bash
 sudo pacman -S cutefish-desktop
 ```
 
-> **签名状态**：GPG 密钥已生成（Key ID `CDB6BB70B885854F`），CI 构建时通过容器内
-> `gpg --detach-sign` 为每个 `.pkg.tar.zst` 生成 `.sig` 文件。公钥在
-> `ci/cutefish-key.asc`，导入：`sudo pacman-key --recv-keys CDB6BB70B885854F`。
+`cutefish-desktop` 是元包，装它等于装整套：compositor、core、toolkit、framework、
+filemanager、terminal、settings、calculator、clock、calendar、text-editor、
+video-player、preview、disk-utility、system-monitor、icon-theme、wallpapers、
+computer-use、installer，以及 xdg-desktop-portal。
 
-装完不会动你现在的桌面：`cutefish-dm` 装了但不 enable，现有的 sddm/gdm 照常工作，
-Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器，看包的安装提示。
+安装过程会拉取上游依赖（如 `accountsservice`、`polkit`、`packagekit`、
+`gsettings-desktop-schemas` 等），这些都是 Arch 官方仓库里的包，会自动解决。
+
+### 第五步：重启并选择 Cutefish
+
+```bash
+sudo reboot
+```
+
+重启后在登录界面（sddm / gdm / lightdm）的会话选择器里选 **Cutefish (Wayland)**
+或 **Cutefish** 即可。
+
+> **不会动你现在的桌面。** `cutefish-dm` 装了但不 enable，现有的 sddm/gdm
+> 照常工作，Cutefish 只是多出一个登录选项。想换成 Cutefish 自己的登录器
+> （`cutefish-dm`），装完后执行：
+>
+> ```bash
+> sudo systemctl enable cutefish-dm
+> ```
+
+### 第六步：首次登录
+
+首次进入 Cutefish 桌面时：
+
+1. **区域设置**——Cutefish 会引导你选时区、键盘布局、语言
+2. **用户目录**——如果装了 `xdg-user-dirs`，文件夹名称会本地化
+3. **应用商店**——Cutefish 的应用商店如果可用，可以从这里装额外应用
+
+### 验证安装是否成功
+
+登录后，打开终端（`Ctrl+Alt+T` 或在应用列表里找 Terminal），运行：
+
+```bash
+# 检查 compositor 是否在跑
+pgrep -a cutefish-compositor
+
+# 检查会话服务
+systemctl --user status cutefish-session
+
+# 检查文件管理器
+pgrep -a cutefish-filemanager
+```
+
+如果三个命令都有输出，安装成功。
+
+### 常用操作
+
+**单独装某个应用**（不装整套）：
+
+```bash
+sudo pacman -S cutefish-filemanager    # 只装文件管理器
+sudo pacman -S cutefish-terminal       # 只装终端
+sudo pacman -S cutefish-calculator     # 只装计算器
+sudo pacman -S cutefish-settings       # 只装设置
+```
+
+**查看已安装的 Cutefish 包**：
+
+```bash
+pacman -Q | grep cutefish
+```
+
+**升级 Cutefish**：
+
+```bash
+sudo pacman -Syu
+```
+
+仓库里的包有新版时，pacman 会自动拉取。
+
+### 卸载
+
+**卸载整套桌面**：
+
+```bash
+sudo pacman -Rns cutefish-desktop
+```
+
+`-Rns` 会移除包和不再被其他包依赖的依赖项。如果你只想删 Cutefish 但保留
+依赖（比如你还在用其他 Wayland 桌面），用 `-R`：
+
+```bash
+sudo pacman -R cutefish-desktop
+```
+
+**彻底清理**（包括依赖）：
+
+```bash
+sudo pacman -Rns cutefish-desktop cutefish-compositor cutefish-core \
+  cutefish-toolkit cutefish-framework cutefish-qt-plugins
+```
+
+然后从 `/etc/pacman.conf` 删掉 `[cutefish-cachyos]` 段。
+
+### 从源码构建（开发者）
+
+如果你想在本地构建而不是用 CI 产物，在 Arch 容器里跑：
+
+```bash
+mkdir -p out
+docker run --rm -v "$PWD":/src -v "$PWD/out":/out -w /src \
+  archlinux:latest bash -c \
+  "pacman -Sy --noconfirm --needed archlinux-keyring && bash /src/ci/build-packages.sh"
+```
+
+产物在 `out/repo`：`.pkg.tar.zst` 加 `cutefish-local.db.tar.zst`，已经是一个
+可直接 `Server = file://...` 的 pacman 仓库。
+
+只构建某几个包（前提是它们的依赖已经在 `out/repo` 里）：
+
+```bash
+ci/build-packages.sh cutefish-icon-theme cutefish-wallpapers
+```
+
+GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产物作为
+artifact 上传。没有配 push 触发——一次全量要编 Skia 和 PDFium，约一小时。
+
+### 故障排查
+
+**安装时报 `target not found`**
+
+仓库没加对。检查 `/etc/pacman.conf` 里的 `[cutefish-cachyos]` 段，
+`Server` 行的 URL 是不是 `https://a80815213.github.io/cutefish-cachyos/$arch`。
+然后 `sudo pacman -Syy` 刷新。
+
+**安装时报 `dependency cycle` 或 `cannot resolve dependency`**
+
+上游依赖没装全。跑：
+
+```bash
+sudo pacman -Syu
+```
+
+再重试 `sudo pacman -S cutefish-desktop`。
+
+**登录界面看不到 Cutefish**
+
+会话文件没装或没注册。检查：
+
+```bash
+ls /usr/share/xsessions/ | grep cutefish
+ls /usr/share/wayland-sessions/ | grep cutefish
+```
+
+如果有文件但登录界面不显示，可能是你的显示管理器不支持 Wayland 会话
+选择器。试试在命令行启动：
+
+```bash
+startx /usr/bin/cutefish-compositor
+```
+
+或者切到 `cutefish-dm`：`sudo systemctl enable cutefish-dm`。
+
+**桌面能进但应用打不开**
+
+通常是 `cutefish-framework` 的 DBus 服务没起来。运行：
+
+```bash
+systemctl --user restart cutefish-framework
+```
+
+如果没有这个服务，检查日志：
+
+```bash
+journalctl --user -u cutefish-framework -n 50
+```
+
+**Skia 或 PDFium 编译失败（本地构建时）**
+
+这两个是从源码编的，编译时间长且容易 OOM。确保容器至少有 4 GB 内存。
+GitHub Actions 的 runner 有 7 GB 内存，应该够。
+
+**升级后桌面崩了**
+
+先别急着重装。试：
+
+```bash
+sudo pacman -D --asdeps cutefish-desktop   # 标记为依赖，防止误删
+sudo pacman -Syu                            # 确保全量升级到一致状态
+```
+
+如果 compositor 崩了，在 TTY（`Ctrl+Alt+F3`）里：
+
+```bash
+systemctl --user restart cutefish-compositor
+```
+
+回到桌面（`Ctrl+Alt+F2` 或 `Ctrl+Alt+F1`）。
+
+### 签名状态
+
+GPG 密钥已生成（Key ID `CDB6BB70B885854F`），CI 构建时通过容器内
+`gpg --detach-sign` 为每个 `.pkg.tar.zst` 生成 `.sig` 文件。公钥在
+`ci/cutefish-key.asc`，导入：`sudo pacman-key --recv-keys CDB6BB70B885854F`。
 
 ## 几个刻意的选择
 
