@@ -311,6 +311,45 @@ systemctl --user restart cutefish-compositor
 
 回到桌面（`Ctrl+Alt+F2` 或 `Ctrl+Alt+F1`）。
 
+**安装结尾报 `Could not activate remote peer 'org.freedesktop.PackageKit'`**
+
+完整报错长这样：
+
+```
+( 9/14) Refreshing PackageKit...
+Error: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate
+remote peer 'org.freedesktop.PackageKit': startup job failed
+error: command failed to execute correctly
+```
+
+**这不是安装失败，可以忽略。** 报错来自 `packagekit` 包自带的 pacman hook
+（`/usr/share/libalpm/hooks/90-packagekit-refresh.hook`），它在每次事务结束后
+调用 PackageKit 刷新缓存。`cutefish-core` 依赖 `packagekit`，所以装 Cutefish
+一定会带上它。
+
+在新装的系统、`arch-chroot` 或还没有图形会话的环境里，`packagekitd` 尚未启动、
+D-Bus 也激活不了它，hook 就失败了。post-transaction hook 是在包已经写盘**之后**
+才运行的，所以包是装好的。确认一下：
+
+```bash
+pacman -Q cutefish-desktop
+pacman -Q | grep -c cutefish
+```
+
+包都在就直接重启，进 Cutefish 即可。
+
+想消掉这个报错，二选一：
+
+```bash
+# 装包前先启动 packagekit（正常系统重启后会由 D-Bus 自动激活）
+sudo systemctl enable --now packagekit
+```
+
+```bash
+# 或者临时禁用这个 hook（升级 packagekit 会恢复）
+sudo mv /usr/share/libalpm/hooks/90-packagekit-refresh.hook{,.disabled}
+```
+
 ### 签名状态
 
 GPG 主密钥 `CDB6BB70B885854F`（指纹 `95598D70F85BB291B38A8F5FCDB6BB70B885854F`），
