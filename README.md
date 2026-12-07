@@ -96,13 +96,20 @@ sudo pacman -Syy
 
 ### 第三步：（可选）导入 GPG 公钥
 
-如果你在第一步把 `SigLevel` 改成了 `Required`，需要导入公钥：
+如果你在第一步把 `SigLevel` 改成了 `Required`，需要导入公钥。
+
+**不要用 `pacman-key --recv-keys`**——这把钥匙没有发布到任何 keyserver，会报
+`key "370981A465F83414" could not be looked up remotely`。公钥已经放在仓库根目录，
+下载后本地导入并标记为信任：
 
 ```bash
-sudo pacman-key --recv-keys CDB6BB70B885854F
+curl -O https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc
+sudo pacman-key --add cutefish-key.asc
+sudo pacman-key --lsign-key CDB6BB70B885854F
 ```
 
-公钥文件也在仓库里：`ci/cutefish-key.asc`。
+公钥的主密钥是 `CDB6BB70B885854F`，实际签包用的是它的签名子密钥
+`370981A465F83414`——`--lsign-key` 标记主密钥后，子密钥的签名一并被信任。
 
 ### 第四步：安装 Cutefish 桌面
 
@@ -306,9 +313,18 @@ systemctl --user restart cutefish-compositor
 
 ### 签名状态
 
-GPG 密钥已生成（Key ID `CDB6BB70B885854F`），CI 构建时通过容器内
-`gpg --detach-sign` 为每个 `.pkg.tar.zst` 生成 `.sig` 文件。公钥在
-`ci/cutefish-key.asc`，导入：`sudo pacman-key --recv-keys CDB6BB70B885854F`。
+GPG 主密钥 `CDB6BB70B885854F`（指纹 `95598D70F85BB291B38A8F5FCDB6BB70B885854F`），
+实际签包用的是它的签名子密钥 `370981A465F83414`。CI 构建时在容器内用
+`gpg --detach-sign` 为每个 `.pkg.tar.zst` 生成 `.sig`。
+
+公钥同时发布在仓库根目录（`cutefish-key.asc`）和源码树（`ci/cutefish-key.asc`），
+**不在任何 keyserver 上**，所以要本地导入：
+
+```bash
+curl -O https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc
+sudo pacman-key --add cutefish-key.asc
+sudo pacman-key --lsign-key CDB6BB70B885854F
+```
 
 ## 几个刻意的选择
 
