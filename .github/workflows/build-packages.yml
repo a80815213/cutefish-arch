@@ -79,34 +79,6 @@ jobs:
             archlinux:latest \
             bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh \$WANTED"
 
-      # Sign packages with GPG (runner has gpg and the key imported).
-      # Database signing requires repo-add (Arch Linux tool); use SigLevel = Never
-      # for the database, packages are signed individually.
-      - name: Sign packages
-        if: success()
-        env:
-          GNUPGHOME: /tmp/gnupg
-          GPG_KEYID: ${{ env.GPG_KEYID }}
-        run: |
-          if [ -z "$GPG_KEYID" ]; then
-            echo "No GPG key, skipping signing"
-            exit 0
-          fi
-          echo "Signing packages..."
-          cd out/repo
-          SIG_COUNT=0
-          for pkg in *.pkg.tar.zst; do
-            if gpg --batch --homedir "$GNUPGHOME" --detach-sign --output "$pkg.sig" "$pkg" 2>/dev/null; then
-              SIG_COUNT=$((SIG_COUNT + 1))
-            else
-              echo "Warning: failed to sign $pkg"
-            fi
-          done
-          echo "Signing done: $SIG_COUNT signature files"
-          if [ "$SIG_COUNT" -eq 0 ]; then
-            echo "::warning::No packages were signed. GPG key may not be available."
-          fi
-
       # Save the built repository even if the build or verify fails, so the
       # next run can reuse the packages that were already compiled.
       - name: Save the built repository
