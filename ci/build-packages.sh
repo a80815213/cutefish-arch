@@ -66,8 +66,8 @@ if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
   cp "${GPG_KEY_FILE:-/src/.gpg-key}" "$WORK/gpg-key.asc"
   chown "$BUILDER:$BUILDER" "$WORK/gpg-key.asc"
   sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
-    --import "$WORK/gpg-key.asc" 2>/dev/null
-  # Trust the key so repo-add --sign works without prompting
+    --import "$WORK/gpg-key.asc"
+  # Trust the key so gpg doesn't prompt
   KEY_FP=$(sudo -u "$BUILDER" gpg --homedir "$KEY_HOME" \
     --list-secret-keys --with-colons 2>/dev/null \
     | awk -F: '/^fpr:/{print $10; exit}')
@@ -173,14 +173,21 @@ done
 if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
   say "signing packages"
   KEY_HOME="$WORK/.gnupg"
-  if [ -f "$KEY_HOME/secring.gpg" ] || [ -f "$KEY_HOME/pubring.kbx" ]; then
+  # Check the key is actually available (not just that files exist)
+  if sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
+       --list-secret-keys --with-colons 2>/dev/null | grep -q '^sec:'; then
+    SIG_COUNT=0
     for f in "$REPO"/*.pkg.tar.zst; do
-      sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
-        --detach-sign --output "$f.sig" "$f" 2>/dev/null
+      if sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
+           --detach-sign --output "$f.sig" "$f" 2>/dev/null; then
+        SIG_COUNT=$((SIG_COUNT + 1))
+      else
+        say "failed to sign $(basename "$f")"
+      fi
     done
-    say "signing done"
+    say "signing done: $SIG_COUNT signatures"
   else
-    say "GPG key not found in container, skipping signing"
+    say "GPG key not found in container keyring, skipping signing"
   fi
 fi
 
