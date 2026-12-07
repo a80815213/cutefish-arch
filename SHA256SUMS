@@ -6,8 +6,8 @@ c678cba9fd44da2ea48b96af1907d84ce60857e82f16147f3f536a061d46bcf2  ./cutefish-clo
 f3ccdeadf22ee7e2e1d7ab5267ca21482c9fdf665ff063cdfc1a1538e5b500a8  ./cutefish-clock-debug-1.0.r9827c72-1-x86_64.pkg.tar.zst
 c87e7e9761d70be04fc4e101eb8f9d0f8cec054055505f39c9a0d407f3210136  ./cutefish-compositor-1.0.r78bcbb9-1-x86_64.pkg.tar.zst
 f29f21f026ecec9cbd7b3abcb7ee7c5ca4c630cb7ae6ba4eee181b50ed22269f  ./cutefish-compositor-debug-1.0.r78bcbb9-1-x86_64.pkg.tar.zst
-78f52a6774a8d9bb7bf1b4a533fbcb907bc7014aa270a68ed1c5b4236aba2274  ./cutefish-computer-use-1.0.r785bf14-1-x86_64.pkg.tar.zst
-ac4e82aad877a59123ebb798577dda4c82dd801ba7b2c6ae14a253015e23e590  ./cutefish-computer-use-debug-1.0.r785bf14-1-x86_64.pkg.tar.zst
+0eb278402e90009fb6de2b77e18182c1f420e8dd87cf47e58639d2a7beb6be33  ./cutefish-computer-use-1.0.r785bf14-1-x86_64.pkg.tar.zst
+5c837a19e8fa2ec4cb8942eb73fba4f5ce88df9cc3bef624dd803e61bce81418  ./cutefish-computer-use-debug-1.0.r785bf14-1-x86_64.pkg.tar.zst
 ccf48c0b9897f9de2d2b9b91a807f773c43a81c5922fdcc323db781e18f83a02  ./cutefish-core-1.0.r701303e-1-x86_64.pkg.tar.zst
 2aa8cb8310e4810fa6fce4355d7d1d7b5a2f66e47cef8e3c0e234b6626113225  ./cutefish-core-debug-1.0.r701303e-1-x86_64.pkg.tar.zst
 3533bf0d9391c50c86ee4ba9812a1403f0f3620f77623329802e848aa690568f  ./cutefish-desktop-1.0-1-any.pkg.tar.zst
@@ -21,8 +21,8 @@ eccc7d0526a0dbbf5dffe7f7d8863a1900dde1f6b4bbca8d8e68dc8d682a3946  ./cutefish-fra
 e18d7e47bf1e1bf2346699f460ab05477405dc50c158b998d9499553c4394027  ./cutefish-framework-debug-1.0.ra8890fd-1-x86_64.pkg.tar.zst
 2b92f2d38b38f5a0c0073b50b766a23fbf5abba9f58b8ce41f9a9a2b5bc46870  ./cutefish-ghostty-vt-1.0.1-1-x86_64.pkg.tar.zst
 45681ea462b3c2c57dfe7e3f689c910133988b7ec4ebdfc3934fa9117deda622  ./cutefish-icon-theme-1.0.r79e9253-1-any.pkg.tar.zst
-696a61864d3a22323b332b4582cbc5eb583758390362cc145bb813d7bea865e8  ./cutefish-installer-1.0-1-x86_64.pkg.tar.zst
-0c29c46c0eeeeee280c3973f314ce6101c889a833a33b1a39bb186f49045fce1  ./cutefish-installer-debug-1.0-1-x86_64.pkg.tar.zst
+6ddda0e695567b75362ebc61717642853b8be3b459d9648d9db69967b5377efe  ./cutefish-installer-1.0-1-x86_64.pkg.tar.zst
+e1cf98edd55f6c05ba875e4fb2443b1ae9d5fee0ceff380548456340f894de63  ./cutefish-installer-debug-1.0-1-x86_64.pkg.tar.zst
 336d0bc0c3795516dcf60788cd55c93702f0d930e37ef9c692ab548bbbf86bcc  ./cutefish-plymouth-theme-1.0.rd7f6543-1-any.pkg.tar.zst
 0881e9f8068e5b9b433627eb4babd91eeda5df0c8e067d112068ba693aa785f9  ./cutefish-preview-1.0.r74e9ea9-1-x86_64.pkg.tar.zst
 966712247b75b7263775c5762ff5d0693a4002c56e202d8908ea7535a2e34afa  ./cutefish-preview-debug-1.0.r74e9ea9-1-x86_64.pkg.tar.zst
