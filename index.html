@@ -21,8 +21,13 @@ Server = https://a80815213.github.io/cutefish-cachyos</code></pre>
 <pre><code>sudo pacman -Syy
 sudo pacman -S cutefish-desktop</code></pre>
 <h2>签名</h2>
-<p>包已用 GPG 签名（Key ID <code>CDB6BB70B885854F</code>）。要验证签名，
-把 <code>SigLevel</code> 改成 <code>Required</code> 并导入公钥：</p>
-<pre><code>sudo pacman-key --recv-keys CDB6BB70B885854F</code></pre>
+<p>包已用 GPG 签名（主密钥 <code>CDB6BB70B885854F</code>，签名子密钥
+<code>370981A465F83414</code>）。这把钥匙不在 keyserver 上，所以要验证签名，
+请下载本目录下的 <code>cutefish-key.asc</code> 本地导入并标记信任：</p>
+<pre><code>curl -O https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc
+sudo pacman-key --add cutefish-key.asc
+sudo pacman-key --lsign-key CDB6BB70B885854F</code></pre>
+<p>然后把 <code>SigLevel</code> 改成 <code>Required</code>。不想验证签名的话，
+保持 <code>SigLevel = Never</code> 即可。</p>
 <p>源码与文档：<a href="https://github.com/a80815213/cutefish-cachyos">github.com/a80815213/cutefish-cachyos</a></p>
 </html>
