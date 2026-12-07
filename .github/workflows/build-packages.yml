@@ -110,6 +110,9 @@ jobs:
       - name: Prepare Pages index and repository aliases
         if: success()
         run: |
+          # The container chowns out/repo to its builder user, so take it back
+          # before writing the alias files here.
+          sudo chown -R "$(id -u):$(id -g)" out/repo
           cd out/repo
           for ext in db db.tar.zst files files.tar.zst; do
             if [ -f "cutefish-local.$ext" ]; then
