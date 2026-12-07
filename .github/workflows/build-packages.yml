@@ -79,8 +79,10 @@ jobs:
             archlinux:latest \
             bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh \$WANTED"
 
-      # Sign packages and database with GPG (runner has the key imported).
-      - name: Sign packages and database
+      # Sign packages with GPG (runner has gpg and the key imported).
+      # Database signing requires repo-add (Arch Linux tool); use SigLevel = Never
+      # for the database, packages are signed individually.
+      - name: Sign packages
         if: success()
         env:
           GNUPGHOME: /tmp/gnupg
@@ -92,13 +94,10 @@ jobs:
           fi
           echo "Signing packages..."
           cd out/repo
-          # Sign each package
           for pkg in *.pkg.tar.zst; do
             gpg --batch --homedir "$GNUPGHOME" --detach-sign --output "$pkg.sig" "$pkg" 2>/dev/null
           done
-          # Sign the database
-          repo-add --sign cutefish-local.db.tar.zst *.pkg.tar.zst 2>/dev/null || true
-          echo "Signing done"
+          echo "Signing done: $(ls *.sig 2>/dev/null | wc -l) signature files"
 
       # Save the built repository even if the build or verify fails, so the
       # next run can reuse the packages that were already compiled.
