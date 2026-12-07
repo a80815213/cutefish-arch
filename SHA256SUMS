@@ -1,15 +1,17 @@
 cfbbdd47355f59162fe2bd58574fa43db665d58c9f03cd90d512bef746c7f738  ./cutefish-calculator-1.0.re863c4f-1-x86_64.pkg.tar.zst
 8c74c9d55752a0371dd601c5d52b1658ee137b3e0dc21b923c436e26c94098ac  ./cutefish-calendar-1.0.rb57b824-1-x86_64.pkg.tar.zst
 c678cba9fd44da2ea48b96af1907d84ce60857e82f16147f3f536a061d46bcf2  ./cutefish-clock-1.0.r9827c72-1-x86_64.pkg.tar.zst
-157998c3213e17a0e425eecbcaf008301b1fd849ed02463235a01d0ea7876073  ./cutefish-compositor-1.0.r78bcbb9-2-x86_64.pkg.tar.zst
+c87e7e9761d70be04fc4e101eb8f9d0f8cec054055505f39c9a0d407f3210136  ./cutefish-compositor-1.0.r78bcbb9-1-x86_64.pkg.tar.zst
+6791ecfcf75b2d70d2d197e9a9fa6627404b9afa881230f0b6d6c96126f5113d  ./cutefish-computer-use-1.0.r785bf14-1-x86_64.pkg.tar.zst
 ccf48c0b9897f9de2d2b9b91a807f773c43a81c5922fdcc323db781e18f83a02  ./cutefish-core-1.0.r701303e-1-x86_64.pkg.tar.zst
 3533bf0d9391c50c86ee4ba9812a1403f0f3620f77623329802e848aa690568f  ./cutefish-desktop-1.0-1-any.pkg.tar.zst
 d9e84ec57f5dd21aed25cee4492e59f8903278c1af6f8cf28066b4eb3e1abb0d  ./cutefish-disk-utility-1.0.rd0f7bfe-1-x86_64.pkg.tar.zst
-586378e835a7149735c4167509d40f8beb0af21690252ac6feeb947448ccfc80  ./cutefish-dm-1.0.r8236a7e-2-x86_64.pkg.tar.zst
-621b47c8f6d3487541d808031141846b3fd0c9d7882caab53751e94bdd78cd97  ./cutefish-filemanager-1.0.re120824-2-x86_64.pkg.tar.zst
+ee2e2f93e132c51827bab02a5458553cf3881f9aa1d6995532d804599abbdf74  ./cutefish-dm-1.0.r8236a7e-1-x86_64.pkg.tar.zst
+9856259adf401785038f712e74eea60cdec5377d906a8f4389e43e94300e1eb6  ./cutefish-filemanager-1.0.re120824-1-x86_64.pkg.tar.zst
 eccc7d0526a0dbbf5dffe7f7d8863a1900dde1f6b4bbca8d8e68dc8d682a3946  ./cutefish-framework-1.0.ra8890fd-1-x86_64.pkg.tar.zst
 2b92f2d38b38f5a0c0073b50b766a23fbf5abba9f58b8ce41f9a9a2b5bc46870  ./cutefish-ghostty-vt-1.0.1-1-x86_64.pkg.tar.zst
 45681ea462b3c2c57dfe7e3f689c910133988b7ec4ebdfc3934fa9117deda622  ./cutefish-icon-theme-1.0.r79e9253-1-any.pkg.tar.zst
+d508b5da6622f96fb8d7d5f3db788e058f1d0244a1ed8627338a11521709cfa4  ./cutefish-installer-1.0-1-x86_64.pkg.tar.zst
 336d0bc0c3795516dcf60788cd55c93702f0d930e37ef9c692ab548bbbf86bcc  ./cutefish-plymouth-theme-1.0.rd7f6543-1-any.pkg.tar.zst
 0881e9f8068e5b9b433627eb4babd91eeda5df0c8e067d112068ba693aa785f9  ./cutefish-preview-1.0.r74e9ea9-1-x86_64.pkg.tar.zst
 b7456ac3d78f58ee4f4bd5f7b19977a15bb2bc710098d54e62292fc5df55fa4f  ./cutefish-qt-plugins-1.0.r8d79992-1-x86_64.pkg.tar.zst
@@ -21,4 +23,4 @@ d68ee32807dbabeee31fb380755674a38299c3d38f33b1fee498421b6c5752e8  ./cutefish-sys
 89178769a297828da4bb16a1c7e8ca0608ed681bbac1513df8de8c9590d4d4d7  ./cutefish-video-player-1.0.r09620b8-1-x86_64.pkg.tar.zst
 f4bb32134e6a3670ffdaf51dc9b3ab26451b17e97194751b80773d0eb292e04f  ./cutefish-wallpapers-1.0.rd0e37fb-1-any.pkg.tar.zst
 2ec6e994f9ab4d8ea17daaaef7f2843641ca3e60d786ce2eb86947b05634409a  ./lzfse-1.0-1-x86_64.pkg.tar.zst
-04729a6656e7115c3b9ec9d302d1f4e3b7c12bb37143865627dbbe024eff9b53  ./xdg-desktop-portal-cutefish-1.0.rae7c5f9-2-x86_64.pkg.tar.zst
+57cc92d027229a639c7c497953ad1b6bb612dc052f27af7152459997dce6c9d1  ./xdg-desktop-portal-cutefish-1.0.rae7c5f9-1-x86_64.pkg.tar.zst
