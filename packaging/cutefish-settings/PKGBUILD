@@ -1,13 +1,17 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-settings
 pkgver=1.0.rbef9fa5
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish control centre"
 arch=('x86_64')
 url="https://github.com/cutefishos/settings"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'cutefish-wallpapers' 'power-profiles-daemon'
+    'expat',
+  'fontconfig',
+  'icu',
+  'libxkbcommon',
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'cutefish-wallpapers' 'expat' 'fontconfig'

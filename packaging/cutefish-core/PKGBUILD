@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-core
 pkgver=1.0.r701303e
-pkgrel=1
+pkgrel=2
 pkgdesc="CutefishOS system components and session services"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-core"
@@ -9,6 +9,11 @@ license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'accountsservice' 'acl' 'polkit'
   'gsettings-desktop-schemas' 'packagekit'
+    'fontconfig',
+  'icu',
+  'libpipewire',
+  'mesa',
+  'wayland',
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'ffmpeg' 'fontconfig' 'git' 'icu' 'libdrm'

@@ -6,8 +6,7 @@ pkgdesc="Cutefish calculator"
 arch=('x86_64')
 url="https://github.com/cutefishos/calculator"
 license=('BSD-3-Clause')
-depends=(
-  'cutefish-toolkit'
+depends=(  'cutefish-toolkit',
 )
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'ninja' 'pkgconf'

@@ -1,13 +1,14 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-terminal
 pkgver=1.0.rcb93f8d
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish terminal"
 arch=('x86_64')
 url="https://github.com/cutefishos/terminal"
 license=('MIT')
 depends=(
   'cutefish-toolkit'
+    'libxkbcommon',
 )
 makedepends=(
   'cmake' 'cutefish-ghostty-vt' 'cutefish-toolkit' 'git' 'libxkbcommon' 'ninja' 'pcre2'

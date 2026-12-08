@@ -6,7 +6,8 @@ pkgdesc="libghostty-vt static library, for building cutefish-terminal"
 arch=('x86_64')
 url="https://github.com/ghostty-org/ghostty"
 license=('MIT')
-depends=()
+depends=(
+)
 makedepends=('git')
 source=(
   "https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1.tar.gz"

@@ -1,13 +1,14 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-calendar
 pkgver=1.0.rb57b824
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish calendar"
 arch=('x86_64')
 url="https://github.com/cutefishos/calendar"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit'
+    'icu',
 )
 makedepends=(
   'cmake' 'curl' 'cutefish-toolkit' 'git' 'icu' 'libical' 'ninja' 'pkgconf'

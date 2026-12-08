@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-compositor
 pkgver=1.0.r78bcbb9
-pkgrel=3
+pkgrel=5
 pkgdesc="Cutefish Wayland compositor and shell"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-compositor"
@@ -10,14 +10,29 @@ license=('BSD-3-Clause')
 # the dynamic loader needs it at start-up. The rest are the libraries it links
 # against directly, which makedepends alone would not install for a user.
 depends=(
-  'cutefish-toolkit' 'cutefish-framework' 'xorg-xwayland' 'pipewire'
-  'seatd' 'libdrm' 'libinput' 'libxkbcommon' 'libglvnd' 'mesa' 'wayland'
-  'libxcb' 'freetype2' 'harfbuzz' 'icu' 'fontconfig' 'pam'
+  'cutefish-toolkit'
+  'cutefish-framework'
+  'xorg-xwayland'
+  'seatd'
+  'libdrm'
+  'libinput'
+  'libxkbcommon'
+  'libglvnd'
+  'mesa'
+  'wayland'
+  'libxcb'
+  'freetype2'
+  'harfbuzz'
+  'icu'
+  'fontconfig'
+  'linux-pam'
+  'libpipewire'
+  'systemd-libs'
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fontconfig' 'freetype2' 'git' 'harfbuzz'
   'icu' 'libdrm' 'libglvnd' 'libinput' 'libpipewire' 'libxcb' 'libxkbcommon' 'mesa' 'ninja'
-  'pam' 'pkgconf' 'seatd' 'systemd-libs' 'wayland' 'wayland-protocols'
+  'linux-pam' 'pkgconf' 'seatd' 'systemd-libs' 'wayland' 'wayland-protocols'
 )
 optdepends=(
   'appmenu-gtk-module: GTK applications in the global menu bar'

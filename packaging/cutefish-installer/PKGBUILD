@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-installer
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish system installer"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-installer"
@@ -9,6 +9,7 @@ license=('GPL')
 depends=(
   'cutefish-toolkit'
   'cutefish-core'
+    'icu',
 )
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'ninja' 'pkgconf'

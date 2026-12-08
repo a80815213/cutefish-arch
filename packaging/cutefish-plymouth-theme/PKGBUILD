@@ -8,7 +8,8 @@ pkgdesc="Cutefish boot splash and GRUB theme"
 arch=('any')
 url="https://github.com/cutefishos/plymouth-theme"
 license=('GPL-3.0-or-later')
-depends=()
+depends=(
+)
 makedepends=('git')
 source=("git+https://github.com/cutefishos/plymouth-theme.git#commit=d7f6543ae2bf5f7b83678472e053a85ee4063516")
 sha256sums=('SKIP')

@@ -1,13 +1,14 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-system-monitor
 pkgver=1.0.r1d8f7eb
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish system monitor"
 arch=('x86_64')
 url="https://github.com/cutefishos/system-monitor"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit'
+    'icu',
 )
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'icu' 'ninja' 'pkgconf'

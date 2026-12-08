@@ -6,7 +6,8 @@ pkgdesc="Cutefish wallpapers"
 arch=('any')
 url="https://github.com/cutefishos/wallpapers"
 license=('GPL-3.0-or-later')
-depends=()
+depends=(
+)
 makedepends=(
   'cmake' 'git' 'ninja' 'pkgconf'
 )

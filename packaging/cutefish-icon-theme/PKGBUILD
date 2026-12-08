@@ -6,7 +6,8 @@ pkgdesc="Cutefish icon theme"
 arch=('any')
 url="https://github.com/cutefishos/icons"
 license=('GPL-3.0')
-depends=()
+depends=(
+)
 makedepends=(
   'cmake' 'git' 'ninja' 'pkgconf'
 )

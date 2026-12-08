@@ -55,6 +55,10 @@ check "platformtheme plugin is installed" \
    ls /usr/lib/qt/plugins/platformthemes/ 2>/dev/null | grep -q cutefish'
 
 echo "libraries the desktop links"
+# The build container disables every pacman hook, including the one that
+# refreshes ldconfig after an install; without this the loader cache is
+# stale and ldd reports libraries that are actually there as missing.
+ldconfig >/dev/null 2>&1 || true
 # ldd on every binary of the desktop, not just one of them: a single
 # unresolved library is a crash on the first launch, not a warning.
 missing=0

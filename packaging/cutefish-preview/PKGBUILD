@@ -1,13 +1,14 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-preview
 pkgver=1.0.r74e9ea9
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish image viewer"
 arch=('x86_64')
 url="https://github.com/cutefishos/preview"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'cutefish-framework'
+    'libpng',
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'gettext' 'git' 'libpng' 'ninja' 'pkgconf'
