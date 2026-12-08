@@ -52,6 +52,15 @@ say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 say "toolchain"
 pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 
+# Pacman hooks are written for real machines: they load kernel modules,
+# restart daemons, rebuild the initramfs and refresh caches. In a container
+# none of that works, and a hook that fails marks the whole transaction as
+# failed -- makepkg then aborts even though every package installed fine.
+# The build only needs files on disk, so every hook is removed once.
+for d in /usr/share/libalpm/hooks /usr/share/alpm/hooks /etc/pacman.d/hooks; do
+  for f in "$d"/*.hook; do rm -f "$f" 2>/dev/null; done
+done
+
 if ! id "$BUILDER" >/dev/null 2>&1; then
   useradd -m -G wheel -s /bin/bash "$BUILDER"
   printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$BUILDER" > /etc/sudoers.d/10-builder

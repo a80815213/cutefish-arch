@@ -61,6 +61,15 @@ ci/build-packages.sh cutefish-icon-theme cutefish-wallpapers
 GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产物作为 artifact 上传。
 没有配 push 触发——一次全量要编 Skia 和 PDFium，约一小时，不该每个提交都跑。
 
+```bash
+gh workflow run "build packages" -f packages=""      # 全量
+gh workflow run "build packages" -f packages="cutefish-calculator"
+```
+
+编译只应该在 Actions 里做：Skia 的源码在 `skia.googlesource.com`，国内网络连不上，
+本地 `makepkg` 会卡在拉源码那一步。本地只跑 `makepkg --printsrcinfo` 这类静态校验
+就够了。
+
 ## 安装方式
 
 三种，按省事程度排：
