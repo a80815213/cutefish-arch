@@ -392,16 +392,16 @@ def patch(source):
     s = replace_once(s, 'icalrecurrencetype rule;\n    icalrecurrencetype_clear(&rule);',
                      'Rule rule;', 'ruleFor')
     s = replace_once(s, '    return rule;\n}\n\n// The start of every instance',
-                     '    return cfBuild(rule);\n}\n\n// The start of every instance'
+                     '    return cfBuild(rule);\n}\n\n// The start of every instance',
                      'ruleFor return')
 
     # Writes.
     s = replace_once(s, '            rule.until = ruleFor(ending, after).until;\n'
-                        '            icalproperty_set_rrule(property, rule);'
+                        '            icalproperty_set_rrule(property, rule);',
                      '            rule.until = Rule::from(ruleFor(ending, after)).until;\n'
                      '            cfWriteUntil(property, rule);', 'until from kind')
     s = replace_once(s, '            rule.count = std::max(1, rule.count - before);\n'
-                        '            icalproperty_set_rrule(property, rule);'
+                        '            icalproperty_set_rrule(property, rule);',
                      '            rule.count = std::max(1, rule.count - before);\n'
                      '            cfWriteCount(property, rule);', 'count')
     s = replace_once(s, '        icalproperty_set_rrule(property, rule);',
