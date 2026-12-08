@@ -1,10 +1,10 @@
 #!/bin/bash
 # Cutefish desktop for Arch-based systems — one-shot installer.
 #
-#   curl -fsSL https://a80815213.github.io/cutefish-cachyos/install.sh | sudo bash
+#   curl -fsSL https://a80815213.github.io/cutefish-arch/install.sh | sudo bash
 #
 # What it does, in order:
-#   1. adds the [cutefish-cachyos] repository to /etc/pacman.conf
+#   1. adds the [cutefish-arch] repository to /etc/pacman.conf
 #   2. imports the repository signing key and marks it locally trusted
 #   3. refreshes the pacman databases
 #   4. installs cutefish-desktop (plus the Inter font the desktop is drawn for)
@@ -16,11 +16,16 @@
 
 set -euo pipefail
 
-REPO_NAME='cutefish-cachyos'
-REPO_URL='https://a80815213.github.io/cutefish-cachyos'
+REPO_NAME='cutefish-arch'
+REPO_URL='https://a80815213.github.io/cutefish-arch'
 KEY_URL="$REPO_URL/cutefish-key.asc"
 KEY_ID='CDB6BB70B885854F'
 PACMAN_CONF='/etc/pacman.conf'
+# Earlier revisions of this project used a different repository name. Anyone
+# who ran one of those scripts still has a dead section pointing at an old
+# URL in /etc/pacman.conf, and every `pacman -Syy` then fails on it. Strip
+# them on the way in so an upgrade is clean.
+LEGACY_REPOS=('cutefish-cachyos')
 
 say()  { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m  ! \033[0m%s\n' "$*" >&2; }
@@ -46,14 +51,23 @@ fi
 
 # ------------------------------------------------------------------ 1. the repo
 
-# Prints the file with any previous [cutefish-cachyos] block removed, so the
-# section can be rewritten in place instead of piling up duplicates.
+# Prints the file with any previous [cutefish-arch] block removed, so the
+# section can be rewritten in place instead of piling up duplicates. Legacy
+# repository names are dropped at the same time.
 strip_repo_block() {
-    awk -v name="[$REPO_NAME]" '
-        $0 == name { skip = 1; next }
-        skip && /^\[/ { skip = 0 }
-        !skip
-    ' "$1"
+    local src="$1" name tmp
+    tmp=$(mktemp)
+    cp "$src" "$tmp"
+    for name in "$REPO_NAME" "${LEGACY_REPOS[@]}"; do
+        awk -v name="[$name]" '
+            $0 == name { skip = 1; next }
+            skip && /^\[/ { skip = 0 }
+            !skip
+        ' "$tmp" > "$tmp.new"
+        mv "$tmp.new" "$tmp"
+    done
+    cat "$tmp"
+    rm -f "$tmp"
 }
 
 write_repo_section() {
@@ -75,6 +89,11 @@ if grep -qxF "[$REPO_NAME]" "$PACMAN_CONF"; then
 else
     say "添加仓库到 $PACMAN_CONF"
 fi
+for old in "${LEGACY_REPOS[@]}"; do
+    if grep -qxF "[$old]" "$PACMAN_CONF"; then
+        say "清理旧仓库配置 [$old]"
+    fi
+done
 write_repo_section 'Required DatabaseOptional'
 
 # -------------------------------------------------------------- 2. signing key
