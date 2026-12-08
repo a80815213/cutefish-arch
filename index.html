@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<title>cutefish-cachyos pacman 仓库</title>
+<title>cutefish-cachyos — Cutefish 桌面一键安装</title>
 <style>
   body{font:16px/1.7 system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1.2rem;color:#1c1c1e}
   code{background:#f2f2f7;padding:.15em .4em;border-radius:4px;font-size:.92em}
@@ -9,17 +9,31 @@
   pre code{background:none;padding:0}
   h1{font-size:1.6rem;margin-bottom:.3rem}
   .sub{color:#6e6e73;margin-top:0}
+  .cmd{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:1rem 1.2rem;
+       font-size:.95em;overflow-x:auto;margin:1rem 0}
+  .cmd code{background:none;color:#e2e8f0;padding:0}
+  .btn{display:inline-block;background:#2563eb;color:#fff;padding:.6em 1.2em;
+       border-radius:6px;text-decoration:none;font-weight:600}
 </style>
 <h1>cutefish-cachyos</h1>
 <p class="sub">Cutefish 桌面环境的 CachyOS / Arch Linux pacman 仓库</p>
-<h2>添加仓库</h2>
+
+<h2>一键安装</h2>
+<p>在 <strong>CachyOS / Arch Linux</strong> 上执行一行命令即可：</p>
+<div class="cmd"><code>curl -fsSL https://a80815213.github.io/cutefish-cachyos/install.sh | sudo bash</code></div>
+<p>脚本会自动：添加仓库 → 导入签名公钥 → 刷新数据库 → 安装
+<code>cutefish-desktop</code> → 启用 <code>seatd</code> →
+刷新系统账号。可重复运行，不会重复添加。</p>
+
+<h2>手动安装</h2>
 <p>在 <code>/etc/pacman.conf</code> 末尾追加：</p>
 <pre><code>[cutefish-cachyos]
-SigLevel = Never
+SigLevel = Required DatabaseOptional
 Server = https://a80815213.github.io/cutefish-cachyos</code></pre>
 <p>然后安装：</p>
 <pre><code>sudo pacman -Syy
 sudo pacman -S cutefish-desktop</code></pre>
+
 <h2>签名</h2>
 <p>包已用 GPG 签名（主密钥 <code>CDB6BB70B885854F</code>，签名子密钥
 <code>370981A465F83414</code>）。这把钥匙不在 keyserver 上，所以要验证签名，
@@ -27,7 +41,7 @@ sudo pacman -S cutefish-desktop</code></pre>
 <pre><code>curl -O https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc
 sudo pacman-key --add cutefish-key.asc
 sudo pacman-key --lsign-key CDB6BB70B885854F</code></pre>
-<p>然后把 <code>SigLevel</code> 改成 <code>Required</code>。不想验证签名的话，
-保持 <code>SigLevel = Never</code> 即可。</p>
+<p>不想验证签名的话，把 <code>SigLevel</code> 改成 <code>Never</code> 即可。</p>
+
 <p>源码与文档：<a href="https://github.com/a80815213/cutefish-cachyos">github.com/a80815213/cutefish-cachyos</a></p>
 </html>
