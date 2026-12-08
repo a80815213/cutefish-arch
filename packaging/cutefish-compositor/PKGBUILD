@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-compositor
 pkgver=1.0.r78bcbb9
-pkgrel=5
+pkgrel=6
 pkgdesc="Cutefish Wayland compositor and shell"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-compositor"
@@ -25,14 +25,14 @@ depends=(
   'harfbuzz'
   'icu'
   'fontconfig'
-  'linux-pam'
+  'pam'
   'libpipewire'
   'systemd-libs'
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fontconfig' 'freetype2' 'git' 'harfbuzz'
   'icu' 'libdrm' 'libglvnd' 'libinput' 'libpipewire' 'libxcb' 'libxkbcommon' 'mesa' 'ninja'
-  'linux-pam' 'pkgconf' 'seatd' 'systemd-libs' 'wayland' 'wayland-protocols'
+  'pam' 'pkgconf' 'seatd' 'systemd-libs' 'wayland' 'wayland-protocols'
 )
 optdepends=(
   'appmenu-gtk-module: GTK applications in the global menu bar'

@@ -6,7 +6,7 @@
 # owns them.
 pkgname=cutefish-dm
 pkgver=1.0.r8236a7e
-pkgrel=5
+pkgrel=6
 pkgdesc="Cutefish display manager"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-dm"
@@ -15,11 +15,11 @@ license=('BSD-3-Clause')
 # explicitly because cutefish-greeter.conf adds the greeter to the seat group
 # seatd creates, and the greeter's compositor can only reach DRM through it.
 depends=(
-  'cutefish-toolkit' 'cutefish-compositor' 'linux-pam' 'seatd'
-    'linux-pam',
+  'cutefish-toolkit' 'cutefish-compositor' 'pam' 'seatd'
+    'pam',
 )
 makedepends=(
-  'cmake' 'cutefish-compositor' 'cutefish-toolkit' 'git' 'ninja' 'linux-pam' 'pkgconf' 'systemd-libs'
+  'cmake' 'cutefish-compositor' 'cutefish-toolkit' 'git' 'ninja' 'pam' 'pkgconf' 'systemd-libs'
 )
 backup=('etc/pam.d/cutefish-dm' 'etc/pam.d/cutefish-dm-greeter')
 source=("git+https://github.com/cutefishos/cutefish-dm.git#commit=8236a7e72c68de4d9013330dd0223f784130732d"
