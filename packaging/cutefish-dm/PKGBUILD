@@ -6,14 +6,16 @@
 # owns them.
 pkgname=cutefish-dm
 pkgver=1.0.r8236a7e
-pkgrel=2
+pkgrel=3
 pkgdesc="Cutefish display manager"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-dm"
 license=('BSD-3-Clause')
-# The daemon links libpam, so pam is a runtime dependency too.
+# The daemon links libpam, so pam is a runtime dependency too.  seatd is listed
+# explicitly because cutefish-greeter.conf adds the greeter to the seat group
+# seatd creates, and the greeter's compositor can only reach DRM through it.
 depends=(
-  'cutefish-toolkit' 'cutefish-compositor' 'pam'
+  'cutefish-toolkit' 'cutefish-compositor' 'pam' 'seatd'
 )
 makedepends=(
   'cmake' 'cutefish-compositor' 'cutefish-toolkit' 'git' 'ninja' 'pam' 'pkgconf' 'systemd-libs'

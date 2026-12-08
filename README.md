@@ -324,6 +324,33 @@ VT 上（这也表现为"黑屏 + 光标"）。重启登录器即可回到登录
 sudo systemctl restart plasmalogin    # 或 sddm / gdm
 ```
 
+**换成 `cutefish-dm` 后黑屏**
+
+`cutefish-dm` 的登录界面不是跑在 logind 会话里的，它拿不到 seat，只能通过
+`seatd` 打开显卡。而 `seatd` 的 socket 是 `0770 root:seat`，所以 greeter 账号
+必须在 `seat` 组里：
+
+```bash
+getent group seat        # 期望末尾有 cutefish-greeter
+```
+
+没有的话说明装的是老版本（`cutefish-dm` 从 `-3` 起才把这一条写进
+`cutefish-greeter.conf`），升级后重新应用：
+
+```bash
+sudo pacman -Syu
+sudo systemd-sysusers
+getent group seat
+```
+
+另外确认 `seatd` 在跑——它是 `cutefish-dm` 的硬依赖：
+
+```bash
+systemctl is-active seatd
+```
+
+日志看 `journalctl -u cutefish-dm -n 50 -b`。
+
 **桌面能进但应用打不开**
 
 通常是 `cutefish-framework` 的 DBus 服务没起来。运行：
