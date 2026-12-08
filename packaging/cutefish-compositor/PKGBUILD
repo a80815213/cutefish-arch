@@ -1,7 +1,7 @@
 # Maintainer: cutefish-cachyos maintainers <noreply@example.com>
 pkgname=cutefish-compositor
 pkgver=1.0.r78bcbb9
-pkgrel=2
+pkgrel=3
 pkgdesc="Cutefish Wayland compositor and shell"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-compositor"
@@ -22,8 +22,19 @@ makedepends=(
 optdepends=(
   'appmenu-gtk-module: GTK applications in the global menu bar'
 )
-source=("git+https://github.com/cutefishos/cutefish-compositor.git#commit=78bcbb9c78952cd8409436240a6ffdf92978b736")
-sha256sums=('SKIP')
+source=("git+https://github.com/cutefishos/cutefish-compositor.git#commit=78bcbb9c78952cd8409436240a6ffdf92978b736"
+        "fix-drm-enumeration-fallback.patch")
+sha256sums=('SKIP'
+            '31a83c2e3b4def74ebea83e9b442e62bc8ef6e8e72bd456b3576cd73112420d1')
+
+prepare() {
+  cd "cutefish-compositor"
+  # drmGetDevices2() returns nothing for a display driver that is not on the PCI
+  # bus, and the compositor then gives up with "No DRM devices found".  Hyper-V
+  # guests hit this: hyperv_drm lives on VMBus.  Without the fallback the session
+  # starts and dies, leaving a black screen with a blinking cursor.
+  patch -Np1 -i "${srcdir}/fix-drm-enumeration-fallback.patch"
+}
 
 build() {
   cd "cutefish-compositor"

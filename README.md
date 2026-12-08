@@ -77,14 +77,20 @@ GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产
 
 ```
 [cutefish-cachyos]
-SigLevel = Never
+SigLevel = Required DatabaseOptional
 Server = https://a80815213.github.io/cutefish-cachyos
 ```
 
-> **关于 `SigLevel`**：仓库里的包已经由 CI 构建时用 GPG 签过名（每个 `.pkg.tar.zst`
-> 都有对应的 `.sig`）。但 Arch 的 `SigLevel = Never` 会跳过验证——如果你希望
-> pacman 验证签名，把 `Never` 改成 `Required`，然后按下面"导入公钥"那步操作。
-> 下面的安装命令假设 `SigLevel = Never`。
+> **关于 `SigLevel`**：仓库里每个 `.pkg.tar.zst` 都有 CI 构建时生成的 `.sig`，
+> 但数据库 `cutefish-cachyos.db` 本身**没有**签名。所以这里写
+> `Required DatabaseOptional`——包必须验签，数据库不验。
+>
+> 如果写成纯 `Required`，`pacman -Syy` 会因为数据库缺签名直接失败；
+> 写成 `Never` 则完全不验签。两者都不推荐。
+>
+> 选了 `Required DatabaseOptional` 就必须按第三步导入公钥，否则 pacman 会报
+> `signature is unknown trust`。只想快速试用、不想折腾密钥的，可以把这一行改成
+> `SigLevel = Never`。
 
 ### 第二步：刷新 pacman 数据库
 
@@ -244,7 +250,8 @@ artifact 上传。没有配 push 触发——一次全量要编 Skia 和 PDFium�
 **安装时报 `target not found`**
 
 仓库没加对。检查 `/etc/pacman.conf` 里的 `[cutefish-cachyos]` 段，
-`Server` 行的 URL 是不是 `https://a80815213.github.io/cutefish-cachyos/$arch`。
+`Server` 行的 URL 是不是 `https://a80815213.github.io/cutefish-cachyos`（结尾**不要**
+带 `/$arch`——仓库文件就放在站点根目录，加了 `$arch` 会 404）。
 然后 `sudo pacman -Syy` 刷新。
 
 **安装时报 `dependency cycle` 或 `cannot resolve dependency`**
@@ -274,6 +281,48 @@ startx /usr/bin/cutefish-compositor
 ```
 
 或者切到 `cutefish-dm`：`sudo systemctl enable cutefish-dm`。
+
+**选了 Cutefish 后黑屏，只有左上角光标在闪**
+
+先看会话日志，原因基本都在里面：
+
+```bash
+cat ~/.local/share/plasmalogin/wayland-session.log   # 或 sddm 的 wayland-session.log
+```
+
+如果末尾是这两行：
+
+```
+cutefish.drm: critical: No DRM devices found
+cutefish.session: critical: Compositor did not confirm startup
+```
+
+就是 compositor 没枚举到显卡设备。**Hyper-V 上必然如此**：`hyperv_drm` 是 VMBus
+设备，不在 PCI 总线上，`drmGetDevices2()` 对它返回 0 个设备（libdrm 未启用 udev
+时走 sysfs 扫描，描述不了这种设备）。
+
+`cutefish-compositor` 从 `-3` 起带了这个兜底——枚举为空时回落到扫描
+`/dev/dri/card*`。升级即可：
+
+```bash
+sudo pacman -Syu
+pacman -Q cutefish-compositor     # 期望 1.0.r78bcbb9-3 或更高
+```
+
+老版本可以先手动指定设备验证：
+
+```bash
+cutefish-compositor --drm-device /dev/dri/card1
+```
+
+日志里出现 `DRM device: /dev/dri/card1` 和 `KMS-commits` 就说明设备没问题了。
+
+另外，会话启动失败后登录器主进程可能还活着、但 greeter 已经退出，屏幕就停在裸
+VT 上（这也表现为"黑屏 + 光标"）。重启登录器即可回到登录界面：
+
+```bash
+sudo systemctl restart plasmalogin    # 或 sddm / gdm
+```
 
 **桌面能进但应用打不开**
 
@@ -390,7 +439,11 @@ sudo pacman-key --lsign-key CDB6BB70B885854F
 - [x] 全量构建跑通：24 个包全部构建成功，12 项验证检查通过（2026-12-05）
 - [x] 缓存持久化：构建缓存命中后二次构建从 ~50 分钟降至 ~53 秒
 - [x] 发布到 GitHub Pages：`https://a80815213.github.io/cutefish-cachyos/`
-- [x] GPG 签名：密钥已生成，makepkg 包签名 + repo-add 数据库签名均已配置
+- [x] GPG 签名：密钥已生成，26 个包全部有 `.sig`，公钥发布在站点根目录 `cutefish-key.asc`
+- [ ] 数据库签名：`cutefish-cachyos.db` 目前没有 `.db.sig`，所以 `SigLevel` 只能写
+      `Required DatabaseOptional`。要支持纯 `Required` 需要让 CI 额外生成数据库签名
+- [x] Hyper-V / VMBus 兼容：`hyperv_drm` 不在 PCI 总线上，`drmGetDevices2()` 返回 0 个设备，
+      `cutefish-compositor` 从 `-3` 起在枚举为空时回落扫描 `/dev/dri/card*`
 - [x] `cutefish-computer-use`（Rust MCP server）已打包
 - [x] `cutefish-installer`（系统安装器）已打包
 - [ ] `cutefish-webkit` 尚未打包：完整 WebKit 移植需 13 CPU 小时构建，不适合 CI，待后续处理

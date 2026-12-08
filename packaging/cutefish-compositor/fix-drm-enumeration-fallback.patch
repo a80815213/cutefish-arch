@@ -1,0 +1,113 @@
+diff --git a/src/backend/drm/drm_backend.cpp b/src/backend/drm/drm_backend.cpp
+index 8f321eb..987e7a5 100644
+--- a/src/backend/drm/drm_backend.cpp
++++ b/src/backend/drm/drm_backend.cpp
+@@ -153,6 +153,14 @@ bool DrmBackend::open(const std::string &devicePath)
+                 candidates.push_back(devices[i]->nodes[DRM_NODE_PRIMARY]);
+         }
+         drmFreeDevices(devices, count);
++
++        // libdrm describes nothing at all for a driver that is not on the PCI
++        // bus when it was built without udev support.  Hyper-V's hyperv_drm is
++        // one: it lives on VMBus, drmGetDevices2() returns zero, and the guest
++        // would come up with no compositor.  Fall back to the nodes the kernel
++        // did export and let the usual checks below reject unusable ones.
++        if (candidates.empty())
++            candidates = scanDrmNodes("/dev/dri");
+     }
+ 
+     if (candidates.empty()) {
+diff --git a/src/backend/drm/drm_selection.cpp b/src/backend/drm/drm_selection.cpp
+index 41e9990..c68683c 100644
+--- a/src/backend/drm/drm_selection.cpp
++++ b/src/backend/drm/drm_selection.cpp
+@@ -5,6 +5,9 @@
+ #include "backend/drm/drm_selection.h"
+ 
+ #include <algorithm>
++#include <filesystem>
++#include <string>
++#include <system_error>
+ #include <utility>
+ 
+ #include <xf86drm.h>
+@@ -45,6 +48,21 @@ std::vector<std::string> orderDisplayDevices(const std::vector<DrmDeviceCandidat
+     return paths;
+ }
+ 
++std::vector<std::string> scanDrmNodes(const std::string& directory)
++{
++    // The kernel hands out card numbers sequentially from zero, so probing a
++    // bounded range keeps the result in numeric order — card2 before card10,
++    // which a directory listing would not guarantee.
++    std::vector<std::string> nodes;
++    for (int index = 0; index < 64; ++index) {
++        const std::string path = directory + "/card" + std::to_string(index);
++        std::error_code error;
++        if (std::filesystem::exists(path, error))
++            nodes.push_back(path);
++    }
++    return nodes;
++}
++
+ std::optional<drmModeModeInfo> selectMode(const drmModeModeInfo* modes, int count)
+ {
+     if (!modes || count <= 0)
+diff --git a/src/backend/drm/drm_selection.h b/src/backend/drm/drm_selection.h
+index a514ad2..061297b 100644
+--- a/src/backend/drm/drm_selection.h
++++ b/src/backend/drm/drm_selection.h
+@@ -53,6 +53,12 @@ struct DrmDeviceCandidate {
+ // The boot display first, then the preferred drivers, then enumeration order.
+ std::vector<std::string> orderDisplayDevices(const std::vector<DrmDeviceCandidate>& candidates);
+ 
++// Primary nodes under `directory`, in numeric order, for when libdrm's own
++// enumeration reports no device at all.  That happens for display drivers that
++// are not on the PCI bus — Hyper-V's hyperv_drm lives on VMBus — when libdrm is
++// built without udev support and cannot describe the device.
++std::vector<std::string> scanDrmNodes(const std::string& directory);
++
+ double refreshRate(const drmModeModeInfo& mode);
+ 
+ std::string connectorName(uint32_t type, uint32_t typeId);
+diff --git a/tests/drm_selection_test.cpp b/tests/drm_selection_test.cpp
+index 6716e8f..2d67d82 100644
+--- a/tests/drm_selection_test.cpp
++++ b/tests/drm_selection_test.cpp
+@@ -5,6 +5,7 @@
+ #include <gtest/gtest.h>
+ 
+ #include "backend/drm/drm_selection.h"
++#include "temporary_directory.h"
+ 
+ using namespace cutefish::backend;
+ 
+@@ -205,3 +206,28 @@ TEST(DrmSelection, NamesConnectors)
+     EXPECT_EQ(connectorName(DRM_MODE_CONNECTOR_VIRTUAL, 1), std::string("Virtual-1"));
+     EXPECT_EQ(connectorName(DRM_MODE_CONNECTOR_HDMIA, 2), std::string("HDMI-A-2"));
+ }
++
++TEST(DrmSelection, ScanDrmNodesReturnsCardNodesInNumericOrder)
++{
++    // card10 sorts before card2 lexicographically, which would pick the wrong
++    // device; the scan has to order by number.
++    cutefish::test::TemporaryDirectory directory;
++    ASSERT_TRUE(directory.write("card0/dev", ""));
++    ASSERT_TRUE(directory.write("card2/dev", ""));
++    ASSERT_TRUE(directory.write("card10/dev", ""));
++    // Render nodes and other entries must not be offered as a scanout device.
++    ASSERT_TRUE(directory.write("renderD128/dev", ""));
++    ASSERT_TRUE(directory.write("by-path/link", ""));
++
++    const auto nodes = scanDrmNodes(directory.path());
++    ASSERT_EQ(nodes.size(), 3u);
++    EXPECT_EQ(nodes[0], directory.path() + "/card0");
++    EXPECT_EQ(nodes[1], directory.path() + "/card2");
++    EXPECT_EQ(nodes[2], directory.path() + "/card10");
++}
++
++TEST(DrmSelection, ScanDrmNodesOfAnEmptyDirectoryIsEmpty)
++{
++    cutefish::test::TemporaryDirectory directory;
++    EXPECT_TRUE(scanDrmNodes(directory.path()).empty());
++}
