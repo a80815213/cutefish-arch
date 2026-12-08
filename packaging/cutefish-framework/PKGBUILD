@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-framework
 pkgver=1.0.ra8890fd
-pkgrel=3
+pkgrel=4
 pkgdesc="CutefishOS framework: system services shared by the desktop"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-framework"
@@ -9,6 +9,7 @@ license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'bluez' 'gnome-keyring' 'networkmanager' 'libpipewire' 'pipewire-pulse'
   'upower' 'wireplumber'
+  'fontconfig' 'freetype2' 'harfbuzz' 'icu' 'libpng' 'zlib'
 )
 makedepends=(
   'abseil-cpp' 'cmake' 'cutefish-toolkit' 'ffmpeg' 'fontconfig' 'freetype2' 'git' 'harfbuzz'

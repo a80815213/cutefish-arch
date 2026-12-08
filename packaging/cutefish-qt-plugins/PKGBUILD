@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-qt-plugins
 pkgver=1.0.r8d79992
-pkgrel=3
+pkgrel=4
 pkgdesc="Qt 6 platform theme plugin that gives Qt applications the Cutefish look"
 arch=('x86_64')
 url="https://github.com/cutefishos/qt-plugins"
@@ -12,6 +12,8 @@ depends=(
   # start, so the runtime dependencies are declared here.
   'qt6-base'
   'qt6-declarative'
+  'cairo'
+  'glib2'
   'librsvg'
   'libheif'
   'libjxl'
