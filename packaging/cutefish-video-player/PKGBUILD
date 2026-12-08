@@ -8,7 +8,7 @@ url="https://github.com/cutefishos/video-player"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'mpv'
-    'icu',
+    'icu'
 )
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'icu' 'ninja' 'pkgconf'

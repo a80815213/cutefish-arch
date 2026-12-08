@@ -9,7 +9,7 @@ license=('GPL')
 depends=(
   'cutefish-toolkit'
   'cutefish-core'
-    'icu',
+    'icu'
 )
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'ninja' 'pkgconf'

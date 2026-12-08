@@ -8,7 +8,7 @@ url="https://github.com/cutefishos/preview"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'cutefish-framework'
-    'libpng',
+    'libpng'
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'gettext' 'git' 'libpng' 'ninja' 'pkgconf'

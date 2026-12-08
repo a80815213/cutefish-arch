@@ -9,11 +9,11 @@ license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'accountsservice' 'acl' 'polkit'
   'gsettings-desktop-schemas' 'packagekit'
-    'fontconfig',
-  'icu',
-  'libpipewire',
-  'mesa',
-  'wayland',
+    'fontconfig'
+  'icu'
+  'libpipewire'
+  'mesa'
+  'wayland'
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'ffmpeg' 'fontconfig' 'git' 'icu' 'libdrm'

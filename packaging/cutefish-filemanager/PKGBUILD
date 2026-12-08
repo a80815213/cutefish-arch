@@ -10,9 +10,9 @@ license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'udisks2' 'fuse3'
   'lzfse' 'libarchive' 'libzip' 'bzip2' 'xz'
-    'icu',
-  'systemd-libs',
-  'zlib',
+    'icu'
+  'systemd-libs'
+  'zlib'
 )
 makedepends=(
   'bzip2' 'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fuse3' 'git' 'icu' 'libarchive'

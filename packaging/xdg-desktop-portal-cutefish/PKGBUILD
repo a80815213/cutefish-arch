@@ -9,8 +9,8 @@ license=('BSD-3-Clause')
 # Screen capture talks to DRM and the GPU directly.
 depends=(
   'cutefish-toolkit' 'xdg-desktop-portal' 'libdrm' 'mesa' 'libpipewire'
-    'libpipewire',
-  'wayland',
+    'libpipewire'
+  'wayland'
 )
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'libdrm' 'libpipewire' 'mesa' 'ninja' 'pkgconf'

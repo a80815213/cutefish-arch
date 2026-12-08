@@ -8,8 +8,8 @@ url="https://github.com/cutefishos/clock"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'tzdata'
-    'icu',
-  'libpipewire',
+    'icu'
+  'libpipewire'
 )
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'icu' 'libpipewire' 'ninja' 'pkgconf'

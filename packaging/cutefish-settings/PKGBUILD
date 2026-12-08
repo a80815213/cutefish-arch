@@ -8,10 +8,10 @@ url="https://github.com/cutefishos/settings"
 license=('BSD-3-Clause')
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'cutefish-wallpapers' 'power-profiles-daemon'
-    'expat',
-  'fontconfig',
-  'icu',
-  'libxkbcommon',
+    'expat'
+  'fontconfig'
+  'icu'
+  'libxkbcommon'
 )
 makedepends=(
   'cmake' 'cutefish-framework' 'cutefish-toolkit' 'cutefish-wallpapers' 'expat' 'fontconfig'

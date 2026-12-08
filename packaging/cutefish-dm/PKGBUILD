@@ -16,7 +16,7 @@ license=('BSD-3-Clause')
 # seatd creates, and the greeter's compositor can only reach DRM through it.
 depends=(
   'cutefish-toolkit' 'cutefish-compositor' 'pam' 'seatd'
-    'pam',
+    'pam'
 )
 makedepends=(
   'cmake' 'cutefish-compositor' 'cutefish-toolkit' 'git' 'ninja' 'pam' 'pkgconf' 'systemd-libs'

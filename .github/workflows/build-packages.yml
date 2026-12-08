@@ -75,6 +75,7 @@ jobs:
           WANTED: ${{ inputs.packages }}
           GPG_KEYID: ${{ env.GPG_KEYID }}
         run: |
+          set -o pipefail
           mkdir -p out
           # Write GPG key to file for container access
           if [ -n "$CUTFISH_GPG_KEY_B64" ]; then

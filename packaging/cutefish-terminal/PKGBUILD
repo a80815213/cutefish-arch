@@ -8,7 +8,7 @@ url="https://github.com/cutefishos/terminal"
 license=('MIT')
 depends=(
   'cutefish-toolkit'
-    'libxkbcommon',
+    'libxkbcommon'
 )
 makedepends=(
   'cmake' 'cutefish-ghostty-vt' 'cutefish-toolkit' 'git' 'libxkbcommon' 'ninja' 'pcre2'
