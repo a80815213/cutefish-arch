@@ -1,0 +1,31 @@
+# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+#
+# A bootstrap package, not the desktop itself. It carries the repository's
+# signing key and, on install, writes the [cutefish-cachyos] section into
+# /etc/pacman.conf. After that `pacman -S cutefish-desktop` just works, with
+# no repository editing and no pacman-key commands from the user.
+#
+# This is the same shape as archlinuxcn-keyring and chaotic-keyring: one
+# arch=any package from the AUR, then everything else is an ordinary binary
+# install. Building the desktop from source would mean compiling Skia and
+# PDFium on the user's machine, which is an hour of CPU for no reason when
+# the packages already exist.
+pkgname=cutefish-cachyos-repo
+pkgver=1
+pkgrel=1
+pkgdesc="Configure the cutefish-cachyos pacman repository (signing key and repo entry)"
+arch=('any')
+url="https://github.com/a80815213/cutefish-cachyos"
+license=('MIT')
+depends=('pacman')
+install=cutefish-cachyos-repo.install
+# The key is served from the repository root. Its content only changes if the
+# signing key is ever rotated; when that happens pkgver and this checksum move
+# together.
+source=("cutefish-key.asc::https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc")
+sha256sums=('85e849c351dbf53476075d0076864e1789732212ef5af9d2bd2344bb047cc3ee')
+
+package() {
+  install -Dm644 "$srcdir/cutefish-key.asc" \
+    "$pkgdir/usr/share/cutefish-cachyos/cutefish-key.asc"
+}
