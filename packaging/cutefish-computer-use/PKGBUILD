@@ -6,7 +6,7 @@ pkgdesc="MCP server that lets agent apps see and use the Cutefish desktop"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-computer-use"
 license=('BSD')
-depends=(  'cutefish-compositor',
+depends=(  'cutefish-compositor'
 )
 makedepends=('rust' 'cargo')
 source=("git+https://github.com/cutefishos/cutefish-computer-use.git#commit=785bf14844d4e9e7b816f6a8bd29949a0b3b3e7b")
