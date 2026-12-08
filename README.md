@@ -1,16 +1,17 @@
-# cutefish-cachyos
+# cutefish-arch
 
-Cutefish 桌面环境移植到 **CachyOS / Arch Linux** 的打包仓库。
+Cutefish 桌面环境移植到 **Arch Linux** 的打包仓库。
 
-目标很简单：让一个已经在跑 CachyOS 的人，加一个仓库、`pacman -S cutefish-desktop`，
-重启后就能在登录界面选到 Cutefish。不需要重装系统，不需要 ISO。
+目标很简单：让一个已经在跑 Arch Linux（或 CachyOS、Manjaro、Garuda 等衍生版）的人，
+加一个仓库、`pacman -S cutefish-desktop`，重启后就能在登录界面选到 Cutefish。
+不需要重装系统，不需要 ISO。
 
-这与 [`a80815213/cutefish-arch`](https://github.com/a80815213/cutefish-arch) 的分工：
+这与 [`a80815213/cutefish-iso`](https://github.com/a80815213/cutefish-iso) 的分工：
 
 | 仓库 | 负责什么 |
 |---|---|
-| `cutefish-cachyos`（本仓库） | 把 Cutefish 编成 pacman 包，发布成仓库 |
-| `cutefish-arch` | 用 archiso 把「CachyOS 基础 + 本仓库」烧成可安装 ISO |
+| `cutefish-arch`（本仓库） | 把 Cutefish 编成 pacman 包，发布成仓库 |
+| `cutefish-iso` | 用 archiso 把「Arch Linux 基础 + 本仓库」烧成可安装 ISO |
 
 有了本仓库，ISO 那边就可以把「从 Beta1 ISO 里提取预编译二进制」那套移植手法整段删掉，
 `packages.x86_64` 里只写 `cutefish-desktop` 一行。
@@ -66,13 +67,13 @@ GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产
 
 | 方式 | 命令 | 适合 |
 |---|---|---|
-| **AUR 引导包** | `yay -S cutefish-cachyos-repo`<br>然后 `sudo pacman -Syy && sudo pacman -S cutefish-desktop` | 习惯 Arch 流程的人；包可被 `yay` 搜索、可 `pacman -Q` 管理 |
-| **一键脚本** | `curl -fsSL https://a80815213.github.io/cutefish-cachyos/install.sh \| sudo bash` | 一条命令搞定，不需要 AUR |
+| **AUR 引导包** | `yay -S cutefish-arch-repo`<br>然后 `sudo pacman -Syy && sudo pacman -S cutefish-desktop` | 习惯 Arch 流程的人；包可被 `yay` 搜索、可 `pacman -Q` 管理 |
+| **一键脚本** | `curl -fsSL https://a80815213.github.io/cutefish-arch/install.sh \| sudo bash` | 一条命令搞定，不需要 AUR |
 | **手动配置** | 见下一节 | 需要完全可控，或写进自动化部署 |
 
 三条路装的是同一批预编译包——**都不会在本地编译 Skia 和 PDFium**，下载约 300 MB。
 
-AUR 引导包只做一件事：把签名公钥导入 pacman 的 keyring、把 `[cutefish-cachyos]`
+AUR 引导包只做一件事：把签名公钥导入 pacman 的 keyring、把 `[cutefish-arch]`
 段写进 `/etc/pacman.conf`。桌面本体仍然来自本仓库的二进制包。这也是
 `archlinuxcn-keyring`、`chaotic-keyring` 用的模式，详见 [`aur/README.md`](aur/README.md)。
 
@@ -80,7 +81,7 @@ AUR 引导包只做一件事：把签名公钥导入 pacman 的 keyring、把 `[
 
 ### 前提
 
-- **操作系统**：CachyOS 或任意 Arch Linux 衍生版（Manjaro、Garuda 等均可）
+- **操作系统**：Arch Linux 或任意衍生版（CachyOS、Manjaro、Garuda 等均可）
 - **架构**：x86_64（v3/v4 CPU 通用，baseline 编译，所有 x86_64 机器都能装）
 - **磁盘空间**：安装后约 2–3 GB；安装过程需要约 5 GB 临时空间
 - **网络**：能访问 GitHub Pages（`a80815213.github.io`）
@@ -92,13 +93,13 @@ AUR 引导包只做一件事：把签名公钥导入 pacman 的 keyring、把 `[
 编辑 `/etc/pacman.conf`，在文件末尾追加：
 
 ```
-[cutefish-cachyos]
+[cutefish-arch]
 SigLevel = Required DatabaseOptional
-Server = https://a80815213.github.io/cutefish-cachyos
+Server = https://a80815213.github.io/cutefish-arch
 ```
 
 > **关于 `SigLevel`**：仓库里每个 `.pkg.tar.zst` 都有 CI 构建时生成的 `.sig`，
-> 但数据库 `cutefish-cachyos.db` 本身**没有**签名。所以这里写
+> 但数据库 `cutefish-arch.db` 本身**没有**签名。所以这里写
 > `Required DatabaseOptional`——包必须验签，数据库不验。
 >
 > 如果写成纯 `Required`，`pacman -Syy` 会因为数据库缺签名直接失败；
@@ -125,7 +126,7 @@ sudo pacman -Syy
 下载后本地导入并标记为信任：
 
 ```bash
-curl -O https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc
+curl -O https://a80815213.github.io/cutefish-arch/cutefish-key.asc
 sudo pacman-key --add cutefish-key.asc
 sudo pacman-key --lsign-key CDB6BB70B885854F
 ```
@@ -236,7 +237,7 @@ sudo pacman -Rns cutefish-desktop cutefish-compositor cutefish-core \
   cutefish-toolkit cutefish-framework cutefish-qt-plugins
 ```
 
-然后从 `/etc/pacman.conf` 删掉 `[cutefish-cachyos]` 段。
+然后从 `/etc/pacman.conf` 删掉 `[cutefish-arch]` 段。
 
 ### 从源码构建（开发者）
 
@@ -265,8 +266,8 @@ artifact 上传。没有配 push 触发——一次全量要编 Skia 和 PDFium�
 
 **安装时报 `target not found`**
 
-仓库没加对。检查 `/etc/pacman.conf` 里的 `[cutefish-cachyos]` 段，
-`Server` 行的 URL 是不是 `https://a80815213.github.io/cutefish-cachyos`（结尾**不要**
+仓库没加对。检查 `/etc/pacman.conf` 里的 `[cutefish-arch]` 段，
+`Server` 行的 URL 是不是 `https://a80815213.github.io/cutefish-arch`（结尾**不要**
 带 `/$arch`——仓库文件就放在站点根目录，加了 `$arch` 会 404）。
 然后 `sudo pacman -Syy` 刷新。
 
@@ -452,14 +453,14 @@ GPG 主密钥 `CDB6BB70B885854F`（指纹 `95598D70F85BB291B38A8F5FCDB6BB70B8858
 **不在任何 keyserver 上**，所以要本地导入：
 
 ```bash
-curl -O https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc
+curl -O https://a80815213.github.io/cutefish-arch/cutefish-key.asc
 sudo pacman-key --add cutefish-key.asc
 sudo pacman-key --lsign-key CDB6BB70B885854F
 ```
 
 ## 几个刻意的选择
 
-**为什么不用 `-march=native`。** CachyOS 的 `makepkg.conf` 默认优化到 v3/v4，这样打出来的包
+**为什么不用 `-march=native`。** CachyOS 等衍生版的 `makepkg.conf` 默认优化到 v3/v4，这样打出来的包
 `arch` 是 `x86_64_v3`，老机器直接 `package architecture is not valid`。桌面环境对指令集不敏感，
 所以这里一律 baseline（`archlinux:latest` 容器的默认 `-march=x86-64`），一份包所有 x86_64 都能装。
 
@@ -481,9 +482,9 @@ sudo pacman-key --lsign-key CDB6BB70B885854F
 - [x] 流水线跑通：`lzfse`、`cutefish-icon-theme`、`cutefish-wallpapers`、`cutefish-plymouth-theme` 四个包在 CI 容器里构建成功（2026-12-04）
 - [x] 全量构建跑通：24 个包全部构建成功，12 项验证检查通过（2026-12-05）
 - [x] 缓存持久化：构建缓存命中后二次构建从 ~50 分钟降至 ~53 秒
-- [x] 发布到 GitHub Pages：`https://a80815213.github.io/cutefish-cachyos/`
+- [x] 发布到 GitHub Pages：`https://a80815213.github.io/cutefish-arch/`
 - [x] GPG 签名：密钥已生成，26 个包全部有 `.sig`，公钥发布在站点根目录 `cutefish-key.asc`
-- [ ] 数据库签名：`cutefish-cachyos.db` 目前没有 `.db.sig`，所以 `SigLevel` 只能写
+- [ ] 数据库签名：`cutefish-arch.db` 目前没有 `.db.sig`，所以 `SigLevel` 只能写
       `Required DatabaseOptional`。要支持纯 `Required` 需要让 CI 额外生成数据库签名
 - [x] Hyper-V / VMBus 兼容：`hyperv_drm` 不在 PCI 总线上，`drmGetDevices2()` 返回 0 个设备，
       `cutefish-compositor` 从 `-3` 起在枚举为空时回落扫描 `/dev/dri/card*`
@@ -492,10 +493,10 @@ sudo pacman-key --lsign-key CDB6BB70B885854F
 - [ ] `cutefish-webkit` 尚未打包：完整 WebKit 移植需 13 CPU 小时构建，不适合 CI，待后续处理
 - [x] `cutefish-arch` 仓库已创建，ISO 构建改用本仓库的 pacman 包，删掉二进制移植步骤
 - [x] 每次上游提交自动 bump pin 的脚本：`bump-pins.yml` 工作流每日检查上游仓库，自动更新 PKGBUILD 中的 commit pin
-- [x] AUR 引导包 `cutefish-cachyos-repo`：虚拟机端到端验证通过——清空仓库段和公钥后
+- [x] AUR 引导包 `cutefish-arch-repo`：虚拟机端到端验证通过——清空仓库段和公钥后
       安装该包，`pacman.conf` 段、公钥完全信任、`pacman -Syy`、`SigLevel=Required` 下验签、
       重复安装幂等，全部正常
-- [ ] AUR 正式发布：`aur/cutefish-cachyos-repo` 已就绪，需要 AUR 账号 `git push`，
+- [ ] AUR 正式发布：`aur/cutefish-arch-repo` 已就绪，需要 AUR 账号 `git push`，
       步骤见 [`aur/README.md`](aur/README.md)
 
 ## 许可

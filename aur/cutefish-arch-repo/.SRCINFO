@@ -1,0 +1,13 @@
+pkgbase = cutefish-arch-repo
+	pkgdesc = Configure the cutefish-arch pacman repository (signing key and repo entry)
+	pkgver = 1
+	pkgrel = 1
+	url = https://github.com/a80815213/cutefish-arch
+	arch = any
+	license = MIT
+	depends = pacman
+	install = cutefish-arch-repo.install
+	source = cutefish-key.gpg::https://a80815213.github.io/cutefish-arch/cutefish-key.asc
+	sha256sums = 08376123f3a1d6a66ecb8f6424a8957a7729d6a6c9026a53c48942511577ccd8
+
+pkgname = cutefish-arch-repo

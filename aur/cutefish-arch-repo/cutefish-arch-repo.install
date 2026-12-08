@@ -3,9 +3,9 @@
 # finishes, so a nested pacman would wait on its own lock forever.
 
 _key_id='CDB6BB70B885854F'
-_key_file='/usr/share/cutefish-cachyos/cutefish-key.asc'
-_repo_name='cutefish-cachyos'
-_repo_url='https://a80815213.github.io/cutefish-cachyos'
+_key_file='/usr/share/cutefish-arch/cutefish-key.asc'
+_repo_name='cutefish-arch'
+_repo_url='https://a80815213.github.io/cutefish-arch'
 
 _trust_key() {
     [[ -f $_key_file ]] || return 1
@@ -26,8 +26,8 @@ _add_repo() {
     grep -qxF "[$_repo_name]" /etc/pacman.conf && return 0
     # One backup, taken the first time only. Overwriting it on every upgrade
     # would eventually replace the pristine file with an already-edited one.
-    [[ -f /etc/pacman.conf.cutefish-cachyos.bak ]] || \
-        cp -a /etc/pacman.conf /etc/pacman.conf.cutefish-cachyos.bak
+    [[ -f /etc/pacman.conf.cutefish-arch.bak ]] || \
+        cp -a /etc/pacman.conf /etc/pacman.conf.cutefish-arch.bak
     printf '\n[%s]\nSigLevel = %s\nServer = %s\n' \
         "$_repo_name" "$sig" "$_repo_url" >> /etc/pacman.conf
 }
@@ -35,7 +35,7 @@ _add_repo() {
 _notice() {
     cat <<'EOF'
 
-  The cutefish-cachyos repository is configured and its signing key is
+  The cutefish-arch repository is configured and its signing key is
   imported. Install the desktop with:
 
       sudo pacman -Syy && sudo pacman -S cutefish-desktop
@@ -45,7 +45,7 @@ _notice() {
   your current display manager keeps working — Cutefish appears as an extra
   session in its menu.
 
-  To drop the repository later, delete the [cutefish-cachyos] section from
+  To drop the repository later, delete the [cutefish-arch] section from
   /etc/pacman.conf and run:
       sudo pacman-key --delete CDB6BB70B885854F
 

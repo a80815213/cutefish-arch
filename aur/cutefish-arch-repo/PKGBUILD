@@ -1,7 +1,7 @@
-# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+# Maintainer: cutefish-arch maintainers <noreply@example.com>
 #
 # A bootstrap package, not the desktop itself. It carries the repository's
-# signing key and, on install, writes the [cutefish-cachyos] section into
+# signing key and, on install, writes the [cutefish-arch] section into
 # /etc/pacman.conf. After that `pacman -S cutefish-desktop` just works, with
 # no repository editing and no pacman-key commands from the user.
 #
@@ -10,15 +10,15 @@
 # install. Building the desktop from source would mean compiling Skia and
 # PDFium on the user's machine, which is an hour of CPU for no reason when
 # the packages already exist.
-pkgname=cutefish-cachyos-repo
+pkgname=cutefish-arch-repo
 pkgver=1
 pkgrel=1
-pkgdesc="Configure the cutefish-cachyos pacman repository (signing key and repo entry)"
+pkgdesc="Configure the cutefish-arch pacman repository (signing key and repo entry)"
 arch=('any')
-url="https://github.com/a80815213/cutefish-cachyos"
+url="https://github.com/a80815213/cutefish-arch"
 license=('MIT')
 depends=('pacman')
-install=cutefish-cachyos-repo.install
+install=cutefish-arch-repo.install
 # The key is served from the repository root. Its content only changes if the
 # signing key is ever rotated; when that happens pkgver and this checksum move
 # together.
@@ -28,7 +28,7 @@ install=cutefish-cachyos-repo.install
 # matching file with it. This file *is* the public key, not a signature, so
 # that check fails with "one or more PGP signatures could not be verified".
 # A .gpg name sidesteps the check; gpg still reads the ASCII-armoured content.
-source=("cutefish-key.gpg::https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc")
+source=("cutefish-key.gpg::https://a80815213.github.io/cutefish-arch/cutefish-key.asc")
 # Hash of the file as served (LF line endings). It is the same object CI
 # publishes from ci/cutefish-key.asc; .gitattributes marks *.asc as binary so
 # a Windows checkout cannot rewrite the line endings and change this value.
@@ -36,5 +36,5 @@ sha256sums=('08376123f3a1d6a66ecb8f6424a8957a7729d6a6c9026a53c48942511577ccd8')
 
 package() {
   install -Dm644 "$srcdir/cutefish-key.gpg" \
-    "$pkgdir/usr/share/cutefish-cachyos/cutefish-key.asc"
+    "$pkgdir/usr/share/cutefish-arch/cutefish-key.asc"
 }

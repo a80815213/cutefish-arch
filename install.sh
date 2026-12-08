@@ -1,10 +1,10 @@
 #!/bin/bash
 # Cutefish desktop for Arch-based systems — one-shot installer.
 #
-#   curl -fsSL https://a80815213.github.io/cutefish-cachyos/install.sh | sudo bash
+#   curl -fsSL https://a80815213.github.io/cutefish-arch/install.sh | sudo bash
 #
 # What it does, in order:
-#   1. adds the [cutefish-cachyos] repository to /etc/pacman.conf
+#   1. adds the [cutefish-arch] repository to /etc/pacman.conf
 #   2. imports the repository signing key and marks it locally trusted
 #   3. refreshes the pacman databases
 #   4. installs cutefish-desktop (plus the Inter font the desktop is drawn for)
@@ -16,8 +16,8 @@
 
 set -euo pipefail
 
-REPO_NAME='cutefish-cachyos'
-REPO_URL='https://a80815213.github.io/cutefish-cachyos'
+REPO_NAME='cutefish-arch'
+REPO_URL='https://a80815213.github.io/cutefish-arch'
 KEY_URL="$REPO_URL/cutefish-key.asc"
 KEY_ID='CDB6BB70B885854F'
 PACMAN_CONF='/etc/pacman.conf'
@@ -46,7 +46,7 @@ fi
 
 # ------------------------------------------------------------------ 1. the repo
 
-# Prints the file with any previous [cutefish-cachyos] block removed, so the
+# Prints the file with any previous [cutefish-arch] block removed, so the
 # section can be rewritten in place instead of piling up duplicates.
 strip_repo_block() {
     awk -v name="[$REPO_NAME]" '

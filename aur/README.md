@@ -26,11 +26,11 @@
 ## 用户视角
 
 ```bash
-yay -S cutefish-cachyos-repo      # 几秒，无编译
+yay -S cutefish-arch-repo      # 几秒，无编译
 sudo pacman -Syy && sudo pacman -S cutefish-desktop
 ```
 
-第一条装完，`[cutefish-cachyos]` 段已写入 `/etc/pacman.conf`、公钥已导入并本地
+第一条装完，`[cutefish-arch]` 段已写入 `/etc/pacman.conf`、公钥已导入并本地
 签名；第二条是普通的二进制安装，约 300 MB。
 
 ## 发布（维护者一次性操作）
@@ -66,23 +66,23 @@ sudo pacman -Syy && sudo pacman -S cutefish-desktop
 AUR 的仓库是**首次 push 时自动创建**的，不需要在网页上点"新建"。
 
 ```bash
-cd aur/cutefish-cachyos-repo
+cd aur/cutefish-arch-repo
 git init -b master
-git remote add aur ssh://aur@aur.archlinux.org/cutefish-cachyos-repo.git
-git add PKGBUILD cutefish-cachyos-repo.install .SRCINFO
-git commit -m "Initial import: cutefish-cachyos repository bootstrap"
+git remote add aur ssh://aur@aur.archlinux.org/cutefish-arch-repo.git
+git add PKGBUILD cutefish-arch-repo.install .SRCINFO
+git commit -m "Initial import: cutefish-arch repository bootstrap"
 git push aur master
 ```
 
-推送成功后，<https://aur.archlinux.org/packages/cutefish-cachyos-repo> 即可访问，
-`yay -S cutefish-cachyos-repo` 生效。
+推送成功后，<https://aur.archlinux.org/packages/cutefish-arch-repo> 即可访问，
+`yay -S cutefish-arch-repo` 生效。
 
 ### 3. 后续升级
 
 改了 `PKGBUILD` 之后必须重新生成 `.SRCINFO`，否则 AUR 页面和 `yay` 看到的是旧元数据：
 
 ```bash
-cd aur/cutefish-cachyos-repo
+cd aur/cutefish-arch-repo
 makepkg --printsrcinfo > .SRCINFO
 git add PKGBUILD .SRCINFO
 git commit -m "bump pkgver"
@@ -109,7 +109,7 @@ git push aur master
 发布前本地检查：
 
 ```bash
-cd aur/cutefish-cachyos-repo
+cd aur/cutefish-arch-repo
 namcap PKGBUILD                      # 依赖和路径检查
 makepkg --printsrcinfo | diff - .SRCINFO   # 确认 .SRCINFO 是最新的
 ```

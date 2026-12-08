@@ -1,10 +1,10 @@
-# Maintainer: cutefish-cachyos maintainers <noreply@example.com>
+# Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-desktop
 pkgver=1.0
 pkgrel=1
 pkgdesc="Cutefish desktop environment for CachyOS and Arch Linux (metapackage)"
 arch=('any')
-url="https://github.com/a80815213/cutefish-cachyos"
+url="https://github.com/a80815213/cutefish-arch"
 license=('GPL-3.0-or-later')
 depends=(
   'cutefish-toolkit' 'cutefish-framework' 'cutefish-core' 'cutefish-compositor' 'cutefish-dm'
