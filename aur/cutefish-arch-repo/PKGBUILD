@@ -12,7 +12,7 @@
 # the packages already exist.
 pkgname=cutefish-arch-repo
 pkgver=1
-pkgrel=1
+pkgrel=2
 pkgdesc="Configure the cutefish-arch pacman repository (signing key and repo entry)"
 arch=('any')
 url="https://github.com/a80815213/cutefish-arch"
@@ -32,7 +32,7 @@ source=("cutefish-key.gpg::https://a80815213.github.io/cutefish-arch/cutefish-ke
 # Hash of the file as served (LF line endings). It is the same object CI
 # publishes from ci/cutefish-key.asc; .gitattributes marks *.asc as binary so
 # a Windows checkout cannot rewrite the line endings and change this value.
-sha256sums=('08376123f3a1d6a66ecb8f6424a8957a7729d6a6c9026a53c48942511577ccd8')
+sha256sums=('f82625eec417aac08d31e771fb976ce2aeb07b8b582cb41b6545072c2a600286')
 
 package() {
   install -Dm644 "$srcdir/cutefish-key.gpg" \

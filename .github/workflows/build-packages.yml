@@ -155,10 +155,10 @@ jobs:
                  border-radius:6px;text-decoration:none;font-weight:600}
           </style>
           <h1>cutefish-arch</h1>
-          <p class="sub">Cutefish 桌面环境的 CachyOS / Arch Linux pacman 仓库</p>
+          <p class="sub">Cutefish 桌面环境的 Arch Linux pacman 仓库</p>
 
           <h2>一键安装</h2>
-          <p>在 <strong>CachyOS / Arch Linux</strong> 上执行一行命令即可：</p>
+          <p>在 <strong>Arch Linux</strong>（及其衍生版）上执行一行命令即可：</p>
           <div class="cmd"><code>curl -fsSL https://a80815213.github.io/cutefish-arch/install.sh | sudo bash</code></div>
           <p>脚本会自动：添加仓库 → 导入签名公钥 → 刷新数据库 → 安装
           <code>cutefish-desktop</code> → 启用 <code>seatd</code> →

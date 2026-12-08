@@ -6,6 +6,9 @@ _key_id='CDB6BB70B885854F'
 _key_file='/usr/share/cutefish-arch/cutefish-key.asc'
 _repo_name='cutefish-arch'
 _repo_url='https://a80815213.github.io/cutefish-arch'
+# Repository names used by earlier revisions. Their sections point at dead
+# URLs and make every `pacman -Syy` fail, so they are removed on sight.
+_legacy_repos='cutefish-cachyos'
 
 _trust_key() {
     [[ -f $_key_file ]] || return 1
@@ -21,9 +24,40 @@ _trust_key() {
     pacman-key --lsign-key "$_key_id" &>/dev/null || return 1
 }
 
+_drop_legacy_repos() {
+    local name tmp
+    for name in $_legacy_repos; do
+        grep -qxF "[$name]" /etc/pacman.conf || continue
+        tmp=$(mktemp)
+        awk -v name="[$name]" '
+            $0 == name { skip = 1; next }
+            skip && /^\[/ { skip = 0 }
+            !skip
+        ' /etc/pacman.conf > "$tmp"
+        cat "$tmp" > /etc/pacman.conf
+        rm -f "$tmp"
+    done
+}
+
 _add_repo() {
     local sig="${1:-Required DatabaseOptional}"
+    _drop_legacy_repos
     grep -qxF "[$_repo_name]" /etc/pacman.conf && return 0
+    # A section pointing at a database that is not there yet is worse than no
+    # section at all: pacman then fails every transaction with
+    # "could not prepare transaction (could not find database)". Verify the
+    # database is actually served before writing anything.
+    if command -v curl >/dev/null; then
+        if ! curl -fsS --max-time 15 -o /dev/null "$_repo_url/$_repo_name.db"; then
+            cat <<EOF >&2
+warning: $_repo_url/$_repo_name.db is not reachable, so the
+         [$_repo_name] repository was NOT added. Adding it now would make
+         every pacman transaction fail. Check your network, then reinstall
+         this package once the repository is published.
+EOF
+            return 1
+        fi
+    fi
     # One backup, taken the first time only. Overwriting it on every upgrade
     # would eventually replace the pristine file with an already-edited one.
     [[ -f /etc/pacman.conf.cutefish-arch.bak ]] || \

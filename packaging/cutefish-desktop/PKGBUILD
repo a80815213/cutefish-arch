@@ -2,7 +2,7 @@
 pkgname=cutefish-desktop
 pkgver=1.0
 pkgrel=1
-pkgdesc="Cutefish desktop environment for CachyOS and Arch Linux (metapackage)"
+pkgdesc="Cutefish desktop environment for Arch Linux (metapackage)"
 arch=('any')
 url="https://github.com/a80815213/cutefish-arch"
 license=('GPL-3.0-or-later')

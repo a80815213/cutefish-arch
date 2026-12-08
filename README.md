@@ -2,7 +2,7 @@
 
 Cutefish 桌面环境移植到 **Arch Linux** 的打包仓库。
 
-目标很简单：让一个已经在跑 Arch Linux（或 CachyOS、Manjaro、Garuda 等衍生版）的人，
+目标很简单：让一个已经在跑 Arch Linux（或任意衍生版）的人，
 加一个仓库、`pacman -S cutefish-desktop`，重启后就能在登录界面选到 Cutefish。
 不需要重装系统，不需要 ISO。
 
@@ -81,7 +81,7 @@ AUR 引导包只做一件事：把签名公钥导入 pacman 的 keyring、把 `[
 
 ### 前提
 
-- **操作系统**：Arch Linux 或任意衍生版（CachyOS、Manjaro、Garuda 等均可）
+- **操作系统**：Arch Linux 或任意衍生版（Manjaro、EndeavourOS、Garuda 等均可）
 - **架构**：x86_64（v3/v4 CPU 通用，baseline 编译，所有 x86_64 机器都能装）
 - **磁盘空间**：安装后约 2–3 GB；安装过程需要约 5 GB 临时空间
 - **网络**：能访问 GitHub Pages（`a80815213.github.io`）
@@ -460,7 +460,7 @@ sudo pacman-key --lsign-key CDB6BB70B885854F
 
 ## 几个刻意的选择
 
-**为什么不用 `-march=native`。** CachyOS 等衍生版的 `makepkg.conf` 默认优化到 v3/v4，这样打出来的包
+**为什么不用 `-march=native`。** 部分衍生版的 `makepkg.conf` 默认优化到 v3/v4，这样打出来的包
 `arch` 是 `x86_64_v3`，老机器直接 `package architecture is not valid`。桌面环境对指令集不敏感，
 所以这里一律 baseline（`archlinux:latest` 容器的默认 `-march=x86-64`），一份包所有 x86_64 都能装。
 
