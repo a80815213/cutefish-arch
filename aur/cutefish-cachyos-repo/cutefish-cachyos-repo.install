@@ -9,16 +9,16 @@ _repo_url='https://a80815213.github.io/cutefish-cachyos'
 
 _trust_key() {
     [[ -f $_key_file ]] || return 1
-    # Already imported and locally signed: nothing to do, and re-signing on
-    # every upgrade would only add noise to the pacman log.
-    if pacman-key --list-keys "$_key_id" &>/dev/null; then
-        return 0
-    fi
-    # --noconfirm matters: this runs inside a pacman transaction with no
-    # terminal attached, and an unanswered "Sign this key? [Y/n]" would hang
-    # the install instead of failing it.
-    pacman-key --add "$_key_file" --noconfirm &>/dev/null || return 1
-    pacman-key --lsign-key "$_key_id" --noconfirm &>/dev/null || return 1
+    # Both steps run every time. Checking "is the key present" is not enough:
+    # a key that was imported by hand but never locally signed is present and
+    # still untrusted, and skipping the signature would then leave every
+    # transaction failing with "signature is unknown trust". Both commands are
+    # idempotent, so repeating them costs milliseconds.
+    #
+    # No --noconfirm: pacman-key has no such option, and does not need one —
+    # its --lsign-key runs gpg with --batch, which never prompts.
+    pacman-key --add "$_key_file" &>/dev/null || return 1
+    pacman-key --lsign-key "$_key_id" &>/dev/null || return 1
 }
 
 _add_repo() {
