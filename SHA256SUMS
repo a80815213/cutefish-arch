@@ -8,7 +8,7 @@ ccf48c0b9897f9de2d2b9b91a807f773c43a81c5922fdcc323db781e18f83a02  ./cutefish-cor
 d9e84ec57f5dd21aed25cee4492e59f8903278c1af6f8cf28066b4eb3e1abb0d  ./cutefish-disk-utility-1.0.rd0f7bfe-1-x86_64.pkg.tar.zst
 4db4d6f96c12dc2a419b3871d8fb806451d0aaf4be64891c4a83684b487510fc  ./cutefish-dm-1.0.r8236a7e-3-x86_64.pkg.tar.zst
 bceab0f91412bc72d83b8b7e70fd79c9888f6a85a97a7c5120677c62213212ad  ./cutefish-filemanager-1.0.re120824-2-x86_64.pkg.tar.zst
-eccc7d0526a0dbbf5dffe7f7d8863a1900dde1f6b4bbca8d8e68dc8d682a3946  ./cutefish-framework-1.0.ra8890fd-1-x86_64.pkg.tar.zst
+e2dc8c86bc36305f83c7398607bdcbfb38c2e0bb256d92d38d4da74513ec5d85  ./cutefish-framework-1.0.ra8890fd-2-x86_64.pkg.tar.zst
 2b92f2d38b38f5a0c0073b50b766a23fbf5abba9f58b8ce41f9a9a2b5bc46870  ./cutefish-ghostty-vt-1.0.1-1-x86_64.pkg.tar.zst
 45681ea462b3c2c57dfe7e3f689c910133988b7ec4ebdfc3934fa9117deda622  ./cutefish-icon-theme-1.0.r79e9253-1-any.pkg.tar.zst
 e60ca3784ca1cb009af2318508584742dab43c040d217cb4b1be37097c3825ff  ./cutefish-installer-1.0-1-x86_64.pkg.tar.zst
