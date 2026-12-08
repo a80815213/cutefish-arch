@@ -60,6 +60,22 @@ ci/build-packages.sh cutefish-icon-theme cutefish-wallpapers
 GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产物作为 artifact 上传。
 没有配 push 触发——一次全量要编 Skia 和 PDFium，约一小时，不该每个提交都跑。
 
+## 安装方式
+
+三种，按省事程度排：
+
+| 方式 | 命令 | 适合 |
+|---|---|---|
+| **AUR 引导包** | `yay -S cutefish-cachyos-repo`<br>然后 `sudo pacman -Syy && sudo pacman -S cutefish-desktop` | 习惯 Arch 流程的人；包可被 `yay` 搜索、可 `pacman -Q` 管理 |
+| **一键脚本** | `curl -fsSL https://a80815213.github.io/cutefish-cachyos/install.sh \| sudo bash` | 一条命令搞定，不需要 AUR |
+| **手动配置** | 见下一节 | 需要完全可控，或写进自动化部署 |
+
+三条路装的是同一批预编译包——**都不会在本地编译 Skia 和 PDFium**，下载约 300 MB。
+
+AUR 引导包只做一件事：把签名公钥导入 pacman 的 keyring、把 `[cutefish-cachyos]`
+段写进 `/etc/pacman.conf`。桌面本体仍然来自本仓库的二进制包。这也是
+`archlinuxcn-keyring`、`chaotic-keyring` 用的模式，详见 [`aur/README.md`](aur/README.md)。
+
 ## 从零开始安装
 
 ### 前提
@@ -476,6 +492,11 @@ sudo pacman-key --lsign-key CDB6BB70B885854F
 - [ ] `cutefish-webkit` 尚未打包：完整 WebKit 移植需 13 CPU 小时构建，不适合 CI，待后续处理
 - [x] `cutefish-arch` 仓库已创建，ISO 构建改用本仓库的 pacman 包，删掉二进制移植步骤
 - [x] 每次上游提交自动 bump pin 的脚本：`bump-pins.yml` 工作流每日检查上游仓库，自动更新 PKGBUILD 中的 commit pin
+- [x] AUR 引导包 `cutefish-cachyos-repo`：虚拟机端到端验证通过——清空仓库段和公钥后
+      安装该包，`pacman.conf` 段、公钥完全信任、`pacman -Syy`、`SigLevel=Required` 下验签、
+      重复安装幂等，全部正常
+- [ ] AUR 正式发布：`aur/cutefish-cachyos-repo` 已就绪，需要 AUR 账号 `git push`，
+      步骤见 [`aur/README.md`](aur/README.md)
 
 ## 许可
 
