@@ -23,7 +23,10 @@ install=cutefish-cachyos-repo.install
 # signing key is ever rotated; when that happens pkgver and this checksum move
 # together.
 source=("cutefish-key.asc::https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc")
-sha256sums=('85e849c351dbf53476075d0076864e1789732212ef5af9d2bd2344bb047cc3ee')
+# Hash of the file as served (LF line endings). It is the same object CI
+# publishes from ci/cutefish-key.asc; .gitattributes marks *.asc as binary so
+# a Windows checkout cannot rewrite the line endings and change this value.
+sha256sums=('08376123f3a1d6a66ecb8f6424a8957a7729d6a6c9026a53c48942511577ccd8')
 
 package() {
   install -Dm644 "$srcdir/cutefish-key.asc" \

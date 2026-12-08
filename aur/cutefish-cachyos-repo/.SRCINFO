@@ -8,6 +8,6 @@ pkgbase = cutefish-cachyos-repo
 	depends = pacman
 	install = cutefish-cachyos-repo.install
 	source = cutefish-key.asc::https://a80815213.github.io/cutefish-cachyos/cutefish-key.asc
-	sha256sums = 85e849c351dbf53476075d0076864e1789732212ef5af9d2bd2344bb047cc3ee
+	sha256sums = 08376123f3a1d6a66ecb8f6424a8957a7729d6a6c9026a53c48942511577ccd8
 
 pkgname = cutefish-cachyos-repo
