@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=xdg-desktop-portal-cutefish
 pkgver=1.0.rae7c5f9
-pkgrel=4
+pkgrel=5
 pkgdesc="Cutefish backend for xdg-desktop-portal"
 arch=('x86_64')
 url="https://github.com/cutefishos/xdg-desktop-portal-cutefish"

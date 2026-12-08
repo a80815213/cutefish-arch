@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-computer-use
 pkgver=1.0.r785bf14
-pkgrel=1
+pkgrel=2
 pkgdesc="MCP server that lets agent apps see and use the Cutefish desktop"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-computer-use"

@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-core
 pkgver=1.0.r701303e
-pkgrel=2
+pkgrel=3
 pkgdesc="CutefishOS system components and session services"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-core"

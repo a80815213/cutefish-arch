@@ -6,7 +6,7 @@
 # owns them.
 pkgname=cutefish-dm
 pkgver=1.0.r8236a7e
-pkgrel=6
+pkgrel=7
 pkgdesc="Cutefish display manager"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-dm"
