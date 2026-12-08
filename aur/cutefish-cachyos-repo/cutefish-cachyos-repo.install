@@ -14,18 +14,22 @@ _trust_key() {
     if pacman-key --list-keys "$_key_id" &>/dev/null; then
         return 0
     fi
-    pacman-key --add "$_key_file" &>/dev/null || return 1
-    pacman-key --lsign-key "$_key_id" &>/dev/null || return 1
+    # --noconfirm matters: this runs inside a pacman transaction with no
+    # terminal attached, and an unanswered "Sign this key? [Y/n]" would hang
+    # the install instead of failing it.
+    pacman-key --add "$_key_file" --noconfirm &>/dev/null || return 1
+    pacman-key --lsign-key "$_key_id" --noconfirm &>/dev/null || return 1
 }
 
 _add_repo() {
+    local sig="${1:-Required DatabaseOptional}"
     grep -qxF "[$_repo_name]" /etc/pacman.conf && return 0
     # One backup, taken the first time only. Overwriting it on every upgrade
     # would eventually replace the pristine file with an already-edited one.
     [[ -f /etc/pacman.conf.cutefish-cachyos.bak ]] || \
         cp -a /etc/pacman.conf /etc/pacman.conf.cutefish-cachyos.bak
-    printf '\n[%s]\nSigLevel = Required DatabaseOptional\nServer = %s\n' \
-        "$_repo_name" "$_repo_url" >> /etc/pacman.conf
+    printf '\n[%s]\nSigLevel = %s\nServer = %s\n' \
+        "$_repo_name" "$sig" "$_repo_url" >> /etc/pacman.conf
 }
 
 _notice() {
@@ -49,12 +53,21 @@ EOF
 }
 
 post_install() {
-    _trust_key || echo "warning: could not import the cutefish-cachyos signing key" >&2
-    _add_repo
+    # A missing or untrusted key would make every later `pacman -S` fail with
+    # "signature is unknown trust". Falling back to SigLevel = Never keeps the
+    # repository usable instead of leaving the user stuck; the same fallback
+    # exists in install.sh, so both paths behave alike.
+    local sig='Required DatabaseOptional'
+    if ! _trust_key; then
+        sig='Never'
+        echo "warning: could not import the signing key; using SigLevel = Never" >&2
+    fi
+    _add_repo "$sig"
     _notice
 }
 
 post_upgrade() {
+    # The section is already in place: only re-trust the key if it went missing.
     _trust_key || true
     _add_repo
 }
