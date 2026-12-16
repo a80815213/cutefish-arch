@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-icon-theme
-pkgver=1.0.r79e9253
+pkgver=1.0.r79e9253.re8cd78d4
 pkgrel=1
 pkgdesc="Cutefish icon theme"
 arch=('any')
@@ -11,7 +11,7 @@ depends=(
 makedepends=(
   'cmake' 'git' 'ninja' 'pkgconf'
 )
-source=("git+https://github.com/cutefishos/icons.git#commit=79e92537a2c67d7023db9fd9395b36f09de18218")
+source=("git+https://github.com/cutefishos/icons.git#commit=e8cd78d458b1405aa50afa1074c360eed7d7faf5")
 sha256sums=('SKIP')
 
 build() {

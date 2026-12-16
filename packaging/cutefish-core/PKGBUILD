@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-core
-pkgver=1.0.r701303e
-pkgrel=3
+pkgver=1.0.r701303e.r01afce88
+pkgrel=1
 pkgdesc="CutefishOS system components and session services"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-core"
@@ -22,7 +22,7 @@ makedepends=(
 optdepends=(
   'xdg-user-dirs: translated folder names in the home directory'
 )
-source=("git+https://github.com/cutefishos/cutefish-core.git#commit=701303e492d6a5fe37de44e012a18b4a10c9544b")
+source=("git+https://github.com/cutefishos/cutefish-core.git#commit=01afce8856063ca6d37a5a2a446166de48c7ec22")
 sha256sums=('SKIP')
 
 build() {

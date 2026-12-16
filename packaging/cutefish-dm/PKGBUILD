@@ -5,8 +5,8 @@
 # They are carried here rather than patched in at build time so that pacman
 # owns them.
 pkgname=cutefish-dm
-pkgver=1.0.r8236a7e
-pkgrel=7
+pkgver=1.0.r8236a7e.r58d16c98
+pkgrel=1
 pkgdesc="Cutefish display manager"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-dm"
@@ -22,7 +22,7 @@ makedepends=(
   'cmake' 'cutefish-compositor' 'cutefish-toolkit' 'git' 'ninja' 'pam' 'pkgconf' 'systemd-libs'
 )
 backup=('etc/pam.d/cutefish-dm' 'etc/pam.d/cutefish-dm-greeter')
-source=("git+https://github.com/cutefishos/cutefish-dm.git#commit=8236a7e72c68de4d9013330dd0223f784130732d"
+source=("git+https://github.com/cutefishos/cutefish-dm.git#commit=58d16c986442e593092587fe854568d91ed24a32"
         'cutefish-dm.pam'
         'cutefish-dm-greeter.pam'
         'cutefish-greeter.conf')

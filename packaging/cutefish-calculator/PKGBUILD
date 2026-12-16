@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-calculator
-pkgver=1.0.re863c4f
+pkgver=1.0.re863c4f.r2a4ddba6
 pkgrel=1
 pkgdesc="Cutefish calculator"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=(  'cutefish-toolkit',
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'ninja' 'pkgconf'
 )
-source=("git+https://github.com/cutefishos/calculator.git#commit=e863c4f5cad804da4ee2b27d7dc54d27c5b4aabd")
+source=("git+https://github.com/cutefishos/calculator.git#commit=2a4ddba60b73333aa493d471e1648edcf6177dff")
 sha256sums=('SKIP')
 
 build() {
