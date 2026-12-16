@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-toolkit
-pkgver=1.0.r09bd80c.rf1fefb94
+pkgver=1.0.rf1fefb94
 pkgrel=1
 pkgdesc="Cutefish UI toolkit: a Wayland client that draws with Skia on GLES"
 arch=('x86_64')

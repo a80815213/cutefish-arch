@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-terminal
-pkgver=1.0.rcb93f8d.r86a9cc82
+pkgver=1.0.r86a9cc82
 pkgrel=1
 pkgdesc="Cutefish terminal"
 arch=('x86_64')

@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-settings
-pkgver=1.0.rbef9fa5.r06c5dc9c
+pkgver=1.0.r06c5dc9c
 pkgrel=1
 pkgdesc="Cutefish control centre"
 arch=('x86_64')

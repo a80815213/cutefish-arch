@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-disk-utility
-pkgver=1.0.rd0f7bfe.rf356130b
+pkgver=1.0.rf356130b
 pkgrel=1
 pkgdesc="Cutefish disk utility"
 arch=('x86_64')

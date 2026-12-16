@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-calculator
-pkgver=1.0.re863c4f.r2a4ddba6
+pkgver=1.0.r2a4ddba6
 pkgrel=1
 pkgdesc="Cutefish calculator"
 arch=('x86_64')
