@@ -1,0 +1,818 @@
+Unable to find image 'archlinux:latest' locally
+latest: Pulling from library/archlinux
+b5148c52040d: Pulling fs layer
+388afbf03cc3: Pulling fs layer
+388afbf03cc3: Download complete
+c66c72a8e6dd: Download complete
+4a345c9e63dd: Download complete
+b5148c52040d: Download complete
+b5148c52040d: Pull complete
+388afbf03cc3: Pull complete
+Digest: sha256:41533ff3bb032b592d715e3b9cb77853bb2135778af096eb618cec6e80eac08c
+Status: Downloaded newer image for archlinux:latest
+warning: archlinux-keyring-20261204-1 is up to date -- skipping
+
+[1m==> toolchain[0m
+
+[1m==> setting up GPG signing for builder[0m
+gpg: keybox '/home/builder/.gnupg/pubring.kbx' created
+gpg: /home/builder/.gnupg/trustdb.gpg: trustdb created
+gpg: key CDB6BB70B885854F: public key "Cutefish CachyOS <cutefish-cachyos@users.noreply.github.com>" imported
+gpg: key CDB6BB70B885854F: secret key imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+gpg:       secret keys read: 1
+gpg:   secret keys imported: 1
+
+[1m==> reusing lzfse (1.0-1)[0m
+
+[1m==> reusing cutefish-toolkit (1.0.rf1fefb94-1)[0m
+
+[1m==> reusing cutefish-framework (1.0.ra05d32d7-1)[0m
+
+[1m==> reusing cutefish-ghostty-vt (1.0.1-1)[0m
+
+[1m==> reusing cutefish-icon-theme (1.0.re8cd78d4-1)[0m
+
+[1m==> reusing cutefish-wallpapers (1.0.rd0e37fb-1)[0m
+
+[1m==> reusing cutefish-plymouth-theme (1.0.rd7f6543-1)[0m
+
+[1m==> reusing cutefish-core (1.0.r01afce88-1)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-qt-plugins (1.0.rcd204c66-2)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-compositor (1.0.r17cecd88-1)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-dm (1.0.r58d16c98-1)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-filemanager (1.0.rcbbbbb95-1)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-terminal (1.0.r86a9cc82-1)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-settings (1.0.r06c5dc9c-1)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-system-monitor (1.0.r5088a8b5-1)[0m
+error: command failed to execute correctly
+
+[1m==> reusing cutefish-text-editor (1.0.r485a6155-1)[0m
+error: command failed to execute correctly
+
+[1m==> building cutefish-calculator[0m
+==> Making package: cutefish-calculator 1.0.r2a4ddba6-2 (Wed Dec 16 07:06:45 2026)
+==> Checking runtime dependencies...
+==> Checking buildtime dependencies...
+==> Installing missing dependencies...
+resolving dependencies...
+looking for conflicting packages...
+
+Package (6)    New Version  Net Change  Download Size
+
+extra/cppdap   1.58.0-3       1.61 MiB       0.33 MiB
+extra/jsoncpp  1.9.8-1        0.86 MiB       0.18 MiB
+extra/libuv    1.53.0-1       0.68 MiB       0.27 MiB
+extra/rhash    1.4.6-1        0.34 MiB       0.18 MiB
+extra/cmake    4.5.1-1      105.91 MiB      15.50 MiB
+extra/ninja    1.13.2-3       0.41 MiB       0.17 MiB
+
+Total Download Size:    16.62 MiB
+Total Installed Size:  109.81 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ cmake-4.5.1-1-x86_64 downloading...
+ cppdap-1.58.0-3-x86_64 downloading...
+ libuv-1.53.0-1-x86_64 downloading...
+ rhash-1.4.6-1-x86_64 downloading...
+ jsoncpp-1.9.8-1-x86_64 downloading...
+ ninja-1.13.2-3-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing cppdap...
+installing jsoncpp...
+Optional dependencies for jsoncpp
+    jsoncpp-doc: documentation
+installing libuv...
+installing rhash...
+installing cmake...
+Optional dependencies for cmake
+    make: for unix Makefile generator [installed]
+    ninja: for ninja generator [pending]
+    qt6-base: cmake-gui [installed]
+installing ninja...
+:: Running post-transaction hooks...
+(1/4) Updating the MIME type database...
+(2/4) Refreshing PackageKit...
+Error connecting: Could not connect: No such file or directory
+(3/4) Updating icon theme caches...
+error: command failed to execute correctly
+(4/4) Updating the desktop file MIME type cache...
+==> Retrieving sources...
+  -> Cloning calculator git repo...
+Cloning into bare repository '/home/builder/packaging/cutefish-calculator/calculator'...
+==> Validating source files with sha256sums...
+    calculator ... Skipped
+==> Extracting sources...
+  -> Creating working copy of calculator git repo...
+Cloning into 'calculator'...
+done.
+Switched to a new branch 'makepkg'
+==> Starting build()...
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/builder/packaging/cutefish-calculator/src/calculator/build
+[0/2] Re-checking globbed directories...
+[1/38] Generating cutefish-calculator.desktop
+[2/38] Generating locale/cs/cutefish-calculator.mo
+[3/38] Generating locale/ar/cutefish-calculator.mo
+[4/38] Generating locale/de/cutefish-calculator.mo
+[5/38] Generating locale/fi/cutefish-calculator.mo
+[6/38] Generating locale/es/cutefish-calculator.mo
+[7/38] Generating locale/fr/cutefish-calculator.mo
+[8/38] Generating locale/id/cutefish-calculator.mo
+[9/38] Generating locale/it/cutefish-calculator.mo
+[10/38] Generating locale/ja/cutefish-calculator.mo
+[11/38] Generating locale/ko/cutefish-calculator.mo
+[12/38] Generating locale/ms/cutefish-calculator.mo
+[13/38] Generating locale/nl/cutefish-calculator.mo
+[14/38] Generating locale/pl/cutefish-calculator.mo
+[15/38] Generating locale/pt_BR/cutefish-calculator.mo
+[16/38] Generating locale/ru/cutefish-calculator.mo
+[17/38] Generating locale/sv/cutefish-calculator.mo
+[18/38] Generating locale/uk/cutefish-calculator.mo
+[19/38] Generating locale/tr/cutefish-calculator.mo
+[20/38] Generating locale/vi/cutefish-calculator.mo
+[21/38] Generating locale/zh_CN/cutefish-calculator.mo
+[22/38] Generating locale/zh_HK/cutefish-calculator.mo
+[23/38] Generating locale/zh_TW/cutefish-calculator.mo
+[24/38] Building CXX object CMakeFiles/calculator-engine.dir/src/evaluator.cpp.o
+[25/38] Building CXX object CMakeFiles/calculator-engine.dir/src/calculator.cpp.o
+[26/38] Building CXX object CMakeFiles/calculator-engine.dir/src/decimal.cpp.o
+[27/38] Linking CXX static library libcalculator-engine.a
+[28/38] Generating icons.cpp
+[29/38] Building CXX object CMakeFiles/calculator-ui.dir/icons.cpp.o
+[30/38] Building CXX object CMakeFiles/calculator-ui.dir/src/ui/colors.cpp.o
+[31/38] Building CXX object CMakeFiles/calculator-ui.dir/src/ui/expressionfield.cpp.o
+[32/38] Building CXX object CMakeFiles/calculator-ui.dir/src/ui/historyview.cpp.o
+[33/38] Building CXX object CMakeFiles/calculator-ui.dir/src/ui/keypad.cpp.o
+[34/38] Building CXX object CMakeFiles/cutefish-calculator.dir/src/main.cpp.o
+[35/38] Building CXX object CMakeFiles/calculator-ui.dir/src/ui/calculatorwindow.cpp.o
+[36/38] Linking CXX static library libcalculator-ui.a
+[37/38] Linking CXX executable cutefish-calculator
+==> Entering fakeroot environment...
+==> Starting package()...
+-- Install configuration: "Release"
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/bin/cutefish-calculator
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/ar/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/cs/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/de/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/es/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/fi/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/fr/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/id/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/it/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/ja/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/ko/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/ms/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/nl/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/pl/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/pt_BR/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/ru/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/sv/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/tr/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/uk/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/vi/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/zh_CN/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/zh_HK/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/locale/zh_TW/LC_MESSAGES/cutefish-calculator.mo
+-- Installing: /home/builder/packaging/cutefish-calculator/pkg/cutefish-calculator/usr/share/applications/cutefish-calculator.desktop
+==> Tidying install...
+  -> Removing libtool files...
+  -> Removing static library files...
+  -> Purging unwanted files...
+  -> Stripping unneeded symbols from binaries and libraries...
+  -> Compressing man and info pages...
+==> Checking for packaging issues...
+==> Creating package "cutefish-calculator"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Creating package "cutefish-calculator-debug"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Leaving fakeroot environment.
+==> Finished making: cutefish-calculator 1.0.r2a4ddba6-2 (Wed Dec 16 07:06:54 2026)
+==> WARNING: A newer version for 'cutefish-calculator' is already present in database
+error: command failed to execute correctly
+
+[1m==> building cutefish-clock[0m
+==> Making package: cutefish-clock 1.0.r4967f5cb-1 (Wed Dec 16 07:06:55 2026)
+==> Checking runtime dependencies...
+==> Checking buildtime dependencies...
+==> Retrieving sources...
+  -> Cloning clock git repo...
+Cloning into bare repository '/home/builder/packaging/cutefish-clock/clock'...
+==> Validating source files with sha256sums...
+    clock ... Skipped
+==> Extracting sources...
+  -> Creating working copy of clock git repo...
+Cloning into 'clock'...
+done.
+Switched to a new branch 'makepkg'
+==> Starting build()...
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found PkgConfig: /usr/bin/pkg-config (found version "3.0.11")
+-- Checking for modules 'icu-uc;icu-i18n'
+--   Found icu-uc, version 78.3
+--   Found icu-i18n, version 78.3
+-- Checking for module 'libpipewire-0.3'
+--   Found libpipewire-0.3, version 1.6.12
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/builder/packaging/cutefish-clock/src/clock/build
+[0/2] Re-checking globbed directories...
+[1/86] Generating icons.cpp
+[2/86] Building CXX object src/world/CMakeFiles/clock-world-logic.dir/settle.cpp.o
+[3/86] Building CXX object src/world/CMakeFiles/clock-world-logic.dir/sky.cpp.o
+[4/86] Building CXX object CMakeFiles/clock-page.dir/src/darkappearance.cpp.o
+[5/86] Building CXX object src/world/CMakeFiles/clock-world-logic.dir/cities.cpp.o
+[6/86] Building CXX object CMakeFiles/clock-page.dir/src/page.cpp.o
+[7/86] Building CXX object CMakeFiles/clock-page.dir/icons.cpp.o
+[8/86] Building CXX object CMakeFiles/clock-page.dir/src/style.cpp.o
+[9/86] Building CXX object src/stopwatch/CMakeFiles/clock-stopwatch.dir/motion.cpp.o
+[10/86] Building CXX object CMakeFiles/clock-page.dir/src/pagecontext.cpp.o
+[11/86] Building CXX object src/world/CMakeFiles/clock-world-logic.dir/citydatabase.cpp.o
+[12/86] Linking CXX static library libclock-page.a
+[13/86] Building CXX object src/stopwatch/CMakeFiles/clock-stopwatch.dir/digitdisplay.cpp.o
+[14/86] Building CXX object src/stopwatch/CMakeFiles/clock-stopwatch.dir/lapslist.cpp.o
+[15/86] Building CXX object src/store/CMakeFiles/clock-store.dir/store.cpp.o
+[16/86] Linking CXX static library src/store/libclock-store.a
+[17/86] Building CXX object src/stopwatch/CMakeFiles/clock-stopwatch.dir/stopwatch.cpp.o
+[18/86] Building CXX object src/stopwatch/CMakeFiles/clock-stopwatch.dir/roundbutton.cpp.o
+[19/86] Building CXX object src/world/CMakeFiles/clock-world-logic.dir/zonetime.cpp.o
+[20/86] Linking CXX static library src/world/libclock-world-logic.a
+[21/86] Building CXX object src/alarms/CMakeFiles/clock-alarm-logic.dir/alarmtime.cpp.o
+[22/86] Building CXX object src/alarms/CMakeFiles/clock-alarm-logic.dir/tones.cpp.o
+[23/86] Building CXX object src/stopwatch/CMakeFiles/clock-stopwatch.dir/stopwatchpage.cpp.o
+[24/86] Building CXX object src/alarms/CMakeFiles/clock-alarm-logic.dir/toneplayer.cpp.o
+[25/86] Linking CXX static library src/stopwatch/libclock-stopwatch.a
+[26/86] Building CXX object src/timers/CMakeFiles/clock-wheel.dir/wheel.cpp.o
+[27/86] Building CXX object src/world/CMakeFiles/clock-world.dir/addcitydialog.cpp.o
+[28/86] Building CXX object src/world/CMakeFiles/clock-world.dir/citycard.cpp.o
+[29/86] Building CXX object src/world/CMakeFiles/clock-world.dir/palette.cpp.o
+[30/86] Building CXX object src/world/CMakeFiles/clock-world.dir/emptystate.cpp.o
+[31/86] Building CXX object src/world/CMakeFiles/clock-world.dir/framedriver.cpp.o
+[32/86] Building CXX object src/world/CMakeFiles/clock-world.dir/cardgrid.cpp.o
+[33/86] Building CXX object src/world/CMakeFiles/clock-world.dir/clockface.cpp.o
+[34/86] Linking CXX static library src/alarms/libclock-alarm-logic.a
+[35/86] Building CXX object src/alarms/CMakeFiles/clock-alarms.dir/spring.cpp.o
+[36/86] Linking CXX static library src/timers/libclock-wheel.a
+[37/86] Building CXX object src/alarms/CMakeFiles/clock-alarms.dir/alarmrow.cpp.o
+[38/86] Building CXX object src/alarms/CMakeFiles/clock-alarms.dir/timepicker.cpp.o
+[39/86] Building CXX object src/world/CMakeFiles/clock-world.dir/worldclockpage.cpp.o
+[40/86] Building CXX object src/timers/CMakeFiles/clock-timers.dir/timercard.cpp.o
+[41/86] Building CXX object src/timers/CMakeFiles/clock-timers.dir/composer.cpp.o
+[42/86] Building CXX object src/alarms/CMakeFiles/clock-alarms.dir/alarmeditor.cpp.o
+[43/86] Building CXX object src/timers/CMakeFiles/clock-timers.dir/timermath.cpp.o
+[44/86] Building CXX object src/timers/CMakeFiles/clock-timers.dir/timerring.cpp.o
+[45/86] Building CXX object src/alarms/CMakeFiles/clock-alarms.dir/alarmspage.cpp.o
+[46/86] Building CXX object src/timers/CMakeFiles/clock-timers.dir/wheelpicker.cpp.o
+[47/86] Linking CXX static library src/world/libclock-world.a
+[48/86] Linking CXX static library src/alarms/libclock-alarms.a
+[49/86] Building CXX object CMakeFiles/clock-ui.dir/src/pages.cpp.o
+[50/86] Building CXX object src/timers/CMakeFiles/clock-timers.dir/timerspage.cpp.o
+[51/86] Linking CXX static library src/timers/libclock-timers.a
+[52/86] Building CXX object CMakeFiles/clock-ui.dir/src/headerbar.cpp.o
+[53/86] Generating cutefish-clock-alarms.desktop
+[54/86] Generating cutefish-clock.desktop
+[55/86] Generating locale/ar/cutefish-clock.mo
+[56/86] Generating locale/cs/cutefish-clock.mo
+[57/86] Generating locale/de/cutefish-clock.mo
+[58/86] Building CXX object CMakeFiles/clock-ui.dir/src/application.cpp.o
+[59/86] Generating locale/es/cutefish-clock.mo
+[60/86] Generating locale/fi/cutefish-clock.mo
+[61/86] Generating locale/fr/cutefish-clock.mo
+[62/86] Generating locale/id/cutefish-clock.mo
+[63/86] Generating locale/it/cutefish-clock.mo
+[64/86] Generating locale/ja/cutefish-clock.mo
+[65/86] Generating locale/ko/cutefish-clock.mo
+[66/86] Generating locale/ms/cutefish-clock.mo
+[67/86] Generating locale/nl/cutefish-clock.mo
+[68/86] Generating locale/pl/cutefish-clock.mo
+[69/86] Generating locale/pt_BR/cutefish-clock.mo
+[70/86] Generating locale/ru/cutefish-clock.mo
+[71/86] Generating locale/sv/cutefish-clock.mo
+[72/86] Generating locale/tr/cutefish-clock.mo
+[73/86] Generating locale/uk/cutefish-clock.mo
+[74/86] Generating locale/vi/cutefish-clock.mo
+[75/86] Generating locale/zh_CN/cutefish-clock.mo
+[76/86] Generating locale/zh_HK/cutefish-clock.mo
+[77/86] Generating locale/zh_TW/cutefish-clock.mo
+[78/86] Building CXX object CMakeFiles/clock-ui.dir/src/clockwindow.cpp.o
+[79/86] Linking CXX static library libclock-ui.a
+[80/86] Building CXX object src/service/CMakeFiles/clock-service.dir/alarmservice.cpp.o
+[81/86] Building CXX object src/service/CMakeFiles/cutefish-clock-alarms.dir/main.cpp.o
+[82/86] Linking CXX static library src/service/libclock-service.a
+[83/86] Building CXX object CMakeFiles/cutefish-clock.dir/src/main.cpp.o
+[84/86] Linking CXX executable src/service/cutefish-clock-alarms
+[85/86] Linking CXX executable cutefish-clock
+==> Entering fakeroot environment...
+==> Starting package()...
+-- Install configuration: "Release"
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/bin/cutefish-clock-alarms
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/etc/xdg/autostart/cutefish-clock-alarms.desktop
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/dbus-1/services/org.cutefish.ClockAlarms.service
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/bin/cutefish-clock
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/dbus-1/services/org.cutefish.Clock.service
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/ar/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/cs/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/de/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/es/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/fi/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/fr/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/id/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/it/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/ja/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/ko/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/ms/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/nl/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/pl/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/pt_BR/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/ru/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/sv/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/tr/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/uk/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/vi/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/zh_CN/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/zh_HK/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/locale/zh_TW/LC_MESSAGES/cutefish-clock.mo
+-- Installing: /home/builder/packaging/cutefish-clock/pkg/cutefish-clock/usr/share/applications/cutefish-clock.desktop
+==> Tidying install...
+  -> Removing libtool files...
+  -> Removing static library files...
+  -> Purging unwanted files...
+  -> Stripping unneeded symbols from binaries and libraries...
+  -> Compressing man and info pages...
+==> Checking for packaging issues...
+==> Creating package "cutefish-clock"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Creating package "cutefish-clock-debug"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Leaving fakeroot environment.
+==> Finished making: cutefish-clock 1.0.r4967f5cb-1 (Wed Dec 16 07:07:24 2026)
+==> WARNING: A newer version for 'cutefish-clock' is already present in database
+error: command failed to execute correctly
+
+[1m==> building cutefish-disk-utility[0m
+==> Making package: cutefish-disk-utility 1.0.rf356130b-1 (Wed Dec 16 07:07:25 2026)
+==> Checking runtime dependencies...
+==> Installing missing dependencies...
+resolving dependencies...
+looking for conflicting packages...
+
+Package (9)       New Version   Net Change  Download Size
+
+extra/fuse2       2.9.9-6         0.45 MiB       0.12 MiB
+core/libinih      62-2            0.06 MiB       0.02 MiB
+extra/libntfs-3g  2026.11.30-1    0.63 MiB       0.22 MiB
+extra/liburcu     0.15.7-1        0.73 MiB       0.13 MiB
+core/btrfs-progs  7.3-1           6.78 MiB       1.29 MiB
+core/dosfstools   4.2-5           0.40 MiB       0.13 MiB
+extra/exfatprogs  1.4.5-1         0.35 MiB       0.11 MiB
+extra/ntfs-3g     2026.11.30-1    0.17 MiB       0.06 MiB
+core/xfsprogs     7.2.1-1         4.64 MiB       1.43 MiB
+
+Total Download Size:    3.52 MiB
+Total Installed Size:  14.20 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ xfsprogs-7.2.1-1-x86_64 downloading...
+ btrfs-progs-7.3-1-x86_64 downloading...
+ libntfs-3g-2026.11.30-1-x86_64 downloading...
+ dosfstools-4.2-5-x86_64 downloading...
+ liburcu-0.15.7-1-x86_64 downloading...
+ fuse2-2.9.9-6-x86_64 downloading...
+ exfatprogs-1.4.5-1-x86_64 downloading...
+ ntfs-3g-2026.11.30-1-x86_64 downloading...
+ libinih-62-2-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing btrfs-progs...
+Optional dependencies for btrfs-progs
+    python: libbtrfsutil python bindings [installed]
+    e2fsprogs: btrfs-convert [installed]
+installing dosfstools...
+installing exfatprogs...
+installing fuse2...
+installing libntfs-3g...
+installing ntfs-3g...
+Optional dependencies for ntfs-3g
+    ntfsprogs: userspace utilities
+installing libinih...
+installing liburcu...
+installing xfsprogs...
+Optional dependencies for xfsprogs
+    icu: for xfs_scrub [installed]
+    python-dbus: for xfs_scrub_all script
+    smtp-forwarder: for xfs_scrub_fail script
+:: Running post-transaction hooks...
+(1/1) Refreshing PackageKit...
+Error connecting: Could not connect: No such file or directory
+error: command failed to execute correctly
+==> Checking buildtime dependencies...
+==> Retrieving sources...
+  -> Cloning disk-utility git repo...
+Cloning into bare repository '/home/builder/packaging/cutefish-disk-utility/disk-utility'...
+==> Validating source files with sha256sums...
+    disk-utility ... Skipped
+==> Extracting sources...
+  -> Creating working copy of disk-utility git repo...
+Cloning into 'disk-utility'...
+done.
+Switched to a new branch 'makepkg'
+==> Starting build()...
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/builder/packaging/cutefish-disk-utility/src/disk-utility/build
+[0/2] Re-checking globbed directories...
+[1/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/dialogs/volume_format.cpp.o
+[2/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/dialogs/erase_plan.cpp.o
+[3/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/actions.cpp.o
+[4/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/dialogs/plan_runner.cpp.o
+[5/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/images/formats.cpp.o
+[6/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/dialogs/partition_plan.cpp.o
+[7/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/application.cpp.o
+[8/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/images/copy.cpp.o
+[9/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/images/size.cpp.o
+[10/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/images/blankimage.cpp.o
+[11/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/images/imagefile.cpp.o
+[12/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/images/progress.cpp.o
+[13/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/errors.cpp.o
+[14/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/holders.cpp.o
+[15/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/guard.cpp.o
+[16/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/describe.cpp.o
+[17/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/identity.cpp.o
+[18/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/images/transfer.cpp.o
+[19/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/bus.cpp.o
+[20/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/parse.cpp.o
+[21/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/model.cpp.o
+[22/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/properties.cpp.o
+[23/82] Generating cutefish-disk-utility.desktop
+[24/82] Generating locale/ar/cutefish-disk-utility.mo
+[25/82] Generating locale/cs/cutefish-disk-utility.mo
+[26/82] Generating locale/de/cutefish-disk-utility.mo
+[27/82] Generating locale/es/cutefish-disk-utility.mo
+[28/82] Generating locale/fi/cutefish-disk-utility.mo
+[29/82] Generating locale/fr/cutefish-disk-utility.mo
+[30/82] Generating locale/id/cutefish-disk-utility.mo
+[31/82] Generating locale/it/cutefish-disk-utility.mo
+[32/82] Generating locale/ja/cutefish-disk-utility.mo
+[33/82] Generating locale/ko/cutefish-disk-utility.mo
+[34/82] Generating locale/ms/cutefish-disk-utility.mo
+[35/82] Generating locale/nl/cutefish-disk-utility.mo
+[36/82] Generating locale/pl/cutefish-disk-utility.mo
+[37/82] Generating locale/pt_BR/cutefish-disk-utility.mo
+[38/82] Generating locale/ru/cutefish-disk-utility.mo
+[39/82] Generating locale/sv/cutefish-disk-utility.mo
+[40/82] Generating locale/tr/cutefish-disk-utility.mo
+[41/82] Generating locale/uk/cutefish-disk-utility.mo
+[42/82] Generating locale/vi/cutefish-disk-utility.mo
+[43/82] Generating locale/zh_CN/cutefish-disk-utility.mo
+[44/82] Generating locale/zh_HK/cutefish-disk-utility.mo
+[45/82] Generating locale/zh_TW/cutefish-disk-utility.mo
+[46/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/system.cpp.o
+[47/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/smart.cpp.o
+[48/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/tree.cpp.o
+[49/82] Building CXX object CMakeFiles/disk-utility-core.dir/src/udisks/operations.cpp.o
+[50/82] Linking CXX static library libdisk-utility-core.a
+[51/82] Generating icons.cpp
+[52/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/cards.cpp.o
+[53/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/choice_button.cpp.o
+[54/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/identity_guard.cpp.o
+[55/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/info.cpp.o
+[56/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/pie_chart.cpp.o
+[57/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/mount.cpp.o
+[58/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/erase.cpp.o
+[59/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/firstaid.cpp.o
+[60/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/unlock.cpp.o
+[61/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/rename.cpp.o
+[62/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/partition.cpp.o
+[63/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/volumetools.cpp.o
+[64/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/smart.cpp.o
+[65/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/context.cpp.o
+[66/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/copyprogress.cpp.o
+[67/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/volume_actions.cpp.o
+[68/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/newimage.cpp.o
+[69/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/restore.cpp.o
+[70/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/detailcontent.cpp.o
+[71/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/dialogs/diskimages.cpp.o
+[72/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/detailcards.cpp.o
+[73/82] Building CXX object CMakeFiles/disk-utility-ui.dir/icons.cpp.o
+[74/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/detail.cpp.o
+[75/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/style.cpp.o
+[76/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/toolbar.cpp.o
+[77/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/sidebar.cpp.o
+[78/82] Building CXX object CMakeFiles/cutefish-disk-utility.dir/src/main.cpp.o
+[79/82] Building CXX object CMakeFiles/disk-utility-ui.dir/src/views/diskwindow.cpp.o
+[80/82] Linking CXX static library libdisk-utility-ui.a
+[81/82] Linking CXX executable cutefish-disk-utility
+==> Entering fakeroot environment...
+==> Starting package()...
+-- Install configuration: "Release"
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/bin/cutefish-disk-utility
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/ar/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/cs/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/de/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/es/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/fi/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/fr/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/id/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/it/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/ja/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/ko/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/ms/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/nl/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/pl/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/pt_BR/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/ru/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/sv/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/tr/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/uk/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/vi/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/zh_CN/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/zh_HK/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/locale/zh_TW/LC_MESSAGES/cutefish-disk-utility.mo
+-- Installing: /home/builder/packaging/cutefish-disk-utility/pkg/cutefish-disk-utility/usr/share/applications/cutefish-disk-utility.desktop
+==> Tidying install...
+  -> Removing libtool files...
+  -> Removing static library files...
+  -> Purging unwanted files...
+  -> Stripping unneeded symbols from binaries and libraries...
+  -> Compressing man and info pages...
+==> Checking for packaging issues...
+==> Creating package "cutefish-disk-utility"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Creating package "cutefish-disk-utility-debug"...
+  -> Generating .PKGINFO file...
+  -> Generating .BUILDINFO file...
+  -> Generating .MTREE file...
+  -> Compressing package...
+==> Leaving fakeroot environment.
+==> Finished making: cutefish-disk-utility 1.0.rf356130b-1 (Wed Dec 16 07:08:17 2026)
+error: command failed to execute correctly
+
+[1m==> building cutefish-preview[0m
+==> Making package: cutefish-preview 1.0.r7146fece-1 (Wed Dec 16 07:08:18 2026)
+==> Checking runtime dependencies...
+==> Checking buildtime dependencies...
+==> Retrieving sources...
+  -> Cloning preview git repo...
+Cloning into bare repository '/home/builder/packaging/cutefish-preview/preview'...
+==> Validating source files with sha256sums...
+    preview ... Skipped
+==> Extracting sources...
+  -> Creating working copy of preview git repo...
+Cloning into 'preview'...
+done.
+Switched to a new branch 'makepkg'
+==> Starting build()...
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found PkgConfig: /usr/bin/pkg-config (found version "3.0.11")
+-- Checking for module 'libpng'
+--   Found libpng, version 1.6.59
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/builder/packaging/cutefish-preview/src/preview/build
+[0/2] Re-checking globbed directories...
+[1/48] Building CXX object CMakeFiles/preview-core.dir/src/rotation.cpp.o
+[2/48] Generating cutefish-preview.desktop
+[3/48] Generating locale/ar/cutefish-preview.mo
+[4/48] Generating locale/cs/cutefish-preview.mo
+[5/48] Generating locale/de/cutefish-preview.mo
+[6/48] Generating locale/es/cutefish-preview.mo
+[7/48] Generating locale/fi/cutefish-preview.mo
+[8/48] Generating locale/fr/cutefish-preview.mo
+[9/48] Generating locale/id/cutefish-preview.mo
+[10/48] Generating locale/it/cutefish-preview.mo
+[11/48] Generating locale/ja/cutefish-preview.mo
+[12/48] Building CXX object CMakeFiles/preview-core.dir/src/previewsettings.cpp.o
+[13/48] Generating locale/ko/cutefish-preview.mo
+[14/48] Generating locale/ms/cutefish-preview.mo
+[15/48] Generating locale/nl/cutefish-preview.mo
+[16/48] Generating locale/pl/cutefish-preview.mo
+[17/48] Generating locale/ru/cutefish-preview.mo
+[18/48] Generating locale/pt_BR/cutefish-preview.mo
+[19/48] Generating locale/tr/cutefish-preview.mo
+[20/48] Generating locale/sv/cutefish-preview.mo
+[21/48] Generating locale/uk/cutefish-preview.mo
+[22/48] Generating locale/vi/cutefish-preview.mo
+[23/48] Generating locale/zh_CN/cutefish-preview.mo
+[24/48] Generating locale/zh_HK/cutefish-preview.mo
+[25/48] Generating locale/zh_TW/cutefish-preview.mo
+[26/48] Building CXX object CMakeFiles/preview-core.dir/src/pdfworker.cpp.o
+[27/48] Building CXX object CMakeFiles/preview-core.dir/src/turnsaver.cpp.o
+[28/48] Building CXX object CMakeFiles/preview-core.dir/src/imagesequence.cpp.o
+[29/48] Building CXX object CMakeFiles/preview-core.dir/src/pdfdocument.cpp.o
+[30/48] Linking CXX static library libpreview-core.a
+[31/48] Generating icons.cpp
+[32/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/passworddialog.cpp.o
+[33/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/cards.cpp.o
+[34/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/imagepage.cpp.o
+[35/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/pdfpage.cpp.o
+[36/48] Building CXX object CMakeFiles/preview-ui.dir/src/application.cpp.o
+[37/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/pdfview.cpp.o
+[38/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/previewroot.cpp.o
+[39/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/previewmenus.cpp.o
+[40/48] Building CXX object CMakeFiles/preview-ui.dir/icons.cpp.o
+[41/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/shortcutsdialog.cpp.o
+[42/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/welcomepage.cpp.o
+[43/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/sidebar.cpp.o
+[44/48] Building CXX object CMakeFiles/cutefish-preview.dir/src/main.cpp.o
+[45/48] Building CXX object CMakeFiles/preview-ui.dir/src/views/previewwindow.cpp.o
+[46/48] Linking CXX static library libpreview-ui.a
+[47/48] Linking CXX executable cutefish-preview
+FAILED: [code=1] cutefish-preview 
+: && /usr/bin/c++ -march=x86-64 -mtune=generic -O2 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection         -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -Wp,-D_GLIBCXX_ASSERTIONS -g -ffile-prefix-map=/home/builder/packaging/cutefish-preview/src=/usr/src/debug/cutefish-preview -flto=auto -O3 -DNDEBUG -Wl,-O1 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now          -Wl,-z,pack-relative-relocs -flto=auto -Wl,--dependency-file=CMakeFiles/cutefish-preview.dir/link.d CMakeFiles/cutefish-preview.dir/src/main.cpp.o -o cutefish-preview  libpreview-ui.a  libpreview-core.a  /usr/lib/libcutefish-pdf.so.1.0  /usr/lib/libpng16.so  /usr/lib/libcutefish-toolkit.so.1.0  /usr/lib/libcutefish-files.so.1.0  /usr/lib/libcutefish-toolkit-base.so.1.0 && :
+/usr/bin/ld: warning: libopenjp2.so.7, needed by /usr/lib/libcutefish-pdf.so.1.0, not found (try using -rpath or -rpath-link)
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_stream_create'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_setup_decoder'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_image_data_alloc'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_end_decompress'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_destroy_codec'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_read_header'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_image_destroy'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_stream_destroy'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_get_decoded_tile'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_stream_set_skip_function'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_stream_set_read_function'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_set_error_handler'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_set_warning_handler'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_stream_set_user_data'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_image_data_free'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_stream_set_user_data_length'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_decode'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_set_info_handler'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_set_default_decoder_parameters'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_create_decompress'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_stream_set_seek_function'
+/usr/bin/ld: /usr/lib/libcutefish-pdf.so.1.0: undefined reference to `opj_set_decode_area'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+==> ERROR: A failure occurred in build().
+    Aborting...
+[31m==> cutefish-preview FAILED[0m
+
+[1m==> signing packages[0m
+
+[1m==> failed to sign cutefish-calendar-1.0.rb57b824-3-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-compositor-1.0.r17cecd88-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-computer-use-1.0.r785bf14-2-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-core-1.0.r01afce88-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-desktop-1.0-1-any.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-dm-1.0.r58d16c98-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-filemanager-1.0.rcbbbbb95-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-framework-1.0.ra05d32d7-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-ghostty-vt-1.0.1-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-icon-theme-1.0.re8cd78d4-1-any.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-installer-1.0-3-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-plymouth-theme-1.0.rd7f6543-1-any.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-preview-1.0.r74e9ea9-3-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-qt-plugins-1.0.rcd204c66-2-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-settings-1.0.r06c5dc9c-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-system-monitor-1.0.r5088a8b5-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-terminal-1.0.r86a9cc82-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-text-editor-1.0.r485a6155-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-toolkit-1.0.rf1fefb94-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-video-player-1.0.r09620b8-3-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign cutefish-wallpapers-1.0.rd0e37fb-1-any.pkg.tar.zst[0m
+
+[1m==> failed to sign lzfse-1.0-1-x86_64.pkg.tar.zst[0m
+
+[1m==> failed to sign xdg-desktop-portal-cutefish-1.0.rae7c5f9-5-x86_64.pkg.tar.zst[0m
+
+[1m==> signing done: 3 signatures[0m
+
+[1m==> packages[0m
+  cutefish-calculator-1.0.r2a4ddba6-2-x86_64.pkg.tar.zst      80K
+  cutefish-calendar-1.0.rb57b824-3-x86_64.pkg.tar.zst     624K
+  cutefish-clock-1.0.r4967f5cb-1-x86_64.pkg.tar.zst     404K
+  cutefish-compositor-1.0.r17cecd88-1-x86_64.pkg.tar.zst     3.8M
+  cutefish-computer-use-1.0.r785bf14-2-x86_64.pkg.tar.zst     616K
+  cutefish-core-1.0.r01afce88-1-x86_64.pkg.tar.zst     944K
+  cutefish-desktop-1.0-1-any.pkg.tar.zst             8.0K
+  cutefish-disk-utility-1.0.rf356130b-1-x86_64.pkg.tar.zst     828K
+  cutefish-dm-1.0.r58d16c98-1-x86_64.pkg.tar.zst     140K
+  cutefish-filemanager-1.0.rcbbbbb95-1-x86_64.pkg.tar.zst     1.4M
+  cutefish-framework-1.0.ra05d32d7-1-x86_64.pkg.tar.zst     3.7M
+  cutefish-ghostty-vt-1.0.1-1-x86_64.pkg.tar.zst     4.6M
+  cutefish-icon-theme-1.0.re8cd78d4-1-any.pkg.tar.zst     460K
+  cutefish-installer-1.0-3-x86_64.pkg.tar.zst        408K
+  cutefish-plymouth-theme-1.0.rd7f6543-1-any.pkg.tar.zst      20K
+  cutefish-preview-1.0.r74e9ea9-3-x86_64.pkg.tar.zst     296K
+  cutefish-qt-plugins-1.0.rcd204c66-2-x86_64.pkg.tar.zst     156K
+  cutefish-settings-1.0.r06c5dc9c-1-x86_64.pkg.tar.zst     1.2M
+  cutefish-system-monitor-1.0.r5088a8b5-1-x86_64.pkg.tar.zst     292K
+  cutefish-terminal-1.0.r86a9cc82-1-x86_64.pkg.tar.zst     1.3M
+  cutefish-text-editor-1.0.r485a6155-1-x86_64.pkg.tar.zst     420K
+  cutefish-toolkit-1.0.rf1fefb94-1-x86_64.pkg.tar.zst     4.5M
+  cutefish-video-player-1.0.r09620b8-3-x86_64.pkg.tar.zst     424K
+  cutefish-wallpapers-1.0.rd0e37fb-1-any.pkg.tar.zst     8.1M
+  lzfse-1.0-1-x86_64.pkg.tar.zst                      32K
+  xdg-desktop-portal-cutefish-1.0.rae7c5f9-5-x86_64.pkg.tar.zst     188K
+
+[1m==> verifying the install[0m
+session entry
+  ok    cutefish-wayland.desktop exists
+  ok    its Exec= launches the Cutefish session
+  ok    cutefish-session is on PATH
+  ok    cutefish-compositor is on PATH
+display manager
+  ok    cutefish-dm unit installed
+  ok    its EnvironmentFile points at the Arch locale path
+  ok    PAM stack for the dm is installed
+  ok    PAM stack for the greeter is installed
+  ok    greeter account definition is installed
+portal
+  FAIL  cutefish portal backend is installed
+Qt platform theme
+  ok    platformtheme plugin is installed
+libraries the desktop links
+  ok    every cutefish binary resolves its libraries
+
+VERIFY_FAILED (11 ok, 1 failed)
+
+[31mBUILD_FAILED: cutefish-preview[0m
