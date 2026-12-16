@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-qt-plugins
 pkgver=1.0.rcd204c66
-pkgrel=1
+pkgrel=2
 pkgdesc="Qt 6 platform theme plugin that gives Qt applications the Cutefish look"
 arch=('x86_64')
 url="https://github.com/cutefishos/qt-plugins"
@@ -25,31 +25,6 @@ makedepends=(
 )
 source=("git+https://github.com/cutefishos/qt-plugins.git#commit=cd204c6691456d5badbf57ffe03d4f03e7f368cd")
 sha256sums=('SKIP')
-
-prepare() {
-  cd "qt-plugins"
-
-  python3 - <<'PY'
-from pathlib import Path
-p = Path('platformtheme/platformtheme.cpp')
-s = p.read_text()
-old = '''    connect(m_hints, &HintsSettings::cursorThemeChanged, this, [] {
-        for (auto *window : qGuiApp->allWindows()) {
-            QWindowSystemInterface::handleThemeChange(window);
-        }
-    });'''
-new = '''    connect(m_hints, &HintsSettings::cursorThemeChanged, this, [] {
-        QWindowSystemInterface::handleThemeChange();
-    });'''
-if old in s:
-    p.write_text(s.replace(old, new, 1))
-    print('patched handleThemeChange for Qt 6.12')
-elif 'handleThemeChange();' in s and 'allWindows()' not in s:
-    print('already patched')
-else:
-    raise SystemExit('patch pattern not found in platformtheme.cpp')
-PY
-}
 
 build() {
   cd "qt-plugins"
