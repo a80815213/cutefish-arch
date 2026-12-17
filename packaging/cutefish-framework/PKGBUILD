@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-framework
-pkgver=1.0.ra05d32d7
-pkgrel=2
+pkgver=1.0.rbe411db8
+pkgrel=1
 pkgdesc="CutefishOS framework: system services shared by the desktop"
 arch=('x86_64')
 url="https://github.com/cutefishos/cutefish-framework"
@@ -18,7 +18,7 @@ makedepends=(
   'highway' 'icu' 'lcms2' 'libjpeg-turbo' 'libpipewire' 'libpng' 'ninja' 'openjpeg2' 'pkgconf'
   'systemd-libs' 'zlib'
 )
-source=("git+https://github.com/cutefishos/cutefish-framework.git#commit=a05d32d732013d46c87b9b2d92e9b72f220b248d")
+source=("git+https://github.com/cutefishos/cutefish-framework.git#commit=be411db8fbaa7716d855d4ea8ee973d523569737")
 sha256sums=('SKIP')
 
 prepare() {

@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-clock
-pkgver=1.0.r4967f5cb
+pkgver=1.0.r4f28562b
 pkgrel=1
 pkgdesc="Cutefish clock, timer and stopwatch"
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=(
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'icu' 'libpipewire' 'ninja' 'pkgconf'
 )
-source=("git+https://github.com/cutefishos/clock.git#commit=4967f5cb71ab6e490a9285c29084b88374cb928b")
+source=("git+https://github.com/cutefishos/clock.git#commit=4f28562bd71477ca5660dfacb2d1144a08c9610a")
 sha256sums=('SKIP')
 
 build() {
