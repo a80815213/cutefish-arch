@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-filemanager
-pkgver=1.0.r08b37e5e
+pkgver=1.0.r7714a85e
 pkgrel=1
 pkgdesc="Cutefish file manager"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
   'bzip2' 'cmake' 'cutefish-framework' 'cutefish-toolkit' 'fuse3' 'git' 'icu' 'libarchive'
   'libmtp' 'libssh' 'libzip' 'lzfse' 'ninja' 'pkgconf' 'smbclient' 'systemd-libs' 'xz' 'zlib'
 )
-source=("git+https://github.com/cutefishos/filemanager.git#commit=08b37e5ed9f097fed1b4e4c7f6fc4bf3a8ffea30")
+source=("git+https://github.com/cutefishos/filemanager.git#commit=7714a85e30ce45e061a00693c308513a0e87c674")
 sha256sums=('SKIP')
 
 build() {
