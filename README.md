@@ -18,8 +18,8 @@ Cutefish 桌面环境移植到 **Arch Linux** 的打包仓库。
 
 ## 包清单
 
-23 个包，顺序即依赖顺序。上游是 22 个独立 CMake 工程，这里按上游仓库一对一拆，
-唯一例外是 `lzfse`（见下）。
+27 个包，顺序即依赖顺序。上游是 22 个独立 CMake 工程，这里按上游仓库一对一拆，
+例外是 `lzfse`（见下）和随桌面一起安装的第三方文件管理器 `arke`。
 
 | 包 | 来源 | 说明 |
 |---|---|---|
@@ -37,6 +37,7 @@ Cutefish 桌面环境移植到 **Arch Linux** 的打包仓库。
 | `cutefish-desktop` | 本仓库 | 元包，装它等于装整套 |
 | `cutefish-computer-use` | cutefish-computer-use | MCP server，agent 操控桌面（Rust） |
 | `cutefish-installer` | cutefish-installer | 系统安装器 |
+| `arke` | Koimsurai/Arke 发布包 | 第三方文件管理器（Rust + GPUI），随桌面一起安装 |
 
 ## 构建
 

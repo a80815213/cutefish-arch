@@ -42,6 +42,8 @@ ORDER=(
   cutefish-video-player
   cutefish-calendar
   xdg-desktop-portal-cutefish
+  # Arke is a standalone third-party app; the metapackage pulls it in.
+  arke
   cutefish-desktop
   cutefish-computer-use
   cutefish-installer

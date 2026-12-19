@@ -1,7 +1,7 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-desktop
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Cutefish desktop environment for Arch Linux (metapackage)"
 arch=('any')
 url="https://github.com/a80815213/cutefish-arch"
@@ -12,6 +12,8 @@ depends=(
   'cutefish-terminal' 'cutefish-settings' 'cutefish-system-monitor' 'cutefish-text-editor'
   'cutefish-calculator' 'cutefish-clock' 'cutefish-disk-utility' 'cutefish-preview'
   'cutefish-video-player' 'cutefish-calendar' 'xdg-desktop-portal-cutefish'
+  # third-party file manager shipped with the desktop
+  'arke'
 )
 optdepends=(
   'cutefish-plymouth-theme: boot splash and GRUB theme (needs plymouth from the AUR)'
