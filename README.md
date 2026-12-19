@@ -502,7 +502,7 @@ sudo pacman-key --lsign-key CDB6BB70B885854F
 - [x] `cutefish-installer`（系统安装器）已打包
 - [ ] `cutefish-webkit` 尚未打包：完整 WebKit 移植需 13 CPU 小时构建，不适合 CI，待后续处理
 - [x] `cutefish-arch` 仓库已创建，ISO 构建改用本仓库的 pacman 包，删掉二进制移植步骤
-- [x] 每次上游提交自动 bump pin 的脚本：`bump-pins.yml` 工作流每日检查上游仓库，自动更新 PKGBUILD 中的 commit pin
+- [x] 每次上游提交自动 bump pin 的脚本：`bump-pins.yml` 工作流每日检查上游仓库，自动更新 PKGBUILD 中的 commit pin；`arke` 跟随 `Koimsurai/Arke` 最新一个带 Linux 包的 release 资产（版本、下载地址、sha256 一并更新）
 - [x] AUR 引导包 `cutefish-arch-repo`：虚拟机端到端验证通过——清空仓库段和公钥后
       安装该包，`pacman.conf` 段、公钥完全信任、`pacman -Syy`、`SigLevel=Required` 下验签、
       重复安装幂等，全部正常
