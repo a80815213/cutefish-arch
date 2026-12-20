@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-system-monitor
-pkgver=1.0.r6b348d28
+pkgver=1.0.r30991b89
 pkgrel=1
 pkgdesc="Cutefish system monitor"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=(
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'icu' 'ninja' 'pkgconf'
 )
-source=("git+https://github.com/cutefishos/system-monitor.git#commit=6b348d28500ab084959ca529d6367829db5fbc36")
+source=("git+https://github.com/cutefishos/system-monitor.git#commit=30991b89ad2345632716cc5d8ff7b3cb9a1e3ad1")
 sha256sums=('SKIP')
 
 build() {
