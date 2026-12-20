@@ -1,10 +1,10 @@
-032b7c75f5f0bf03082c6a164c1a7fdb09e85c43b748644a7aa37650674b6e0d  ./arke-0.14.1rc.1-1-x86_64.pkg.tar.zst
+f7038600de6330ad4de1c96a08458606cbaa025d65ce005c5b04ecdbf0337a55  ./arke-0.14.1rc.2-1-x86_64.pkg.tar.zst
 9a93c60d2406d3b4929e5ae92517060668843e1599cb11b10b9549f4eed95231  ./cutefish-calculator-1.0.r64108a80-1-x86_64.pkg.tar.zst
 ee114f0465d471c4e6ba2e75d8f70a52a9a8ae8f6ae0e1e1ce60d228cb1aeb3e  ./cutefish-calendar-1.0.rae3afb6b-1-x86_64.pkg.tar.zst
 270d101abbbd10952825676e24b65ce5d1c57100b92099ee162de745408221a5  ./cutefish-clock-1.0.r4f28562b-1-x86_64.pkg.tar.zst
-2c0eb85316c597c83f4805437cfa0d4613299300d5936bc122e59f9f893f80a4  ./cutefish-compositor-1.0.r3dcc9038-1-x86_64.pkg.tar.zst
+0e5459a02f08700f1a4f3f1eb4f22282ab0f03a6606c8e0c6e3d45a2efb71ddc  ./cutefish-compositor-1.0.r33df2c0e-1-x86_64.pkg.tar.zst
 8a762e463a14f0e35b6612709e56cb653590b5435bc47ba9c2ebf293609c37ba  ./cutefish-computer-use-1.0.r785bf14-2-x86_64.pkg.tar.zst
-60fedba6d751637d923339becaba4e883136b7cce54efa8b604ba7c51734ffa8  ./cutefish-core-1.0.r18830637-1-x86_64.pkg.tar.zst
+0ab95411f2bed3d56a916f0b7c67d7fa43427dd384fcdf7ee99b58cf6ff3288f  ./cutefish-core-1.0.re5ad9ab5-1-x86_64.pkg.tar.zst
 7e9090f7b3c8078026de06951d89a10074730523171c864e9ee33fcffde45d66  ./cutefish-desktop-1.0-2-any.pkg.tar.zst
 0d1ba06e618851c8c84ab029018f00c697c65a53a3c648944d76cd19338c534d  ./cutefish-disk-utility-1.0.r5a03e387-1-x86_64.pkg.tar.zst
 fb772d80418aaa7a5d969c1f3ae4fec7b6f727d47dd294b9ba55f20989d01325  ./cutefish-dm-1.0.rc7594080-1-x86_64.pkg.tar.zst
@@ -17,7 +17,7 @@ cca1273b6795617ed5fd2b814b266d6c099b5378f79f560fe2c4ed3378117fe2  ./cutefish-ins
 10756c6b793d323e449267ac886b1abd408a60b3feafb0f8b5a6fd24ad5ec135  ./cutefish-preview-1.0.rae9b1e8c-1-x86_64.pkg.tar.zst
 b457050fc440c0d1623bca614059f9a564e3f57f29dda9e551191a23cbca76d5  ./cutefish-qt-plugins-1.0.rcd204c66-2-x86_64.pkg.tar.zst
 6cfbd3879fce60fcd19469ad4c85a651f5693b3f37cc1a648febfd7c1516945c  ./cutefish-settings-1.0.r187508a3-1-x86_64.pkg.tar.zst
-7a088b647019c25929dc163c8db3079859a90560f0272402f1fc21f70640b3e7  ./cutefish-system-monitor-1.0.r6b348d28-1-x86_64.pkg.tar.zst
+1f3178f15b6982217073ed2ef643ede1306a403e6fb29a4c7f3e3bc2415e6a1a  ./cutefish-system-monitor-1.0.r30991b89-1-x86_64.pkg.tar.zst
 104fda96c9c07e79343bdcc0d7b1f3c2776345c7fb472c6a9d4921998697bd7d  ./cutefish-terminal-1.0.r42a32cb7-1-x86_64.pkg.tar.zst
 ca6a7e171a426c9ec8507c4533eb8f615827be34940aacae1da2af4a400ae169  ./cutefish-text-editor-1.0.r9594476a-1-x86_64.pkg.tar.zst
 23acae86e63e8f0e87deda6c177eb38c2ff96e114d4255f1164720a2e3e3df3e  ./cutefish-toolkit-1.0.r400e09fd-1-x86_64.pkg.tar.zst
