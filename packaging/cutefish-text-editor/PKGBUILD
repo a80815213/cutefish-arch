@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-text-editor
-pkgver=1.0.r9594476a
+pkgver=1.0.r8761b5b9
 pkgrel=1
 pkgdesc="Cutefish text editor"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=(
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'icu' 'ninja' 'pcre2' 'pkgconf'
 )
-source=("git+https://github.com/cutefishos/text-editor.git#commit=9594476a3349cb5f36385daa7c22f2ef97ca40ad")
+source=("git+https://github.com/cutefishos/text-editor.git#commit=8761b5b90c4117fc5eb5248e9ebe0ba5b34fa4eb")
 sha256sums=('SKIP')
 
 build() {
