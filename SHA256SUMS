@@ -2,7 +2,7 @@ eb94bffb2b818de0f784e6a744a5cf972cba3495539463dcd268b7877c13e6ed  ./arke-0.14.2r
 9a93c60d2406d3b4929e5ae92517060668843e1599cb11b10b9549f4eed95231  ./cutefish-calculator-1.0.r64108a80-1-x86_64.pkg.tar.zst
 50a5f65db95acb10d92ec2f4ed9f7962c62045e37a919f92aed9b77e5afe3642  ./cutefish-calendar-1.0.rff8b1050-1-x86_64.pkg.tar.zst
 244939dd8e6096e41cb1131dfdd39ed2534ea3fa7b7741bfe14a8d85d840e9cd  ./cutefish-clock-1.0.r1c19161b-1-x86_64.pkg.tar.zst
-bfbfaf95992636f9031dde1ed42b7d696318a147a74a8572a475c989f2a153fc  ./cutefish-compositor-1.0.rc6217737-1-x86_64.pkg.tar.zst
+f1e21635acd9cfedde18f1ee5fa1ca7c69663f9981ec8fce5ef6b8e489c9f602  ./cutefish-compositor-1.0.r1883b4aa-1-x86_64.pkg.tar.zst
 8a762e463a14f0e35b6612709e56cb653590b5435bc47ba9c2ebf293609c37ba  ./cutefish-computer-use-1.0.r785bf14-2-x86_64.pkg.tar.zst
 d037b5d78ef8a8081f2de70a9f308ce6c5acd2cde6b0e3a4fc69f670f7a90b6b  ./cutefish-core-1.0.rebdbff8e-1-x86_64.pkg.tar.zst
 7e9090f7b3c8078026de06951d89a10074730523171c864e9ee33fcffde45d66  ./cutefish-desktop-1.0-2-any.pkg.tar.zst
@@ -20,7 +20,7 @@ b457050fc440c0d1623bca614059f9a564e3f57f29dda9e551191a23cbca76d5  ./cutefish-qt-
 1f3178f15b6982217073ed2ef643ede1306a403e6fb29a4c7f3e3bc2415e6a1a  ./cutefish-system-monitor-1.0.r30991b89-1-x86_64.pkg.tar.zst
 0d4a99c22746ebffe863007be077a0392ed7faeba52434ed56910f64aed3cbdc  ./cutefish-terminal-1.0.rac49a4da-1-x86_64.pkg.tar.zst
 886a4c558d578bdc165124bbcc6f2ecbd72418ef485153a54100e6ddc07b484b  ./cutefish-text-editor-1.0.r8761b5b9-1-x86_64.pkg.tar.zst
-99523de5539d9f220272922b71e9078d85b96cca09b524186a20b167b0674c5e  ./cutefish-toolkit-1.0.r17559fad-1-x86_64.pkg.tar.zst
+6efb5e74b10a61ce3861b2c3739fa6a0e5f57c8efe5e55fc42d6e73244f31ef8  ./cutefish-toolkit-1.0.raebcfd5b-1-x86_64.pkg.tar.zst
 a2f07ea6dff040b56d61d6da26e5926dce6355f2fe8a50407c47bf2795d6a624  ./cutefish-video-player-1.0.r6d8b46a1-1-x86_64.pkg.tar.zst
 f4bb32134e6a3670ffdaf51dc9b3ab26451b17e97194751b80773d0eb292e04f  ./cutefish-wallpapers-1.0.rd0e37fb-1-any.pkg.tar.zst
 2ec6e994f9ab4d8ea17daaaef7f2843641ca3e60d786ce2eb86947b05634409a  ./lzfse-1.0-1-x86_64.pkg.tar.zst
