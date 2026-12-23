@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-calendar
-pkgver=1.0.rff8b1050
+pkgver=1.0.r8a61133b
 pkgrel=1
 pkgdesc="Cutefish calendar"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=(
 makedepends=(
   'cmake' 'curl' 'cutefish-toolkit' 'git' 'icu' 'libical' 'ninja' 'pkgconf'
 )
-source=("git+https://github.com/cutefishos/calendar.git#commit=ff8b1050666b5ba050cfc8bba4495e449e98c305")
+source=("git+https://github.com/cutefishos/calendar.git#commit=8a61133b670160ec7247908455305533ff6d268a")
 sha256sums=('SKIP')
 
 prepare() {

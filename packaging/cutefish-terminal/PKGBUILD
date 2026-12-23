@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-terminal
-pkgver=1.0.rac49a4da
+pkgver=1.0.r07cd9ab3
 pkgrel=1
 pkgdesc="Cutefish terminal"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=(
   'cmake' 'cutefish-ghostty-vt' 'cutefish-toolkit' 'git' 'libxkbcommon' 'ninja' 'pcre2'
   'pkgconf'
 )
-source=("git+https://github.com/cutefishos/terminal.git#commit=ac49a4da31ff8740b74cfe51e4e28b233571eb30")
+source=("git+https://github.com/cutefishos/terminal.git#commit=07cd9ab3a420d1daf87c2c00f6d4d7ba95359926")
 sha256sums=('SKIP')
 
 build() {
