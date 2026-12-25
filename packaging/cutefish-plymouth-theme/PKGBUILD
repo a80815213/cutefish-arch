@@ -2,7 +2,7 @@
 # plymouth-theme carries no build system of its own: it is the plymouth
 # splash scripts and the GRUB theme, installed as they are.
 pkgname=cutefish-plymouth-theme
-pkgver=1.0.rd7f6543
+pkgver=1.0.r3b178f47
 pkgrel=1
 pkgdesc="Cutefish boot splash and GRUB theme"
 arch=('any')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=(
 )
 makedepends=('git')
-source=("git+https://github.com/cutefishos/plymouth-theme.git#commit=d7f6543ae2bf5f7b83678472e053a85ee4063516")
+source=("git+https://github.com/cutefishos/plymouth-theme.git#commit=3b178f47cc7096e4199747abb977dda1fa943507")
 sha256sums=('SKIP')
 
 package() {
