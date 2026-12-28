@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-settings
-pkgver=1.0.r2b1163e9
+pkgver=1.0.raf7816e4
 pkgrel=1
 pkgdesc="Cutefish control centre"
 arch=('x86_64')
@@ -18,7 +18,7 @@ makedepends=(
   'git' 'icu' 'libpipewire' 'libxcrypt' 'libxcursor' 'libxkbcommon' 'ninja' 'pkgconf'
   'systemd-libs'
 )
-source=("git+https://github.com/cutefishos/settings.git#commit=2b1163e93278c86ee4ae0370ab0e06dfc084d42d")
+source=("git+https://github.com/cutefishos/settings.git#commit=af7816e4c4ed0f44afbb34aed36d8de6eacf1cf3")
 sha256sums=('SKIP')
 
 build() {
