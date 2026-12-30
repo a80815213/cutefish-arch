@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-toolkit
-pkgver=1.0.r6c8e76b9
+pkgver=1.0.r1c57baee
 pkgrel=1
 pkgdesc="Cutefish UI toolkit: a Wayland client that draws with Skia on GLES"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=(
   'libjpeg-turbo' 'libjxl' 'libpng' 'libtiff' 'libwebp' 'libxkbcommon' 'ninja' 'pkgconf'
   'python' 'systemd-libs' 'wayland' 'wayland-protocols' 'zlib'
 )
-source=("git+https://github.com/cutefishos/cutefish-toolkit.git#commit=6c8e76b97a6916f22db1ad47e849cb8795d8ec56")
+source=("git+https://github.com/cutefishos/cutefish-toolkit.git#commit=1c57baeebb72694fe76f16c55bce4fa8a6767f42")
 sha256sums=('SKIP')
 
 prepare() {
