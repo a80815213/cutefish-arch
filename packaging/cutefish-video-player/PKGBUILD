@@ -1,6 +1,6 @@
 # Maintainer: cutefish-arch maintainers <noreply@example.com>
 pkgname=cutefish-video-player
-pkgver=1.0.r6d8b46a1
+pkgver=1.0.re0e4d879
 pkgrel=1
 pkgdesc="Cutefish video player"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=(
 makedepends=(
   'cmake' 'cutefish-toolkit' 'git' 'icu' 'ninja' 'pkgconf'
 )
-source=("git+https://github.com/cutefishos/video-player.git#commit=6d8b46a1bec13b392584b0db9b8c60d63993ed67")
+source=("git+https://github.com/cutefishos/video-player.git#commit=e0e4d879b4d1219e5175856ba2950f25bd4771f5")
 sha256sums=('SKIP')
 
 build() {
